@@ -109,8 +109,8 @@
 <div class="page" id="page-gifts">
   <div class="card">
     <div class="big-emoji">🎁</div>
-    <h2>Магазин от @tsartixc</h2>
-    <p class="chances">Обменяй звёзды на подарки от @tsartixc</p>
+    <h2>Магазин</h2>
+    <p class="chances">Обменяй звёзды на подарки.<br>После покупки напиши <b>@tsartixc</b> — и получишь подарок!</p>
   </div>
   <div class="card">
     <div style="font-size:50px">🧸</div>
@@ -127,7 +127,7 @@
   <div class="card">
     <div style="font-size:50px">💎</div>
     <h2>Алмаз</h2>
-    <div class="price">75 ⭐</div>
+    <div class="price">150 ⭐</div>
     <button class="gift-btn" onclick="buyGift('diamond')">Купить</button>
   </div>
   <div class="card">
@@ -159,7 +159,7 @@
     <p>📦 <b>Кейсы</b> — крути рулетку и выбивай призы.</p>
     <p>⚙️ <b>Апгрейдор</b> — улучшай предметы по цепочке. Не угадаешь — предмет сгорит.</p>
     <p>🎮 <b>Игры</b> — Мины, Краш, Блекджек и другие.</p>
-    <p>🎁 <b>Подарки</b> — обменивай звёзды на подарки от @tsartixc.</p>
+    <p>🎁 <b>Подарки</b> — купил? Напиши <b>@tsartixc</b>, чтобы получить подарок.</p>
     <p>💬 <b>Вопросы, предложения, проблемы</b> — пиши <b>@tsartixc</b></p>
   </div>
 </div>
@@ -203,8 +203,17 @@
 const tg = window.Telegram.WebApp;
 tg.expand();
 
+const IMG_V = "?v=14";
+const BLOB_ID = "СЮДА_ID_ИЗ_КОНСОЛИ";
+const API = "https://jsonblob.com/api/jsonBlob/" + BLOB_ID;
+
 let balance = 100, opened = 0, giftsCount = 0, inventory = {};
-let spinning = false, lastCase = "lucky", pending = {}, authOk = false;
+let spinning = false, lastCase = "lucky";
+let myId = (tg.initDataUnsafe && tg.initDataUnsafe.user) ? tg.initDataUnsafe.user.id : 0;
+let myName = (tg.initDataUnsafe && tg.initDataUnsafe.user) ? tg.initDataUnsafe.user.first_name : "";
+let myUser = (tg.initDataUnsafe && tg.initDataUnsafe.user) ? (tg.initDataUnsafe.user.username || "") : "";
+let lastRemoteBalance = null;
+let cloudOk = !!BLOB_ID && BLOB_ID.indexOf("СЮДА") === -1;
 
 const ITEMS = {
   bear:    { name:"Мишка",    emoji:"🧸", value:25 },
@@ -286,32 +295,68 @@ function updateUI(){
   document.getElementById("gifts-count").textContent = giftsCount;
 }
 
-function save(d = {}){
-  if(d.balance) pending.balance = (pending.balance||0) + d.balance;
-  if(d.opened) pending.opened = (pending.opened||0) + d.opened;
-  if(d.gifts) pending.gifts = (pending.gifts||0) + d.gifts;
-  if(d.inventory_add) pending.inventory_add = d.inventory_add;
-  if(d.inventory_del) pending.inventory_del = d.inventory_del;
+function saveLocal(){
+  localStorage.setItem("duck_balance", balance);
+  localStorage.setItem("duck_opened", opened);
+  localStorage.setItem("duck_gifts", giftsCount);
+  localStorage.setItem("duck_inv", JSON.stringify(inventory));
   updateUI();
-  if(!authOk) return;
-  fetch("/api/update", {method:"POST", headers:{"Content-Type":"application/json"},
-    body: JSON.stringify({initData: tg.initData, ...pending})})
-    .then(r=>r.json())
-    .then(s=>{
-      if(s && typeof s.balance === "number"){
-        balance = s.balance; opened = s.opened; giftsCount = s.gifts; inventory = s.inventory || {};
-        pending = {};
-        updateUI(); renderUpgrader(); renderProfile();
-      }
-    }).catch(()=>{});
 }
+
+/* ===== ОБЛАКО ===== */
+let q = Promise.resolve();
+function cloudSave(){
+  if(!cloudOk || !myId) return;
+  q = q.then(async ()=>{
+    try{
+      const db = await fetch(API).then(r=>r.json());
+      if(!db || !db.users) return;
+      const key = String(myId);
+      if(!db.users[key]) db.users[key] = {name:myName, username:myUser, balance:0, opened:0, gifts:0, inventory:{}};
+      const u = db.users[key];
+      u.name = myName; u.username = myUser;
+      u.balance = balance; u.opened = opened; u.gifts = giftsCount; u.inventory = inventory;
+      await fetch(API, {method:"PUT", headers:{"Content-Type":"application/json","Accept":"application/json"}, body:JSON.stringify(db)});
+      lastRemoteBalance = u.balance;
+    }catch(e){}
+  }).catch(()=>{});
+}
+
+function save(d = {}){
+  if(d.balance) balance = Math.max(0, balance + d.balance);
+  if(d.opened) opened = Math.max(0, opened + d.opened);
+  if(d.gifts) giftsCount = Math.max(0, giftsCount + d.gifts);
+  if(d.inventory_add) inventory[d.inventory_add] = (inventory[d.inventory_add]||0)+1;
+  if(d.inventory_del && inventory[d.inventory_del]){
+    inventory[d.inventory_del]--;
+    if(inventory[d.inventory_del] <= 0) delete inventory[d.inventory_del];
+  }
+  saveLocal();
+  cloudSave();
+}
+
+/* Каждые 3 секунды проверяем облако — сюда доходит /add от бота */
+setInterval(async ()=>{
+  if(!cloudOk || !myId) return;
+  try{
+    const db = await fetch(API).then(r=>r.json());
+    if(!db || !db.users) return;
+    const u = db.users[String(myId)];
+    if(!u) return;
+    if(lastRemoteBalance !== null && u.balance !== lastRemoteBalance){
+      balance = u.balance; opened = u.opened; giftsCount = u.gifts; inventory = u.inventory || {};
+      saveLocal(); renderUpgrader(); renderProfile();
+    }
+    lastRemoteBalance = u.balance;
+  }catch(e){}
+}, 3000);
 
 /* ===== КЕЙСЫ ===== */
 function renderCases(){
   document.getElementById("page-cases").innerHTML = CASES.map(c => `
     <div class="card">
       ${c.img
-        ? `<img src="${c.img}" alt="${c.name}" onerror="this.outerHTML='<div class=big-emoji>${c.emoji}</div>'">`
+        ? `<img src="${c.img}${IMG_V}" alt="${c.name}" onerror="this.outerHTML='<div class=big-emoji>${c.emoji}</div>'">`
         : `<div class="big-emoji">${c.emoji}</div>`}
       <h2>${c.emoji} ${c.name}</h2>
       <div class="price">${c.price} ⭐</div>
@@ -356,9 +401,7 @@ function showRoulette(c, prize){
     strip.style.transform = "translateX(-"+target+"px)";
   }));
   setTimeout(()=>{
-    const d = {balance: -c.price + (prize.item?0:prize.value), opened: 1};
-    if(prize.item) d.inventory_add = prize.item;
-    save(d);
+    save({balance: -c.price + (prize.item?0:prize.value), opened: 1, inventory_add: prize.item || undefined});
     const got = prize.item ? ITEMS[prize.item].emoji+" "+prize.name+" → в инвентарь!" : "+"+prize.value+"⭐";
     document.getElementById("r-result").innerHTML = (prize.rare?"🎉 ":"")+"Выпало: <b>"+prize.html+" "+prize.name+"</b> — "+got;
     document.getElementById("r-again").style.display = "inline-block";
@@ -696,14 +739,15 @@ function bjEnd(win, msg){
 
 /* ===== ПОДАРКИ ===== */
 function buyGift(kind){
-  const gifts = { bear:{name:"Мишка",emoji:"🧸",price:25}, rose:{name:"Роза",emoji:"🌹",price:50}, diamond:{name:"Алмаз",emoji:"💎",price:75}, nft:{name:"NFT",emoji:"🖼️",price:600} };
+  const gifts = { bear:{name:"Мишка",emoji:"🧸",price:25}, rose:{name:"Роза",emoji:"🌹",price:50}, diamond:{name:"Алмаз",emoji:"💎",price:150}, nft:{name:"NFT",emoji:"🖼️",price:600} };
   const g = gifts[kind];
   if(balance < g.price){ alert("Не хватает звёзд! Нужно ещё "+(g.price-balance)+"⭐"); return; }
-  const d = {balance: -g.price, gifts: 1};
-  if(kind !== "nft") d.inventory_add = kind;
-  save(d);
-  let msg = "✅ Куплен "+g.emoji+" "+g.name+"! Забирай у @tsartixc";
-  if(kind === "nft") msg = "🖼️ Твой NFT: <b>"+NFTS[Math.floor(Math.random()*NFTS.length)]+"</b>! Забирай у @tsartixc";
+  save({balance: -g.price, gifts: 1, inventory_add: kind});
+  let msg = "✅ Куплен "+g.emoji+" "+g.name+"!\n\nНапиши @tsartixc, чтобы получить подарок!";
+  if(kind === "nft"){
+    save({inventory_del: "nft"});
+    msg = "🖼️ Твой NFT: "+NFTS[Math.floor(Math.random()*NFTS.length)]+"\n\nНапиши @tsartixc, чтобы получить подарок!";
+  }
   alert(msg);
 }
 
@@ -734,21 +778,29 @@ if(tg.initDataUnsafe && tg.initDataUnsafe.user){
 
 /* ===== СТАРТ ===== */
 (async function init(){
-  try{
-    const r = await fetch("/api/state", {method:"POST", headers:{"Content-Type":"application/json"},
-      body: JSON.stringify({initData: tg.initData || ""})});
-    const s = await r.json();
-    if(s.error) throw new Error("auth");
-    balance = s.balance; opened = s.opened; giftsCount = s.gifts; inventory = s.inventory || {};
-    authOk = true;
-  }catch(e){
-    authOk = false;
+  balance = parseInt(localStorage.getItem("duck_balance") || "100");
+  opened = parseInt(localStorage.getItem("duck_opened") || "0");
+  giftsCount = parseInt(localStorage.getItem("duck_gifts") || "0");
+  inventory = JSON.parse(localStorage.getItem("duck_inv") || "{}");
+  renderCases(); renderGames(); renderUpgrader(); renderProfile(); updateUI();
+
+  if(cloudOk && myId){
+    try{
+      const db = await fetch(API).then(r=>r.json());
+      if(db && db.users){
+        const key = String(myId);
+        let u = db.users[key];
+        if(!u){
+          db.users[key] = {name:myName, username:myUser, balance:100, opened:0, gifts:0, inventory:{}};
+          u = db.users[key];
+          await fetch(API, {method:"PUT", headers:{"Content-Type":"application/json","Accept":"application/json"}, body:JSON.stringify(db)});
+        }
+        balance = u.balance; opened = u.opened; giftsCount = u.gifts; inventory = u.inventory || {};
+        lastRemoteBalance = u.balance;
+        saveLocal(); renderUpgrader(); renderProfile();
+      }
+    }catch(e){}
   }
-  renderCases();
-  renderGames();
-  renderUpgrader();
-  renderProfile();
-  updateUI();
 })();
 </script>
 </body>
