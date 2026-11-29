@@ -25,12 +25,16 @@
   .btn.gray { background:#2a2a3d; }
   .btn.green { background:#2ecc71; }
   .nav { position:fixed; bottom:0; left:0; right:0; background:#1c1c2e; display:flex; justify-content:space-around; padding:10px 0 16px; z-index:10; }
-  .nav-item { text-align:center; font-size:11px; color:#888; cursor:pointer; flex:1; }
-  .nav-item .icon { font-size:20px; display:block; }
+  .nav-item { text-align:center; font-size:10px; color:#888; cursor:pointer; flex:1; }
+  .nav-item .icon { font-size:18px; display:block; }
   .nav-item.active { color:#7c5cff; }
   .info p { color:#bbb; line-height:1.6; margin-bottom:12px; }
   .profile-item { background:#1c1c2e; border-radius:12px; padding:14px; margin-bottom:10px; display:flex; justify-content:space-between; }
   .gift-btn { background:#2a2a3d; color:#fff; border:1px solid #3d3d55; width:100%; padding:12px; border-radius:12px; font-size:15px; font-weight:bold; cursor:pointer; margin-top:8px; }
+  .w-row { display:flex; justify-content:space-between; align-items:center; gap:10px; background:#2a2a3d; border-radius:12px; padding:10px 12px; margin:8px 0; }
+  .w-item { font-size:16px; text-align:left; }
+  .w-item small { display:block; font-size:11px; color:#aaa; }
+  .w-row .btn { width:auto; padding:10px 16px; font-size:14px; flex-shrink:0; }
 
   @keyframes pop { 0%{transform:scale(.3);opacity:0} 60%{transform:scale(1.25)} 100%{transform:scale(1);opacity:1} }
   .pop { animation:pop .5s ease; }
@@ -110,7 +114,7 @@
   <div class="card">
     <div class="big-emoji">🎁</div>
     <h2>Магазин</h2>
-    <p class="chances">Обменяй звёзды на подарки.<br>После покупки напиши <b>@tsartixc</b> — и получишь подарок!</p>
+    <p class="chances">Обменяй звёзды на подарки.<br>После покупки подарок появится во вкладке <b>📤 Вывести</b> — забери его там!</p>
   </div>
   <div class="card">
     <div style="font-size:50px">🧸</div>
@@ -132,10 +136,21 @@
   </div>
   <div class="card">
     <div style="font-size:50px">🖼️</div>
-    <h2>Рандом NFT</h2>
-    <p class="chances">Случайный NFT из коллекции</p>
+    <h2>NFT</h2>
+    <p class="chances">Случайный NFT из коллекции.<br>Какой выпадет — узнаешь при выводе!</p>
     <div class="price">600 ⭐</div>
     <button class="gift-btn" onclick="buyGift('nft')">Купить</button>
+  </div>
+</div>
+<div class="page" id="page-withdraw">
+  <div class="card">
+    <div class="big-emoji">📤</div>
+    <h2>Вывод подарков</h2>
+    <p class="chances">Выбери подарок ниже и нажми «Вывести» — откроется чат с <b>@tsartixc</b> с готовым сообщением. Отправь его, и получишь подарок!</p>
+  </div>
+  <div class="card">
+    <h2>🎒 Мои подарки</h2>
+    <div id="withdraw-list"><span class="chances">Пусто</span></div>
   </div>
 </div>
 <div class="page" id="page-profile">
@@ -159,7 +174,7 @@
     <p>📦 <b>Кейсы</b> — крути рулетку и выбивай призы.</p>
     <p>⚙️ <b>Апгрейдор</b> — улучшай предметы по цепочке. Не угадаешь — предмет сгорит.</p>
     <p>🎮 <b>Игры</b> — Мины, Краш, Блекджек и другие.</p>
-    <p>🎁 <b>Подарки</b> — купил? Напиши <b>@tsartixc</b>, чтобы получить подарок.</p>
+    <p>🎁 <b>Подарки</b> — купил? Открой вкладку <b>📤 Вывести</b>, нажми «Вывести» у подарка и отправь сообщение @tsartixc.</p>
     <p>💬 <b>Вопросы, предложения, проблемы</b> — пиши <b>@tsartixc</b></p>
   </div>
 </div>
@@ -169,6 +184,7 @@
   <div class="nav-item" data-page="games"><span class="icon">🎮</span>Игры</div>
   <div class="nav-item" data-page="upgrade"><span class="icon">⚙️</span>Апгрейд</div>
   <div class="nav-item" data-page="gifts"><span class="icon">🎁</span>Подарки</div>
+  <div class="nav-item" data-page="withdraw"><span class="icon">📤</span>Вывести</div>
   <div class="nav-item" data-page="profile"><span class="icon">👤</span>Профиль</div>
   <div class="nav-item" data-page="help"><span class="icon">💬</span>Помощь</div>
 </div>
@@ -203,7 +219,7 @@
 const tg = window.Telegram.WebApp;
 tg.expand();
 
-const IMG_V = "?v=16";
+const IMG_V = "?v=17";
 
 let balance = 100, opened = 0, giftsCount = 0, inventory = {};
 let spinning = false, lastCase = "lucky";
@@ -297,7 +313,7 @@ function save(){
   updateUI();
 }
 
-/* ===== ВЫДАЧА ЗВЁЗД ОТ АДМИНА (кнопка из бота) ===== */
+/* ===== ВЫДАЧА ЗВЁЗД ОТ АДМИНА ===== */
 function handleGive(){
   try{
     const p = new URLSearchParams(location.search);
@@ -711,7 +727,7 @@ function bjEnd(win, msg){
   document.getElementById("bj-stand").style.display = "none";
 }
 
-/* ===== ПОДАРКИ ===== */
+/* ===== ПОДАРКИ (магазин) ===== */
 function buyGift(kind){
   const gifts = { bear:{name:"Мишка",emoji:"🧸",price:25}, rose:{name:"Роза",emoji:"🌹",price:50}, diamond:{name:"Алмаз",emoji:"💎",price:150}, nft:{name:"NFT",emoji:"🖼️",price:600} };
   const g = gifts[kind];
@@ -720,14 +736,42 @@ function buyGift(kind){
   giftsCount++;
   inventory[kind] = (inventory[kind]||0)+1;
   save();
-  let msg = "✅ Куплен "+g.emoji+" "+g.name+"!\n\nНапиши @tsartixc, чтобы получить подарок!";
-  if(kind === "nft"){
-    inventory[kind]--;
-    if(inventory[kind] <= 0) delete inventory[kind];
-    msg = "🖼️ Твой NFT: "+NFTS[Math.floor(Math.random()*NFTS.length)]+"\n\nНапиши @tsartixc, чтобы получить подарок!";
-  }
-  alert(msg);
-  renderUpgrader(); renderProfile();
+  alert("✅ Куплено: "+g.emoji+" "+g.name+"!\n\nЗабери подарок во вкладке 📤 Вывести — там откроется чат с @tsartixc с готовым сообщением.");
+  renderUpgrader(); renderProfile(); renderWithdraw();
+}
+
+/* ===== ВЫВОД ПОДАРКОВ ===== */
+function renderWithdraw(){
+  const el = document.getElementById("withdraw-list");
+  const keys = Object.keys(inventory).filter(k=>inventory[k]>0);
+  el.innerHTML = keys.length
+    ? keys.map(k=>{
+        const it = ITEMS[k];
+        const label = k==="nft" ? "NFT" : it.emoji+" "+it.name;
+        const cnt = inventory[k]>1 ? " ×"+inventory[k] : "";
+        const sub = k==="nft" ? "Название выпадет при выводе" : "Стоимость: "+it.value+"⭐";
+        return `<div class="w-row">
+          <span class="w-item">${label}${cnt}<small>${sub}</small></span>
+          <button class="btn" onclick="withdrawGift('${k}')">Вывести</button>
+        </div>`;
+      }).join("")
+    : `<span class="chances">Пусто. Купи подарок в магазине!</span>`;
+}
+
+function withdrawGift(kind){
+  const it = ITEMS[kind];
+  const nftName = kind==="nft" ? NFTS[Math.floor(Math.random()*NFTS.length)] : null;
+  const title = nftName ? ("🖼️ "+nftName) : (it.emoji+" "+it.name);
+  const user = (tg.initDataUnsafe && tg.initDataUnsafe.user && tg.initDataUnsafe.user.username)
+    ? "@"+tg.initDataUnsafe.user.username
+    : ("мой id: "+(myId||"неизвестен"));
+  const text = "Хочу вывести подарок: " + title + ". Мой юз: " + user;
+  if(!confirm("Вывести "+title+"?\n\nПодарок исчезнет из инвентаря, а чат с @tsartixc откроется с готовым сообщением. Отправь его, чтобы получить подарок.")) return;
+  inventory[kind]--;
+  if(inventory[kind] <= 0) delete inventory[kind];
+  save();
+  renderWithdraw(); renderProfile(); renderUpgrader();
+  tg.openTelegramLink("https://t.me/tsartixc?text=" + encodeURIComponent(text));
 }
 
 /* ===== ПРОФИЛЬ ===== */
@@ -748,6 +792,7 @@ document.querySelectorAll(".nav-item").forEach(item=>{
     document.getElementById("page-"+item.dataset.page).classList.add("active");
     if(item.dataset.page === "upgrade") renderUpgrader();
     if(item.dataset.page === "profile") renderProfile();
+    if(item.dataset.page === "withdraw") renderWithdraw();
   });
 });
 
@@ -764,6 +809,7 @@ renderCases();
 renderGames();
 renderUpgrader();
 renderProfile();
+renderWithdraw();
 updateUI();
 handleGive();
 </script>
