@@ -209,14 +209,16 @@
 const tg = window.Telegram.WebApp;
 tg.expand();
 
-const IMG_V = "?v=8";
+const IMG_V = "?v=9";
 
-let balance = parseInt(localStorage.getItem("duck_balance") || "100");
-let opened = parseInt(localStorage.getItem("duck_opened") || "0");
-let giftsCount = parseInt(localStorage.getItem("duck_gifts") || "0");
-let inventory = JSON.parse(localStorage.getItem("duck_inv") || "{}");
+let balance = 100;
+let opened = 0;
+let giftsCount = 0;
+let inventory = {};
 let spinning = false;
 let lastCase = "lucky";
+let pending = {};
+let authOk = false;
 
 const ITEMS = {
   bear:    { name:"Мишка",    emoji:"🧸", value:25 },
@@ -291,6 +293,34 @@ const CASES = [
 const NFTS = ["Pixel Duck 🎨", "Golden Ape 🐵", "Crypto Frog 🐸", "Robot Punk 🤖", "Ocean Wave 🌊"];
 const bets = {};
 
+function updateUI(){
+  document.getElementById("balance").textContent = balance;
+  document.getElementById("profile-balance").textContent = balance;
+  document.getElementById("opened").textContent = opened;
+  document.getElementById("gifts-count").textContent = giftsCount;
+}
+
+function save(d = {}){
+  if(d.balance) pending.balance = (pending.balance||0) + d.balance;
+  if(d.opened) pending.opened = (pending.opened||0) + d.opened;
+  if(d.gifts) pending.gifts = (pending.gifts||0) + d.gifts;
+  if(d.inventory_add) pending.inventory_add = d.inventory_add;
+  if(d.inventory_del) pending.inventory_del = d.inventory_del;
+  updateUI();
+  if(!authOk) return;
+  fetch("/api/update", {method:"POST", headers:{"Content-Type":"application/json"},
+    body: JSON.stringify({initData: tg.initData, ...pending})})
+    .then(r=>r.json())
+    .then(s=>{
+      if(s && typeof s.balance === "number"){
+        balance = s.balance; opened = s.opened; giftsCount = s.gifts; inventory = s.inventory || {};
+        pending = {};
+        updateUI();
+        renderUpgrader(); renderProfile();
+      }
+    }).catch(()=>{});
+}
+
 /* ===== КЕЙСЫ ===== */
 function renderCases(){
   document.getElementById("page-cases").innerHTML = CASES.map(c => `
@@ -341,11 +371,9 @@ function showRoulette(c, prize){
     strip.style.transform = "translateX(-"+target+"px)";
   }));
   setTimeout(()=>{
-    balance -= c.price;
-    if(prize.item){ inventory[prize.item] = (inventory[prize.item]||0)+1; }
-    else { balance += prize.value; }
-    opened++;
-    save();
+    const d = {balance: -c.price + (prize.item?0:prize.value), opened: 1};
+    if(prize.item) d.inventory_add = prize.item;
+    save(d);
     const got = prize.item ? ITEMS[prize.item].emoji+" "+prize.name+" → в инвентарь!" : "+"+prize.value+"⭐";
     document.getElementById("r-result").innerHTML = (prize.rare?"🎉 ":"")+"Выпало: <b>"+prize.html+" "+prize.name+"</b> — "+got;
     document.getElementById("r-again").style.display = "inline-block";
@@ -402,10 +430,10 @@ function doUpgrade(){
     marker.style.left = land+"%";
   }));
   setTimeout(()=>{
-    inventory[u.from]--;
-    if(inventory[u.from] <= 0) delete inventory[u.from];
+    const d = {inventory_del: u.from};
+    if(win) d.inventory_add = u.to;
+    save(d);
     if(win){
-      inventory[u.to] = (inventory[u.to]||0)+1;
       document.getElementById("u-result").innerHTML = "🎉 <b>УСПЕХ!</b> Получил "+ITEMS[u.to].emoji+" "+ITEMS[u.to].name;
       modal.classList.add("flash");
       setTimeout(()=>modal.classList.remove("flash"),1000);
@@ -413,7 +441,6 @@ function doUpgrade(){
       document.getElementById("u-result").innerHTML = "💀 Не повезло. "+ITEMS[u.from].emoji+" сгорел";
     }
     upgFrom = null;
-    save(); renderUpgrader(); renderProfile();
   }, 2400);
 }
 
@@ -498,7 +525,7 @@ function getBet(id){ return bets[id] || 10; }
 function tryBet(id){
   const bet = getBet(id);
   if(balance < bet){ document.getElementById("gr-"+id).innerHTML = "Не хватает звёзд! Нужно ещё "+(bet-balance)+"⭐"; return 0; }
-  balance -= bet; save(); return bet;
+  save({balance: -bet}); return bet;
 }
 
 /* Duck Flip */
@@ -507,7 +534,7 @@ function playFlip(){
   const r = document.getElementById("gr-flip");
   r.innerHTML = "<span class='pop'>🦆</span>";
   setTimeout(()=>{
-    if(Math.random() < 0.01){ const win = bet*50; balance += win; save(); r.innerHTML = "<span class='pop'>🎉 ДЖЕКПОТ! +"+win+"⭐</span>"; }
+    if(Math.random() < 0.01){ const win = bet*50; save({balance: win}); r.innerHTML = "<span class='pop'>🎉 ДЖЕКПОТ! +"+win+"⭐</span>"; }
     else r.innerHTML = "🦆 Мимо! −"+bet+"⭐";
   }, 600);
 }
@@ -524,7 +551,7 @@ function playDice(){
     anim.textContent = faces[Math.floor(Math.random()*6)];
     anim.classList.remove("pop"); void anim.offsetWidth; anim.classList.add("pop");
     const r = document.getElementById("gr-dice");
-    if(Math.random() < 0.01){ const win = bet*50; balance += win; save(); r.innerHTML = "<span class='pop'>🎉 ДЖЕКПОТ! +"+win+"⭐</span>"; }
+    if(Math.random() < 0.01){ const win = bet*50; save({balance: win}); r.innerHTML = "<span class='pop'>🎉 ДЖЕКПОТ! +"+win+"⭐</span>"; }
     else r.innerHTML = "Мимо! −"+bet+"⭐";
   }, 1500);
 }
@@ -540,7 +567,7 @@ function playCoin(){
     anim.textContent = Math.random() < .5 ? "🪙" : "🌕";
     anim.classList.remove("pop"); void anim.offsetWidth; anim.classList.add("pop");
     const r = document.getElementById("gr-coin");
-    if(Math.random() < 0.01){ const win = bet*50; balance += win; save(); r.innerHTML = "<span class='pop'>🎉 ДЖЕКПОТ! +"+win+"⭐</span>"; }
+    if(Math.random() < 0.01){ const win = bet*50; save({balance: win}); r.innerHTML = "<span class='pop'>🎉 ДЖЕКПОТ! +"+win+"⭐</span>"; }
     else r.innerHTML = "Мимо! −"+bet+"⭐";
   }, 1500);
 }
@@ -548,11 +575,7 @@ function playCoin(){
 /* Мины */
 const mines = { active:false, bombs:[], opened:0, bet:0 };
 function minesAction(){
-  if(mines.active){
-    cashMines();
-  } else {
-    startMines();
-  }
+  if(mines.active){ cashMines(); } else { startMines(); }
 }
 function startMines(){
   const bet = tryBet("mines"); if(!bet) return;
@@ -599,7 +622,7 @@ function cashMines(){
   if(!mines.active || mines.opened === 0) return;
   mines.active = false;
   const win = Math.round(mines.bet * minesMult());
-  balance += win; save();
+  save({balance: win});
   document.getElementById("mines-btn").textContent = "СТАРТ";
   document.getElementById("gr-mines").innerHTML = "<span class='pop'>✅ Забрал "+win+"⭐</span>";
 }
@@ -634,7 +657,7 @@ function cashCrash(){
   if(!crash.active) return;
   clearInterval(crash.timer); crash.active = false;
   const win = Math.round(crash.bet*crash.mult);
-  balance += win; save();
+  save({balance: win});
   document.getElementById("crash-start").style.display = "block";
   document.getElementById("crash-cash").style.display = "none";
   document.getElementById("gr-crash").innerHTML = "<span class='pop'>✅ Забрал на "+crash.mult.toFixed(2)+"x — +"+win+"⭐</span>";
@@ -662,19 +685,16 @@ function renderBj(){
 function bjHit(){
   bj.p.push(drawCard());
   renderBj();
-  if(sum(bj.p) > 21){
-    bjEnd(false, "Перебор! 💀 −"+bj.bet+"⭐");
-  }
+  if(sum(bj.p) > 21){ bjEnd(false, "Перебор! 💀 −"+bj.bet+"⭐"); }
 }
 function bjStand(){
   while(sum(bj.d) < 17) bj.d.push(drawCard());
   const p = sum(bj.p), d = sum(bj.d);
   if(d > 21 || p > d){
-    const win = bj.bet*2;
-    balance += win; save();
-    bjEnd(true, "<span class='pop'>🎉 Ты выиграл! +"+win+"⭐</span>");
+    save({balance: bj.bet*2});
+    bjEnd(true, "<span class='pop'>🎉 Ты выиграл! +"+(bj.bet*2)+"⭐</span>");
   } else if(p === d){
-    balance += bj.bet; save();
+    save({balance: bj.bet});
     bjEnd(true, "🤝 Ничья. Ставка возвращена");
   } else {
     bjEnd(false, "Дилер ближе к 21 💀 −"+bj.bet+"⭐");
@@ -694,31 +714,15 @@ function buyGift(kind){
   const gifts = { bear:{name:"Мишка",emoji:"🧸",price:25}, rose:{name:"Роза",emoji:"🌹",price:50}, diamond:{name:"Алмаз",emoji:"💎",price:75}, nft:{name:"NFT",emoji:"🖼️",price:600} };
   const g = gifts[kind];
   if(balance < g.price){ alert("Не хватает звёзд! Нужно ещё "+(g.price-balance)+"⭐"); return; }
-  balance -= g.price;
-  giftsCount++;
-  inventory[kind] = (inventory[kind]||0)+1;
-  save();
+  const d = {balance: -g.price, gifts: 1};
+  if(kind !== "nft") d.inventory_add = kind;
+  save(d);
   let msg = "✅ Куплен "+g.emoji+" "+g.name+"! Забирай у @tsartixc";
-  if(kind === "nft"){
-    inventory[kind]--;
-    if(inventory[kind] <= 0) delete inventory[kind];
-    msg = "🖼️ Твой NFT: <b>"+NFTS[Math.floor(Math.random()*NFTS.length)]+"</b>! Забирай у @tsartixc";
-  }
+  if(kind === "nft") msg = "🖼️ Твой NFT: <b>"+NFTS[Math.floor(Math.random()*NFTS.length)]+"</b>! Забирай у @tsartixc";
   alert(msg);
 }
 
-/* ===== СОХРАНЕНИЕ ===== */
-function save(){
-  localStorage.setItem("duck_balance", balance);
-  localStorage.setItem("duck_opened", opened);
-  localStorage.setItem("duck_gifts", giftsCount);
-  localStorage.setItem("duck_inv", JSON.stringify(inventory));
-  document.getElementById("balance").textContent = balance;
-  document.getElementById("profile-balance").textContent = balance;
-  document.getElementById("opened").textContent = opened;
-  document.getElementById("gifts-count").textContent = giftsCount;
-}
-
+/* ===== ПРОФИЛЬ ===== */
 function renderProfile(){
   const inv = document.getElementById("profile-inventory");
   const keys = Object.keys(inventory).filter(k=>inventory[k]>0);
@@ -727,6 +731,7 @@ function renderProfile(){
     : `<span class="chances">Пусто</span>`;
 }
 
+/* ===== НАВИГАЦИЯ ===== */
 document.querySelectorAll(".nav-item").forEach(item=>{
   item.addEventListener("click", ()=>{
     document.querySelectorAll(".nav-item").forEach(i=>i.classList.remove("active"));
@@ -742,11 +747,24 @@ if(tg.initDataUnsafe && tg.initDataUnsafe.user){
   document.getElementById("username").textContent = tg.initDataUnsafe.user.first_name;
 }
 
-renderCases();
-renderGames();
-renderUpgrader();
-renderProfile();
-save();
+/* ===== СТАРТ ===== */
+(async function init(){
+  try{
+    const r = await fetch("/api/state", {method:"POST", headers:{"Content-Type":"application/json"},
+      body: JSON.stringify({initData: tg.initData || ""})});
+    const s = await r.json();
+    if(s.error) throw new Error("auth");
+    balance = s.balance; opened = s.opened; giftsCount = s.gifts; inventory = s.inventory || {};
+    authOk = true;
+  }catch(e){
+    authOk = false;
+  }
+  renderCases();
+  renderGames();
+  renderUpgrader();
+  renderProfile();
+  updateUI();
+})();
 </script>
 </body>
 </html>
