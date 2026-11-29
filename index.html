@@ -24,7 +24,6 @@
   .btn:active { opacity:.8; }
   .btn.gray { background:#2a2a3d; }
   .btn.green { background:#2ecc71; }
-  .btn.red { background:#e74c3c; }
   .btn:disabled { opacity:.4; }
   .nav { position:fixed; bottom:0; left:0; right:0; background:#1c1c2e; display:flex; justify-content:space-around; padding:10px 0 16px; }
   .nav-item { text-align:center; font-size:11px; color:#888; cursor:pointer; flex:1; }
@@ -77,7 +76,7 @@
   #upgrader { display:none; position:fixed; inset:0; background:rgba(10,10,20,.97); z-index:100; padding-top:40px; }
   #upgrader.show { display:block; }
   .u-zone { position:relative; height:56px; background:#2a2a3d; border-radius:12px; margin:16px 12px; overflow:hidden; }
-  .u-winzone { position:absolute; left:50%; top:0; bottom:0; transform:translateX(-50%); background:rgba(126,92,255,.35); border-left:2px solid #7c5cff; border-right:2px solid #7c5cff; }
+  .u-winzone { position:absolute; top:0; bottom:0; background:rgba(126,92,255,.35); border-left:2px solid #7c5cff; border-right:2px solid #7c5cff; }
   .u-marker { position:absolute; top:6px; bottom:6px; width:4px; background:#ffc93c; border-radius:2px; z-index:2; }
   .u-items { display:flex; justify-content:center; align-items:center; gap:16px; font-size:44px; margin:10px 0; }
   .u-arrow { font-size:26px; color:#7c5cff; }
@@ -210,7 +209,7 @@
 const tg = window.Telegram.WebApp;
 tg.expand();
 
-const IMG_V = "?v=7";
+const IMG_V = "?v=8";
 
 let balance = parseInt(localStorage.getItem("duck_balance") || "100");
 let opened = parseInt(localStorage.getItem("duck_opened") || "0");
@@ -388,14 +387,13 @@ function doUpgrade(){
   document.getElementById("u-title").textContent = "⚙️ Апгрейд";
   document.getElementById("u-from-to").innerHTML = ITEMS[u.from].emoji+`<span class="u-arrow">➜</span>`+ITEMS[u.to].emoji;
   const zonePct = Math.max(4, u.chance*100);
-  winzone.style.width = zonePct+"%";
   const zoneStart = (100-zonePct)/2;
+  winzone.style.width = zonePct+"%";
   winzone.style.left = zoneStart+"%";
-  winzone.style.transform = "none";
   document.getElementById("u-result").textContent = "";
   modal.classList.add("show");
-  marker.style.left = "0%";
   marker.style.transition = "none";
+  marker.style.left = "0%";
   requestAnimationFrame(()=>requestAnimationFrame(()=>{
     marker.style.transition = "left 2.2s cubic-bezier(.2,.8,.3,1)";
     const land = win
@@ -409,8 +407,8 @@ function doUpgrade(){
     if(win){
       inventory[u.to] = (inventory[u.to]||0)+1;
       document.getElementById("u-result").innerHTML = "🎉 <b>УСПЕХ!</b> Получил "+ITEMS[u.to].emoji+" "+ITEMS[u.to].name;
-      document.getElementById("upgrader").classList.add("flash");
-      setTimeout(()=>document.getElementById("upgrader").classList.remove("flash"),1000);
+      modal.classList.add("flash");
+      setTimeout(()=>modal.classList.remove("flash"),1000);
     } else {
       document.getElementById("u-result").innerHTML = "💀 Не повезло. "+ITEMS[u.from].emoji+" сгорел";
     }
@@ -424,8 +422,6 @@ function closeUpgrader(){
 }
 
 /* ===== ИГРЫ ===== */
-const GAMES = ["flip","dice","coin","mines","crash","bj"];
-
 function renderGames(){
   document.getElementById("page-games").innerHTML = `
     <div class="card">
@@ -459,7 +455,7 @@ function renderGames(){
       <h2>Мины</h2>
       <p class="chances">25 клеток, 3 бомбы. Открывай клетки и забирай до взрыва.</p>
       ${betRow("mines")}
-      <button class="btn" id="mines-btn" onclick="startMines()">СТАРТ</button>
+      <button class="btn" id="mines-btn" onclick="minesAction()">СТАРТ</button>
       <div class="mines-grid" id="mines-grid" style="display:none"></div>
       <div class="game-result" id="gr-mines"></div>
     </div>
@@ -551,6 +547,13 @@ function playCoin(){
 
 /* Мины */
 const mines = { active:false, bombs:[], opened:0, bet:0 };
+function minesAction(){
+  if(mines.active){
+    cashMines();
+  } else {
+    startMines();
+  }
+}
 function startMines(){
   const bet = tryBet("mines"); if(!bet) return;
   mines.active = true; mines.opened = 0; mines.bet = bet;
@@ -592,7 +595,14 @@ function pickMine(i){
     document.getElementById("gr-mines").textContent = "Множитель: "+m.toFixed(2)+"x — забери: "+Math.round(mines.bet*m)+"⭐";
   }
 }
-document.getElementById("mines-btn").onclick = null;
+function cashMines(){
+  if(!mines.active || mines.opened === 0) return;
+  mines.active = false;
+  const win = Math.round(mines.bet * minesMult());
+  balance += win; save();
+  document.getElementById("mines-btn").textContent = "СТАРТ";
+  document.getElementById("gr-mines").innerHTML = "<span class='pop'>✅ Забрал "+win+"⭐</span>";
+}
 
 /* Краш */
 const crash = { active:false, mult:1, bet:0, timer:null };
