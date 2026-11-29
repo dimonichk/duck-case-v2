@@ -203,17 +203,11 @@
 const tg = window.Telegram.WebApp;
 tg.expand();
 
-const IMG_V = "?v=14";
-const BLOB_ID = "СЮДА_ID_ИЗ_КОНСОЛИ";
-const API = "https://jsonblob.com/api/jsonBlob/" + BLOB_ID;
+const IMG_V = "?v=16";
 
 let balance = 100, opened = 0, giftsCount = 0, inventory = {};
 let spinning = false, lastCase = "lucky";
 let myId = (tg.initDataUnsafe && tg.initDataUnsafe.user) ? tg.initDataUnsafe.user.id : 0;
-let myName = (tg.initDataUnsafe && tg.initDataUnsafe.user) ? tg.initDataUnsafe.user.first_name : "";
-let myUser = (tg.initDataUnsafe && tg.initDataUnsafe.user) ? (tg.initDataUnsafe.user.username || "") : "";
-let lastRemoteBalance = null;
-let cloudOk = !!BLOB_ID && BLOB_ID.indexOf("СЮДА") === -1;
 
 const ITEMS = {
   bear:    { name:"Мишка",    emoji:"🧸", value:25 },
@@ -295,7 +289,7 @@ function updateUI(){
   document.getElementById("gifts-count").textContent = giftsCount;
 }
 
-function saveLocal(){
+function save(){
   localStorage.setItem("duck_balance", balance);
   localStorage.setItem("duck_opened", opened);
   localStorage.setItem("duck_gifts", giftsCount);
@@ -303,53 +297,28 @@ function saveLocal(){
   updateUI();
 }
 
-/* ===== ОБЛАКО ===== */
-let q = Promise.resolve();
-function cloudSave(){
-  if(!cloudOk || !myId) return;
-  q = q.then(async ()=>{
-    try{
-      const db = await fetch(API).then(r=>r.json());
-      if(!db || !db.users) return;
-      const key = String(myId);
-      if(!db.users[key]) db.users[key] = {name:myName, username:myUser, balance:0, opened:0, gifts:0, inventory:{}};
-      const u = db.users[key];
-      u.name = myName; u.username = myUser;
-      u.balance = balance; u.opened = opened; u.gifts = giftsCount; u.inventory = inventory;
-      await fetch(API, {method:"PUT", headers:{"Content-Type":"application/json","Accept":"application/json"}, body:JSON.stringify(db)});
-      lastRemoteBalance = u.balance;
-    }catch(e){}
-  }).catch(()=>{});
-}
-
-function save(d = {}){
-  if(d.balance) balance = Math.max(0, balance + d.balance);
-  if(d.opened) opened = Math.max(0, opened + d.opened);
-  if(d.gifts) giftsCount = Math.max(0, giftsCount + d.gifts);
-  if(d.inventory_add) inventory[d.inventory_add] = (inventory[d.inventory_add]||0)+1;
-  if(d.inventory_del && inventory[d.inventory_del]){
-    inventory[d.inventory_del]--;
-    if(inventory[d.inventory_del] <= 0) delete inventory[d.inventory_del];
-  }
-  saveLocal();
-  cloudSave();
-}
-
-/* Каждые 3 секунды проверяем облако — сюда доходит /add от бота */
-setInterval(async ()=>{
-  if(!cloudOk || !myId) return;
+/* ===== ВЫДАЧА ЗВЁЗД ОТ АДМИНА (кнопка из бота) ===== */
+function handleGive(){
   try{
-    const db = await fetch(API).then(r=>r.json());
-    if(!db || !db.users) return;
-    const u = db.users[String(myId)];
-    if(!u) return;
-    if(lastRemoteBalance !== null && u.balance !== lastRemoteBalance){
-      balance = u.balance; opened = u.opened; giftsCount = u.gifts; inventory = u.inventory || {};
-      saveLocal(); renderUpgrader(); renderProfile();
+    const p = new URLSearchParams(location.search);
+    const give = p.get("give"), uid = p.get("uid"), t = p.get("t");
+    if(!give || !uid || !t) return;
+    if(!myId || String(myId) !== uid) return;
+    const amount = parseInt(give);
+    if(!amount || amount <= 0) return;
+    const key = "give_" + t;
+    const claimed = JSON.parse(localStorage.getItem("duck_claimed") || "[]");
+    if(!claimed.includes(key)){
+      balance += amount;
+      claimed.push(key);
+      localStorage.setItem("duck_claimed", JSON.stringify(claimed.slice(-100)));
+      localStorage.setItem("duck_balance", balance);
+      updateUI();
+      setTimeout(()=>{ tg.showAlert("🎁 Начислено " + amount + "⭐!"); }, 500);
     }
-    lastRemoteBalance = u.balance;
+    history.replaceState(null, "", location.pathname);
   }catch(e){}
-}, 3000);
+}
 
 /* ===== КЕЙСЫ ===== */
 function renderCases(){
@@ -401,7 +370,10 @@ function showRoulette(c, prize){
     strip.style.transform = "translateX(-"+target+"px)";
   }));
   setTimeout(()=>{
-    save({balance: -c.price + (prize.item?0:prize.value), opened: 1, inventory_add: prize.item || undefined});
+    balance = Math.max(0, balance - c.price + (prize.item?0:prize.value));
+    if(prize.item) inventory[prize.item] = (inventory[prize.item]||0)+1;
+    opened++;
+    save();
     const got = prize.item ? ITEMS[prize.item].emoji+" "+prize.name+" → в инвентарь!" : "+"+prize.value+"⭐";
     document.getElementById("r-result").innerHTML = (prize.rare?"🎉 ":"")+"Выпало: <b>"+prize.html+" "+prize.name+"</b> — "+got;
     document.getElementById("r-again").style.display = "inline-block";
@@ -458,9 +430,10 @@ function doUpgrade(){
     marker.style.left = land+"%";
   }));
   setTimeout(()=>{
-    const d = {inventory_del: u.from};
-    if(win) d.inventory_add = u.to;
-    save(d);
+    inventory[u.from]--;
+    if(inventory[u.from] <= 0) delete inventory[u.from];
+    if(win) inventory[u.to] = (inventory[u.to]||0)+1;
+    save();
     if(win){
       document.getElementById("u-result").innerHTML = "🎉 <b>УСПЕХ!</b> Получил "+ITEMS[u.to].emoji+" "+ITEMS[u.to].name;
       modal.classList.add("flash");
@@ -469,6 +442,7 @@ function doUpgrade(){
       document.getElementById("u-result").innerHTML = "💀 Не повезло. "+ITEMS[u.from].emoji+" сгорел";
     }
     upgFrom = null;
+    renderUpgrader(); renderProfile();
   }, 2400);
 }
 
@@ -553,7 +527,7 @@ function getBet(id){ return bets[id] || 10; }
 function tryBet(id){
   const bet = getBet(id);
   if(balance < bet){ document.getElementById("gr-"+id).innerHTML = "Не хватает звёзд! Нужно ещё "+(bet-balance)+"⭐"; return 0; }
-  save({balance: -bet}); return bet;
+  balance -= bet; save(); return bet;
 }
 
 /* Duck Flip */
@@ -562,7 +536,7 @@ function playFlip(){
   const r = document.getElementById("gr-flip");
   r.innerHTML = "<span class='pop'>🦆</span>";
   setTimeout(()=>{
-    if(Math.random() < 0.01){ const win = bet*50; save({balance: win}); r.innerHTML = "<span class='pop'>🎉 ДЖЕКПОТ! +"+win+"⭐</span>"; }
+    if(Math.random() < 0.01){ const win = bet*50; balance += win; save(); r.innerHTML = "<span class='pop'>🎉 ДЖЕКПОТ! +"+win+"⭐</span>"; }
     else r.innerHTML = "🦆 Мимо! −"+bet+"⭐";
   }, 600);
 }
@@ -579,7 +553,7 @@ function playDice(){
     anim.textContent = faces[Math.floor(Math.random()*6)];
     anim.classList.remove("pop"); void anim.offsetWidth; anim.classList.add("pop");
     const r = document.getElementById("gr-dice");
-    if(Math.random() < 0.01){ const win = bet*50; save({balance: win}); r.innerHTML = "<span class='pop'>🎉 ДЖЕКПОТ! +"+win+"⭐</span>"; }
+    if(Math.random() < 0.01){ const win = bet*50; balance += win; save(); r.innerHTML = "<span class='pop'>🎉 ДЖЕКПОТ! +"+win+"⭐</span>"; }
     else r.innerHTML = "Мимо! −"+bet+"⭐";
   }, 1500);
 }
@@ -595,7 +569,7 @@ function playCoin(){
     anim.textContent = Math.random() < .5 ? "🪙" : "🌕";
     anim.classList.remove("pop"); void anim.offsetWidth; anim.classList.add("pop");
     const r = document.getElementById("gr-coin");
-    if(Math.random() < 0.01){ const win = bet*50; save({balance: win}); r.innerHTML = "<span class='pop'>🎉 ДЖЕКПОТ! +"+win+"⭐</span>"; }
+    if(Math.random() < 0.01){ const win = bet*50; balance += win; save(); r.innerHTML = "<span class='pop'>🎉 ДЖЕКПОТ! +"+win+"⭐</span>"; }
     else r.innerHTML = "Мимо! −"+bet+"⭐";
   }, 1500);
 }
@@ -650,7 +624,7 @@ function cashMines(){
   if(!mines.active || mines.opened === 0) return;
   mines.active = false;
   const win = Math.round(mines.bet * minesMult());
-  save({balance: win});
+  balance += win; save();
   document.getElementById("mines-btn").textContent = "СТАРТ";
   document.getElementById("gr-mines").innerHTML = "<span class='pop'>✅ Забрал "+win+"⭐</span>";
 }
@@ -685,7 +659,7 @@ function cashCrash(){
   if(!crash.active) return;
   clearInterval(crash.timer); crash.active = false;
   const win = Math.round(crash.bet*crash.mult);
-  save({balance: win});
+  balance += win; save();
   document.getElementById("crash-start").style.display = "block";
   document.getElementById("crash-cash").style.display = "none";
   document.getElementById("gr-crash").innerHTML = "<span class='pop'>✅ Забрал на "+crash.mult.toFixed(2)+"x — +"+win+"⭐</span>";
@@ -719,10 +693,10 @@ function bjStand(){
   while(sum(bj.d) < 17) bj.d.push(drawCard());
   const p = sum(bj.p), d = sum(bj.d);
   if(d > 21 || p > d){
-    save({balance: bj.bet*2});
+    balance += bj.bet*2; save();
     bjEnd(true, "<span class='pop'>🎉 Ты выиграл! +"+(bj.bet*2)+"⭐</span>");
   } else if(p === d){
-    save({balance: bj.bet});
+    balance += bj.bet; save();
     bjEnd(true, "🤝 Ничья. Ставка возвращена");
   } else {
     bjEnd(false, "Дилер ближе к 21 💀 −"+bj.bet+"⭐");
@@ -742,13 +716,18 @@ function buyGift(kind){
   const gifts = { bear:{name:"Мишка",emoji:"🧸",price:25}, rose:{name:"Роза",emoji:"🌹",price:50}, diamond:{name:"Алмаз",emoji:"💎",price:150}, nft:{name:"NFT",emoji:"🖼️",price:600} };
   const g = gifts[kind];
   if(balance < g.price){ alert("Не хватает звёзд! Нужно ещё "+(g.price-balance)+"⭐"); return; }
-  save({balance: -g.price, gifts: 1, inventory_add: kind});
+  balance -= g.price;
+  giftsCount++;
+  inventory[kind] = (inventory[kind]||0)+1;
+  save();
   let msg = "✅ Куплен "+g.emoji+" "+g.name+"!\n\nНапиши @tsartixc, чтобы получить подарок!";
   if(kind === "nft"){
-    save({inventory_del: "nft"});
+    inventory[kind]--;
+    if(inventory[kind] <= 0) delete inventory[kind];
     msg = "🖼️ Твой NFT: "+NFTS[Math.floor(Math.random()*NFTS.length)]+"\n\nНапиши @tsartixc, чтобы получить подарок!";
   }
   alert(msg);
+  renderUpgrader(); renderProfile();
 }
 
 /* ===== ПРОФИЛЬ ===== */
@@ -777,31 +756,16 @@ if(tg.initDataUnsafe && tg.initDataUnsafe.user){
 }
 
 /* ===== СТАРТ ===== */
-(async function init(){
-  balance = parseInt(localStorage.getItem("duck_balance") || "100");
-  opened = parseInt(localStorage.getItem("duck_opened") || "0");
-  giftsCount = parseInt(localStorage.getItem("duck_gifts") || "0");
-  inventory = JSON.parse(localStorage.getItem("duck_inv") || "{}");
-  renderCases(); renderGames(); renderUpgrader(); renderProfile(); updateUI();
-
-  if(cloudOk && myId){
-    try{
-      const db = await fetch(API).then(r=>r.json());
-      if(db && db.users){
-        const key = String(myId);
-        let u = db.users[key];
-        if(!u){
-          db.users[key] = {name:myName, username:myUser, balance:100, opened:0, gifts:0, inventory:{}};
-          u = db.users[key];
-          await fetch(API, {method:"PUT", headers:{"Content-Type":"application/json","Accept":"application/json"}, body:JSON.stringify(db)});
-        }
-        balance = u.balance; opened = u.opened; giftsCount = u.gifts; inventory = u.inventory || {};
-        lastRemoteBalance = u.balance;
-        saveLocal(); renderUpgrader(); renderProfile();
-      }
-    }catch(e){}
-  }
-})();
+balance = parseInt(localStorage.getItem("duck_balance") || "100");
+opened = parseInt(localStorage.getItem("duck_opened") || "0");
+giftsCount = parseInt(localStorage.getItem("duck_gifts") || "0");
+inventory = JSON.parse(localStorage.getItem("duck_inv") || "{}");
+renderCases();
+renderGames();
+renderUpgrader();
+renderProfile();
+updateUI();
+handleGive();
 </script>
 </body>
 </html>
