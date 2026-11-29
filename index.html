@@ -22,26 +22,25 @@
   .chances { font-size:13px; color:#aaa; margin:8px 0; line-height:1.5; }
   .btn { background:#7c5cff; color:#fff; border:none; width:100%; padding:14px; border-radius:12px; font-size:16px; font-weight:bold; cursor:pointer; }
   .btn:active { opacity:.8; }
-  .btn:disabled { opacity:.4; }
   .nav { position:fixed; bottom:0; left:0; right:0; background:#1c1c2e; display:flex; justify-content:space-around; padding:10px 0 16px; }
   .nav-item { text-align:center; font-size:11px; color:#888; cursor:pointer; flex:1; }
   .nav-item .icon { font-size:20px; display:block; }
   .nav-item.active { color:#7c5cff; }
   .info p { color:#bbb; line-height:1.6; margin-bottom:12px; }
   .profile-item { background:#1c1c2e; border-radius:12px; padding:14px; margin-bottom:10px; display:flex; justify-content:space-between; }
+  .gift-btn { background:#2a2a3d; color:#fff; border:1px solid #3d3d55; width:100%; padding:12px; border-radius:12px; font-size:15px; font-weight:bold; cursor:pointer; margin-top:8px; }
+  .gift-btn:active { opacity:.8; }
 
   /* Рулетка */
   #roulette { display:none; position:fixed; inset:0; background:rgba(10,10,20,.95); z-index:100; padding-top:40px; }
   #roulette.show { display:block; }
   .r-title { text-align:center; font-size:18px; font-weight:bold; margin-bottom:20px; }
   #r-viewport { position:relative; overflow:hidden; height:120px; background:#1c1c2e; border-radius:12px; margin:0 12px; }
-  #r-viewport::before, #r-viewport::after {
-    content:""; position:absolute; top:0; width:60px; height:100%; z-index:2; pointer-events:none;
-  }
+  #r-viewport::before, #r-viewport::after { content:""; position:absolute; top:0; width:60px; height:100%; z-index:2; pointer-events:none; }
   #r-viewport::before { left:0; background:linear-gradient(90deg,#1c1c2e,transparent); }
   #r-viewport::after { right:0; background:linear-gradient(-90deg,#1c1c2e,transparent); }
   .r-marker { position:absolute; left:50%; top:0; bottom:0; width:3px; margin-left:-1.5px; background:#ffc93c; z-index:3; }
-  #r-strip { display:flex; align-items:center; height:100%; padding-left:0; will-change:transform; }
+  #r-strip { display:flex; align-items:center; height:100%; will-change:transform; }
   .r-item { width:90px; height:90px; flex-shrink:0; margin-right:8px; background:#2a2a3d; border-radius:12px; display:flex; align-items:center; justify-content:center; font-size:38px; }
   .r-item .star-num { font-size:20px; font-weight:bold; color:#ffc93c; }
   .r-item.rare { background:#3d2a4d; box-shadow:0 0 12px #a45cff inset; }
@@ -50,11 +49,11 @@
   .r-buttons .btn { flex:1; }
   .btn.gray { background:#2a2a3d; }
 
-  /* Игра */
-  .bet-row { display:flex; gap:8px; justify-content:center; margin:12px 0; }
+  /* Игры */
+  .bet-row { display:flex; gap:8px; justify-content:center; margin:12px 0; flex-wrap:wrap; }
   .bet-chip { background:#2a2a3d; border:2px solid transparent; color:#fff; padding:8px 14px; border-radius:10px; font-size:14px; cursor:pointer; }
   .bet-chip.sel { border-color:#7c5cff; color:#7c5cff; font-weight:bold; }
-  #game-result { min-height:24px; font-size:16px; margin-top:10px; }
+  .game-result { min-height:24px; font-size:16px; margin-top:10px; }
 </style>
 </head>
 <body>
@@ -66,27 +65,41 @@
 
 <div class="page active" id="page-cases"></div>
 
-<div class="page" id="page-games">
-  <div class="card">
-    <div style="font-size:60px">🦆</div>
-    <h2>Duck Flip</h2>
-    <p class="chances">Ставишь звёзды и играешь.<br>Шанс на выигрыш: <b>1%</b> — выплата x50.<br>Остальные 99% — мимо.</p>
-    <div class="bet-row">
-      <button class="bet-chip" onclick="setBet(5)">5⭐</button>
-      <button class="bet-chip sel" onclick="setBet(10)">10⭐</button>
-      <button class="bet-chip" onclick="setBet(25)">25⭐</button>
-      <button class="bet-chip" onclick="setBet(50)">50⭐</button>
-    </div>
-    <button class="btn" onclick="playGame()">ИГРАТЬ</button>
-    <div id="game-result"></div>
-  </div>
-</div>
+<div class="page" id="page-games"></div>
 
 <div class="page" id="page-gifts">
   <div class="card">
     <div class="big-emoji">🎁</div>
-    <h2>Магазин подарков</h2>
-    <p class="chances">Скоро! Обменяй звёзды на призы.</p>
+    <h2>Магазин от @tsartixc</h2>
+    <p class="chances">Обменяй звёзды на подарки от @tsartixc</p>
+  </div>
+  <div class="card">
+    <div style="font-size:50px">🧸</div>
+    <h2>Мишка</h2>
+    <p class="chances">Классический плюшевый друг</p>
+    <div class="price">25 ⭐</div>
+    <button class="gift-btn" onclick="buyGift('bear')">Купить</button>
+  </div>
+  <div class="card">
+    <div style="font-size:50px">🌹</div>
+    <h2>Роза</h2>
+    <p class="chances">Роза для самого лучшего</p>
+    <div class="price">50 ⭐</div>
+    <button class="gift-btn" onclick="buyGift('rose')">Купить</button>
+  </div>
+  <div class="card">
+    <div style="font-size:50px">💎</div>
+    <h2>Алмаз</h2>
+    <p class="chances">Сияет ярче всех</p>
+    <div class="price">75 ⭐</div>
+    <button class="gift-btn" onclick="buyGift('diamond')">Купить</button>
+  </div>
+  <div class="card">
+    <div style="font-size:50px">🖼️</div>
+    <h2>Рандом NFT</h2>
+    <p class="chances">Случайный NFT из коллекции — какой выпадет, такой и твой</p>
+    <div class="price">600 ⭐</div>
+    <button class="gift-btn" onclick="buyGift('nft')">Купить</button>
   </div>
 </div>
 
@@ -98,15 +111,16 @@
   </div>
   <div class="profile-item"><span>⭐ Звёзды</span><span id="profile-balance">100</span></div>
   <div class="profile-item"><span>📦 Открыто кейсов</span><span id="opened">0</span></div>
+  <div class="profile-item"><span>🎁 Подарков куплено</span><span id="gifts-count">0</span></div>
 </div>
 
 <div class="page" id="page-help">
   <div class="card info">
     <h2 style="margin-bottom:12px">Помощь</h2>
     <p>⭐ <b>Звёзды</b> — валюта Duck Case. Получай из кейсов и игр.</p>
-    <p>📦 <b>Кейсы</b> — покупай и крути рулетку.</p>
-    <p>🌹 <b>Роза</b> — главная имба в каждом кейсе. Шанс 1%.</p>
-    <p>❓ Вопросы — пиши разработчику.</p>
+    <p>📦 <b>Кейсы</b> — покупай и крути рулетку. Состав кейсов секретный — попробуй свою удачу!</p>
+    <p>🎁 <b>Подарки</b> — обменивай звёзды на подарки от @tsartixc.</p>
+    <p>💬 <b>Вопросы, предложения, проблемы</b> — пиши <b>@tsartixc</b></p>
   </div>
 </div>
 
@@ -136,17 +150,17 @@
 const tg = window.Telegram.WebApp;
 tg.expand();
 
-const IMG_V = "?v=5";
+const IMG_V = "?v=6";
 
 let balance = parseInt(localStorage.getItem("duck_balance") || "100");
 let opened = parseInt(localStorage.getItem("duck_opened") || "0");
+let giftsCount = parseInt(localStorage.getItem("duck_gifts") || "0");
 let spinning = false;
 let lastCase = "lucky";
 
 const CASES = [
   {
     id:"lucky", name:"Lucky Case", emoji:"🍀", img:"lucky.png", price:15,
-    chances:"1⭐ 49% · 5⭐ 30% · 10⭐ 15% · 🧸 5% · 🌹 1%",
     prizes:[
       {name:"1 звезда", value:1, weight:49, html:"⭐<span class='star-num'>1</span>"},
       {name:"5 звёзд", value:5, weight:30, html:"⭐<span class='star-num'>5</span>"},
@@ -157,60 +171,63 @@ const CASES = [
   },
   {
     id:"duck", name:"Duck Case", emoji:"🦆", img:"duck.png", price:25,
-    chances:"2⭐ 50% · 8⭐ 30% · 20⭐ 14% · 🧸 5% · 🌹 1%",
     prizes:[
       {name:"2 звезды", value:2, weight:50, html:"⭐<span class='star-num'>2</span>"},
       {name:"8 звёзд", value:8, weight:30, html:"⭐<span class='star-num'>8</span>"},
       {name:"20 звёзд", value:20, weight:14, html:"⭐<span class='star-num'>20</span>"},
-      {name:"Мишка", value:80, weight:5, rare:true, html:"🧸"},
-      {name:"Роза", value:250, weight:1, rare:true, html:"🌹"}
+      {name:"Роза", value:80, weight:5, rare:true, html:"🌹"},
+      {name:"Ракета", value:250, weight:1, rare:true, html:"🚀"}
     ]
   },
   {
     id:"golden", name:"Golden Case", emoji:"🥇", img:"golden.png", price:50,
-    chances:"5⭐ 50% · 15⭐ 30% · 40⭐ 14% · 🏆 5% · 🌹 1%",
     prizes:[
       {name:"5 звёзд", value:5, weight:50, html:"⭐<span class='star-num'>5</span>"},
       {name:"15 звёзд", value:15, weight:30, html:"⭐<span class='star-num'>15</span>"},
       {name:"40 звёзд", value:40, weight:14, html:"⭐<span class='star-num'>40</span>"},
-      {name:"Кубок", value:120, weight:5, rare:true, html:"🏆"},
-      {name:"Роза", value:400, weight:1, rare:true, html:"🌹"}
+      {name:"Ракета", value:120, weight:5, rare:true, html:"🚀"},
+      {name:"Кубок", value:400, weight:1, rare:true, html:"🏆"}
     ]
   },
   {
     id:"ruby", name:"Ruby Case", emoji:"💎", img:"ruby.png", price:100,
-    chances:"10⭐ 50% · 35⭐ 30% · 90⭐ 14% · 💎 5% · 🌹 1%",
     prizes:[
       {name:"10 звёзд", value:10, weight:50, html:"⭐<span class='star-num'>10</span>"},
       {name:"35 звёзд", value:35, weight:30, html:"⭐<span class='star-num'>35</span>"},
       {name:"90 звёзд", value:90, weight:14, html:"⭐<span class='star-num'>90</span>"},
       {name:"Алмаз", value:250, weight:5, rare:true, html:"💎"},
-      {name:"Роза", value:800, weight:1, rare:true, html:"🌹"}
+      {name:"150 звёзд", value:150, weight:1, rare:true, html:"⭐<span class='star-num'>150</span>"}
     ]
   },
   {
     id:"ghost", name:"Ghost Case", emoji:"👻", img:"ghost.png", price:150,
-    chances:"20⭐ 50% · 60⭐ 30% · 150⭐ 14% · 👑 5% · 🌹 1%",
     prizes:[
       {name:"20 звёзд", value:20, weight:50, html:"⭐<span class='star-num'>20</span>"},
       {name:"60 звёзд", value:60, weight:30, html:"⭐<span class='star-num'>60</span>"},
       {name:"150 звёзд", value:150, weight:14, html:"⭐<span class='star-num'>150</span>"},
-      {name:"Корона", value:400, weight:5, rare:true, html:"👑"},
-      {name:"Роза", value:1200, weight:1, rare:true, html:"🌹"}
+      {name:"150 звёзд", value:150, weight:5, rare:true, html:"⭐<span class='star-num'>150</span>"},
+      {name:"200 звёзд", value:200, weight:1, rare:true, html:"⭐<span class='star-num'>200</span>"}
     ]
   },
   {
     id:"cosmic", name:"Cosmic Case", emoji:"🌌", img:null, price:300,
-    chances:"40⭐ 50% · 120⭐ 30% · 300⭐ 14% · 🚀 5% · 🌹 1%",
     prizes:[
       {name:"40 звёзд", value:40, weight:50, html:"⭐<span class='star-num'>40</span>"},
       {name:"120 звёзд", value:120, weight:30, html:"⭐<span class='star-num'>120</span>"},
       {name:"300 звёзд", value:300, weight:14, html:"⭐<span class='star-num'>300</span>"},
-      {name:"Ракета", value:800, weight:5, rare:true, html:"🚀"},
-      {name:"Роза", value:2500, weight:1, rare:true, html:"🌹"}
+      {name:"350 звёзд", value:350, weight:5, rare:true, html:"⭐<span class='star-num'>350</span>"},
+      {name:"NFT", value:2500, weight:1, rare:true, html:"🖼️"}
     ]
   }
 ];
+
+const GAMES = [
+  { id:"flip", name:"Duck Flip", emoji:"🦆", desc:"Ставишь звёзды — 1% на джекпот x50, остальные 99% мимо." },
+  { id:"dice", name:"Кубик", emoji:"🎲", desc:"Бросаешь кубик — 1% на джекпот x50, остальные 99% мимо." },
+  { id:"coin", name:"Монетка", emoji:"🪙", desc:"Подбрасываешь монетку — 1% на джекпот x50, остальные 99% мимо." }
+];
+
+const NFTS = ["🎨 Pixel Duck", "🐵 Golden Ape", "🐸 Crypto Frog", "🤖 Robot Punk", "🌊 Ocean Wave"];
 
 function renderCases(){
   document.getElementById("page-cases").innerHTML = CASES.map(c => `
@@ -220,10 +237,49 @@ function renderCases(){
         : `<div class="big-emoji">${c.emoji}</div>`}
       <h2>${c.emoji} ${c.name}</h2>
       <div class="price">${c.price} ⭐</div>
-      <p class="chances">${c.chances}</p>
+      <p class="chances">Содержимое кейса секретное 🤫</p>
       <button class="btn" onclick="openCase('${c.id}')">Купить</button>
     </div>
   `).join("");
+}
+
+function renderGames(){
+  document.getElementById("page-games").innerHTML = GAMES.map(g => `
+    <div class="card">
+      <div style="font-size:50px">${g.emoji}</div>
+      <h2>${g.name}</h2>
+      <p class="chances">${g.desc}</p>
+      <div class="bet-row">
+        <button class="bet-chip g5" data-game="${g.id}" onclick="setBet(${g.id},5)">5⭐</button>
+        <button class="bet-chip g10 sel" data-game="${g.id}" onclick="setBet('${g.id}',10)">10⭐</button>
+        <button class="bet-chip g25" data-game="${g.id}" onclick="setBet('${g.id}',25)">25⭐</button>
+        <button class="bet-chip g50" data-game="${g.id}" onclick="setBet('${g.id}',50)">50⭐</button>
+      </div>
+      <button class="btn" onclick="playGame('${g.id}')">ИГРАТЬ</button>
+      <div class="game-result" id="gr-${g.id}"></div>
+    </div>
+  `).join("");
+}
+
+const bets = {};
+function setBet(gameId, n){
+  bets[gameId] = n;
+  document.querySelectorAll(`.bet-chip[data-game="${gameId}"]`).forEach(b=>b.classList.remove("sel"));
+  event.target.classList.add("sel");
+}
+
+function playGame(id){
+  const bet = bets[id] || 10;
+  const r = document.getElementById("gr-"+id);
+  if(balance < bet){ r.innerHTML = "Не хватает звёзд! Нужно ещё "+(bet-balance)+"⭐"; return; }
+  balance -= bet; save();
+  if(Math.random() < 0.01){
+    const win = bet*50;
+    balance += win; save();
+    r.innerHTML = "🎉 ДЖЕКПОТ! +"+win+"⭐";
+  } else {
+    r.innerHTML = "Мимо! −"+bet+"⭐";
+  }
 }
 
 function rollPrize(c){
@@ -258,9 +314,7 @@ function showRoulette(c, prize){
 
   strip.style.transition = "none";
   strip.style.transform = "translateX(0)";
-
-  const modal = document.getElementById("roulette");
-  modal.classList.add("show");
+  document.getElementById("roulette").classList.add("show");
 
   const vp = document.getElementById("r-viewport");
   const w = strip.children[0].offsetWidth + 8;
@@ -288,31 +342,34 @@ function closeRoulette(){
   document.getElementById("roulette").classList.remove("show");
 }
 
-let gameBet = 10;
-function setBet(n){
-  gameBet = n;
-  document.querySelectorAll(".bet-chip").forEach(b=>b.classList.remove("sel"));
-  event.target.classList.add("sel");
-}
-function playGame(){
-  const r = document.getElementById("game-result");
-  if(balance < gameBet){ r.innerHTML = "Не хватает звёзд! Нужно ещё "+(gameBet-balance)+"⭐"; return; }
-  balance -= gameBet; save();
-  if(Math.random() < 0.01){
-    const win = gameBet*50;
-    balance += win; save();
-    r.innerHTML = "🎉 ДЖЕКПОТ! +"+win+"⭐";
-  } else {
-    r.innerHTML = "🦆 Мимо! −"+gameBet+"⭐";
+function buyGift(kind){
+  const gifts = {
+    bear:   { name:"Мишка",   emoji:"🧸", price:25 },
+    rose:   { name:"Роза",    emoji:"🌹", price:50 },
+    diamond:{ name:"Алмаз",   emoji:"💎", price:75 },
+    nft:    { name:"NFT",     emoji:"🖼️", price:600 }
+  };
+  const g = gifts[kind];
+  if(balance < g.price){ alert("Не хватает звёзд! Нужно ещё "+(g.price-balance)+"⭐"); return; }
+  balance -= g.price;
+  giftsCount++;
+  save();
+  let msg = "✅ Куплен "+g.emoji+" "+g.name+" за "+g.price+"⭐!\nЗабирай у @tsartixc";
+  if(kind === "nft"){
+    const nft = NFTS[Math.floor(Math.random()*NFTS.length)];
+    msg = "🖼️ Твой NFT: <b>"+nft+"</b>!\nЗабирай у @tsartixc";
   }
+  alert(msg);
 }
 
 function save(){
   localStorage.setItem("duck_balance", balance);
   localStorage.setItem("duck_opened", opened);
+  localStorage.setItem("duck_gifts", giftsCount);
   document.getElementById("balance").textContent = balance;
   document.getElementById("profile-balance").textContent = balance;
   document.getElementById("opened").textContent = opened;
+  document.getElementById("gifts-count").textContent = giftsCount;
 }
 
 document.querySelectorAll(".nav-item").forEach(item=>{
@@ -329,6 +386,7 @@ if(tg.initDataUnsafe && tg.initDataUnsafe.user){
 }
 
 renderCases();
+renderGames();
 save();
 </script>
 </body>
