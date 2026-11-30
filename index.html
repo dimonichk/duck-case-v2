@@ -48,15 +48,17 @@
   .btn.green { background:#2ecc71; }
   .btn.purple { background:#7c5cff; }
 
-  /* ===== КАРТОЧКИ КЕЙСОВ: картинка = фон всей карточки ===== */
+  /* ===== КАРТОЧКИ КЕЙСОВ: картинка = фон всей карточки =====
+     Селектор ".card .case-bg" специально сильнее правила ".card img",
+     чтобы картинка растягивалась на всю карточку, а не сжималась в квадрат. */
   .card.case-card { position:relative; overflow:hidden; padding:0; min-height:230px; }
-  .case-bg { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; z-index:0; }
-  .case-overlay { position:absolute; inset:0; z-index:1;
+  .card .case-bg { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; z-index:0; }
+  .card .case-overlay { position:absolute; inset:0; z-index:1;
     background:linear-gradient(180deg, rgba(15,15,20,.05) 0%, rgba(15,15,20,.45) 55%, rgba(15,15,20,.92) 100%); }
-  .case-content { position:relative; z-index:2; padding:16px; display:flex; flex-direction:column; justify-content:flex-end; min-height:230px; }
-  .case-content h2 { font-size:18px; margin:6px 0 4px; text-shadow:0 2px 6px rgba(0,0,0,.6); }
-  .case-content .price { font-size:17px; text-shadow:0 2px 6px rgba(0,0,0,.6); }
-  .case-content .big-emoji { font-size:64px; line-height:80px; }
+  .card .case-content { position:relative; z-index:2; padding:16px; display:flex; flex-direction:column; justify-content:flex-end; min-height:230px; }
+  .card .case-content h2 { font-size:18px; margin:6px 0 4px; text-shadow:0 2px 6px rgba(0,0,0,.6); }
+  .card .case-content .price { font-size:17px; text-shadow:0 2px 6px rgba(0,0,0,.6); }
+  .card .case-content .big-emoji { font-size:64px; line-height:80px; }
 
   .nav { position:fixed; bottom:0; left:0; right:0; background:#16161f; border-top:1px solid #26263a; display:flex; justify-content:space-around; padding:10px 0 16px; z-index:10; }
   .nav-item { text-align:center; font-size:10px; color:#888; cursor:pointer; flex:1; padding:4px 0; border-radius:12px; position:relative; }
@@ -292,7 +294,7 @@
 const tg = window.Telegram.WebApp;
 tg.expand();
 
-const IMG_V = "?v=31";
+const IMG_V = "?v=32";
 
 let balance = 100, opened = 0, giftsCount = 0, inventory = {};
 let spinning = false, lastCase = "lucky";
@@ -368,10 +370,8 @@ const CASES = [
     ]}
 ];
 
-/* Картинка кейса теперь НЕ квадратик по центру, а фон всей карточки:
-   растягивается на всю площадь (object-fit:cover), её собственный фон
-   сливается с карточкой, а поверх лежит затемняющий градиент.
-   Файл ищется сначала в images/, потом в корне. */
+/* Картинка кейса — фон всей карточки. Файл ищется в images/, потом в корне.
+   Селектор ".card .case-bg" сильнее ".card img", поэтому квадрат больше не появляется. */
 function caseImgTag(c){
   if(!c.img) return `<div class="case-content"><div class="big-emoji">${c.emoji}</div><h2>${c.emoji} ${c.name}</h2><div class="price">${c.price} ⭐</div><button class="btn purple" onclick="openCase('${c.id}')">Купить</button></div>`;
   return `<img class="case-bg" src="images/${c.img}${IMG_V}" alt="${c.name}"
