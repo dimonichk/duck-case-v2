@@ -16,7 +16,6 @@
   .page { display:none; padding:0 16px; }
   .page.active { display:block; }
 
-  /* ГЛАВНАЯ: сетка цветных карточек */
   .home-grid { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
   .h-card { height:150px; border-radius:20px; padding:16px; position:relative; overflow:hidden; cursor:pointer; transition:transform .15s; }
   .h-card:active { transform:scale(.96); }
@@ -31,7 +30,6 @@
   .hc-teal   { background:linear-gradient(135deg,#1abc9c,#0e7a66); }
   .hc-gold   { background:linear-gradient(135deg,#ffc93c,#e0940a); }
 
-  /* МЕНЮ: строки-список */
   .m-row { background:#1c1c26; border:1px solid #26263a; border-radius:14px; padding:16px; margin-bottom:10px; display:flex; justify-content:space-between; align-items:center; cursor:pointer; }
   .m-row:active { background:#242434; }
   .m-row .m-left { display:flex; align-items:center; gap:12px; font-size:16px; font-weight:600; }
@@ -185,25 +183,25 @@
     <p class="chances">Обменяй звёзды на подарки.<br>После покупки подарок появится во вкладке <b>📤 Вывести</b> — забери его там!</p>
   </div>
   <div class="card">
-    <img src="images/bear.png?v=20" alt="Мишка" onerror="this.outerHTML='<div class=big-emoji>🧸</div>'">
+    <img src="bear.png?v=21" alt="Мишка" onerror="if(!this.dataset.f){this.dataset.f=1;this.src='images/bear.png?v=21';}else{this.outerHTML='<div class=big-emoji>🧸</div>'}">
     <h2>Мишка</h2>
     <div class="price">25 ⭐</div>
     <button class="gift-btn" onclick="buyGift('bear')">Купить</button>
   </div>
   <div class="card">
-    <img src="images/rose.png?v=20" alt="Роза" onerror="this.outerHTML='<div class=big-emoji>🌹</div>'">
+    <img src="rose.png?v=21" alt="Роза" onerror="if(!this.dataset.f){this.dataset.f=1;this.src='images/rose.png?v=21';}else{this.outerHTML='<div class=big-emoji>🌹</div>'}">
     <h2>Роза</h2>
     <div class="price">50 ⭐</div>
     <button class="gift-btn" onclick="buyGift('rose')">Купить</button>
   </div>
   <div class="card">
-    <img src="images/diamond.png?v=20" alt="Алмаз" onerror="this.outerHTML='<div class=big-emoji>💎</div>'">
+    <img src="diamond.png?v=21" alt="Алмаз" onerror="if(!this.dataset.f){this.dataset.f=1;this.src='images/diamond.png?v=21';}else{this.outerHTML='<div class=big-emoji>💎</div>'}">
     <h2>Алмаз</h2>
     <div class="price">150 ⭐</div>
     <button class="gift-btn" onclick="buyGift('diamond')">Купить</button>
   </div>
   <div class="card">
-    <img src="images/nft.png?v=20" alt="NFT" onerror="this.outerHTML='<div class=big-emoji>🖼️</div>'">
+    <img src="nft.png?v=21" alt="NFT" onerror="if(!this.dataset.f){this.dataset.f=1;this.src='images/nft.png?v=21';}else{this.outerHTML='<div class=big-emoji>🖼️</div>'}">
     <h2>NFT</h2>
     <p class="chances">Случайный NFT из коллекции.<br>Какой выпадет — узнаешь при выводе!</p>
     <div class="price">600 ⭐</div>
@@ -285,7 +283,7 @@
 const tg = window.Telegram.WebApp;
 tg.expand();
 
-const IMG_V = "?v=20";
+const IMG_V = "?v=21";
 
 let balance = 100, opened = 0, giftsCount = 0, inventory = {};
 let spinning = false, lastCase = "lucky";
@@ -311,7 +309,7 @@ const UPGRADES = [
 ];
 
 const CASES = [
-  { id:"lucky", name:"Lucky Case", emoji:"🍀", img:"images/lucky.png", price:15,
+  { id:"lucky", name:"Lucky Case", emoji:"🍀", img:"lucky.png", price:15,
     prizes:[
       {name:"1 звезда", value:1, weight:49, html:"⭐<span class='star-num'>1</span>"},
       {name:"5 звёзд", value:5, weight:30, html:"⭐<span class='star-num'>5</span>"},
@@ -319,7 +317,7 @@ const CASES = [
       {name:"Мишка", weight:5, rare:true, item:"bear", html:"🧸"},
       {name:"Роза", weight:1, rare:true, item:"rose", html:"🌹"}
     ]},
-  { id:"duck", name:"Duck Case", emoji:"🦆", img:"images/duck.png", price:25,
+  { id:"duck", name:"Duck Case", emoji:"🦆", img:"duck.png", price:25,
     prizes:[
       {name:"2 звезды", value:2, weight:50, html:"⭐<span class='star-num'>2</span>"},
       {name:"8 звёзд", value:8, weight:30, html:"⭐<span class='star-num'>8</span>"},
@@ -327,7 +325,7 @@ const CASES = [
       {name:"Роза", weight:5, rare:true, item:"rose", html:"🌹"},
       {name:"Ракета", weight:1, rare:true, item:"rocket", html:"🚀"}
     ]},
-  { id:"golden", name:"Golden Case", emoji:"🥇", img:"images/golden.png", price:50,
+  { id:"golden", name:"Golden Case", emoji:"🥇", img:"golden.png", price:50,
     prizes:[
       {name:"5 звёзд", value:5, weight:50, html:"⭐<span class='star-num'>5</span>"},
       {name:"15 звёзд", value:15, weight:30, html:"⭐<span class='star-num'>15</span>"},
@@ -335,7 +333,7 @@ const CASES = [
       {name:"Ракета", weight:5, rare:true, item:"rocket", html:"🚀"},
       {name:"Кубок", weight:1, rare:true, item:"trophy", html:"🏆"}
     ]},
-  { id:"ruby", name:"Ruby Case", emoji:"💎", img:"images/ruby.png", price:100,
+  { id:"ruby", name:"Ruby Case", emoji:"💎", img:"ruby.png", price:100,
     prizes:[
       {name:"10 звёзд", value:10, weight:50, html:"⭐<span class='star-num'>10</span>"},
       {name:"35 звёзд", value:35, weight:30, html:"⭐<span class='star-num'>35</span>"},
@@ -343,7 +341,7 @@ const CASES = [
       {name:"Алмаз", weight:5, rare:true, item:"diamond", html:"💎"},
       {name:"150 звёзд", value:150, weight:1, rare:true, html:"⭐<span class='star-num'>150</span>"}
     ]},
-  { id:"ghost", name:"Ghost Case", emoji:"👻", img:"images/ghost.png", price:150,
+  { id:"ghost", name:"Ghost Case", emoji:"👻", img:"ghost.png", price:150,
     prizes:[
       {name:"20 звёзд", value:20, weight:50, html:"⭐<span class='star-num'>20</span>"},
       {name:"60 звёзд", value:60, weight:30, html:"⭐<span class='star-num'>60</span>"},
@@ -361,14 +359,19 @@ const CASES = [
     ]}
 ];
 
-/* NFT: имена + картинки. Загрузи в images/: nft1.png ... nft5.png
-   Пока файлов нет — покажется эмодзи, когда загрузишь — картинки подхватятся сами */
+/* Картинки ищутся в двух местах: images/имя.png и корень (имя.png) */
+function caseImgTag(c){
+  if(!c.img) return `<div class="big-emoji">${c.emoji}</div>`;
+  return `<img src="images/${c.img}${IMG_V}" alt="${c.name}"
+    onerror="if(!this.dataset.f){this.dataset.f=1;this.src='${c.img}${IMG_V}';}else{this.outerHTML='<div class=big-emoji>${c.emoji}</div>'}">`;
+}
+
 const NFTS = [
-  {name:"Pixel Duck 🎨", img:"images/nft1.png"},
-  {name:"Golden Ape 🐵", img:"images/nft2.png"},
-  {name:"Crypto Frog 🐸", img:"images/nft3.png"},
-  {name:"Robot Punk 🤖", img:"images/nft4.png"},
-  {name:"Ocean Wave 🌊", img:"images/nft5.png"}
+  {name:"Pixel Duck 🎨", img:"nft1.png"},
+  {name:"Golden Ape 🐵", img:"nft2.png"},
+  {name:"Crypto Frog 🐸", img:"nft3.png"},
+  {name:"Robot Punk 🤖", img:"nft4.png"},
+  {name:"Ocean Wave 🌊", img:"nft5.png"}
 ];
 const bets = {};
 
@@ -423,13 +426,16 @@ function goPage(name){
   window.scrollTo(0,0);
 }
 
+/* КЛИКИ ПО НИЖНЕЙ ПАНЕЛИ — раньше этого не было, исправлено */
+document.querySelectorAll(".nav-item").forEach(item=>{
+  item.addEventListener("click", ()=>goPage(item.dataset.page));
+});
+
 /* ===== КЕЙСЫ ===== */
 function renderCases(){
   document.getElementById("page-cases").innerHTML = CASES.map(c => `
     <div class="card">
-      ${c.img
-        ? `<img src="${c.img}${IMG_V}" alt="${c.name}" onerror="this.outerHTML='<div class=big-emoji>${c.emoji}</div>'">`
-        : `<div class="big-emoji">${c.emoji}</div>`}
+      ${caseImgTag(c)}
       <h2>${c.emoji} ${c.name}</h2>
       <div class="price">${c.price} ⭐</div>
       <button class="btn purple" onclick="openCase('${c.id}')">Купить</button>
@@ -839,7 +845,7 @@ function renderWithdraw(){
         const label = k==="nft" ? "NFT" : (it.emoji+" "+it.name);
         return `<div class="w-row">
           ${k==="nft"
-            ? `<img class="w-img" src="images/nft.png${IMG_V}" onerror="this.style.display='none'"><span class="w-item">${label}${cnt}<small>${sub}</small></span>`
+            ? `<img class="w-img" src="nft.png${IMG_V}" onerror="if(!this.dataset.f){this.dataset.f=1;this.src='images/nft.png${IMG_V}';}else{this.style.display='none'}"><span class="w-item">${label}${cnt}<small>${sub}</small></span>`
             : `<span class="w-item">${label}${cnt}<small>${sub}</small></span>`}
           <button class="btn" onclick="withdrawGift('${k}')">Вывести</button>
         </div>`;
