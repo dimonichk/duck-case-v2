@@ -37,7 +37,6 @@
   .m-row .m-arrow { color:#555; }
 
   .card { background:#1c1c26; border:1px solid #26263a; border-radius:16px; padding:16px; margin-bottom:14px; text-align:center; }
-  .card img { width:110px; height:110px; object-fit:contain; }
   .card .big-emoji { font-size:70px; line-height:110px; }
   .card h2 { font-size:18px; margin:10px 0 4px; }
   .price { color:#ffc93c; font-weight:bold; }
@@ -48,17 +47,19 @@
   .btn.green { background:#2ecc71; }
   .btn.purple { background:#7c5cff; }
 
-  /* ===== КАРТОЧКИ КЕЙСОВ: картинка = фон всей карточки =====
-     Селектор ".card .case-bg" специально сильнее правила ".card img",
-     чтобы картинка растягивалась на всю карточку, а не сжималась в квадрат. */
-  .card.case-card { position:relative; overflow:hidden; padding:0; min-height:230px; }
-  .card .case-bg { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; z-index:0; }
-  .card .case-overlay { position:absolute; inset:0; z-index:1;
-    background:linear-gradient(180deg, rgba(15,15,20,.05) 0%, rgba(15,15,20,.45) 55%, rgba(15,15,20,.92) 100%); }
-  .card .case-content { position:relative; z-index:2; padding:16px; display:flex; flex-direction:column; justify-content:flex-end; min-height:230px; }
-  .card .case-content h2 { font-size:18px; margin:6px 0 4px; text-shadow:0 2px 6px rgba(0,0,0,.6); }
-  .card .case-content .price { font-size:17px; text-shadow:0 2px 6px rgba(0,0,0,.6); }
-  .card .case-content .big-emoji { font-size:64px; line-height:80px; }
+  /* ===== КАРТОЧКИ КЕЙСОВ =====
+     Картинка занимает ВСЮ карточку (не квадратик!). Фон карточки тёмный #15151c —
+     тот же тон, что у самих картинок, поэтому границы картинки не видны.
+     Селектор ".card.case-card .case-bg" сильнее любых правил для img внутри карточки. */
+  .card.case-card { position:relative; overflow:hidden; padding:0; min-height:240px; background:#15151c; text-align:center; }
+  .card.case-card .case-bg { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; z-index:0; }
+  .card.case-card .case-overlay { position:absolute; inset:0; z-index:1;
+    background:linear-gradient(180deg, rgba(15,15,20,0) 0%, rgba(15,15,20,.35) 55%, rgba(15,15,20,.95) 100%); }
+  .card.case-card .case-inner { position:relative; z-index:2; min-height:240px; padding:16px;
+    display:flex; flex-direction:column; justify-content:flex-end; align-items:center; }
+  .card.case-card .case-inner h2 { font-size:18px; margin:6px 0 4px; text-shadow:0 2px 8px rgba(0,0,0,.8); }
+  .card.case-card .case-inner .price { font-size:17px; text-shadow:0 2px 8px rgba(0,0,0,.8); }
+  .card.case-card .case-inner .btn { margin-top:10px; }
 
   .nav { position:fixed; bottom:0; left:0; right:0; background:#16161f; border-top:1px solid #26263a; display:flex; justify-content:space-around; padding:10px 0 16px; z-index:10; }
   .nav-item { text-align:center; font-size:10px; color:#888; cursor:pointer; flex:1; padding:4px 0; border-radius:12px; position:relative; }
@@ -174,7 +175,7 @@
 <div class="page" id="page-games"></div>
 <div class="page" id="page-upgrade">
   <div class="card">
-    <div style="font-size:60px">⚙️</div>
+    <div class="big-emoji">⚙️</div>
     <h2>Апгрейдор</h2>
     <p class="chances">Улучшай предметы по цепочке.<br>Проиграешь — предмет сгорает.</p>
     <div class="inv-grid" id="upg-inventory"></div>
@@ -294,7 +295,7 @@
 const tg = window.Telegram.WebApp;
 tg.expand();
 
-const IMG_V = "?v=32";
+const IMG_V = "?v=33";
 
 let balance = 100, opened = 0, giftsCount = 0, inventory = {};
 let spinning = false, lastCase = "lucky";
@@ -370,14 +371,18 @@ const CASES = [
     ]}
 ];
 
-/* Картинка кейса — фон всей карточки. Файл ищется в images/, потом в корне.
-   Селектор ".card .case-bg" сильнее ".card img", поэтому квадрат больше не появляется. */
+/* Картинка кейса = фон всей карточки, картинка НЕ ограничена квадратом 110px.
+   Файл ищется в images/, при ошибке — в корне репозитория, иначе карточка остаётся тёмной. */
 function caseImgTag(c){
-  if(!c.img) return `<div class="case-content"><div class="big-emoji">${c.emoji}</div><h2>${c.emoji} ${c.name}</h2><div class="price">${c.price} ⭐</div><button class="btn purple" onclick="openCase('${c.id}')">Купить</button></div>`;
+  if(!c.img) return `<div class="case-overlay"></div><div class="case-inner">
+    <h2>${c.emoji} ${c.name}</h2>
+    <div class="price">${c.price} ⭐</div>
+    <button class="btn purple" onclick="openCase('${c.id}')">Купить</button>
+  </div>`;
   return `<img class="case-bg" src="images/${c.img}${IMG_V}" alt="${c.name}"
     onerror="if(!this.dataset.f){this.dataset.f=1;this.src='${c.img}${IMG_V}';}else{this.remove();}">
     <div class="case-overlay"></div>
-    <div class="case-content">
+    <div class="case-inner">
       <h2>${c.emoji} ${c.name}</h2>
       <div class="price">${c.price} ⭐</div>
       <button class="btn purple" onclick="openCase('${c.id}')">Купить</button>
@@ -577,7 +582,7 @@ function closeUpgrader(){
 function renderGames(){
   document.getElementById("page-games").innerHTML = `
     <div class="card">
-      <div style="font-size:50px">🦆</div>
+      <div class="big-emoji">🦆</div>
       <h2>Duck Flip</h2>
       <p class="chances">1% — джекпот x50</p>
       ${betRow("flip")}
@@ -585,7 +590,7 @@ function renderGames(){
       <div class="game-result" id="gr-flip"></div>
     </div>
     <div class="card">
-      <div style="font-size:50px">🎲</div>
+      <div class="big-emoji">🎲</div>
       <h2>Кубик</h2>
       <p class="chances">1% — джекпот x50</p>
       ${betRow("dice")}
@@ -594,7 +599,7 @@ function renderGames(){
       <div class="game-result" id="gr-dice"></div>
     </div>
     <div class="card">
-      <div style="font-size:50px">🪙</div>
+      <div class="big-emoji">🪙</div>
       <h2>Монетка</h2>
       <p class="chances">1% — джекпот x50</p>
       ${betRow("coin")}
@@ -603,7 +608,7 @@ function renderGames(){
       <div class="game-result" id="gr-coin"></div>
     </div>
     <div class="card">
-      <div style="font-size:50px">💣</div>
+      <div class="big-emoji">💣</div>
       <h2>Мины</h2>
       <p class="chances">25 клеток, 3 бомбы. Открывай клетки и забирай до взрыва.</p>
       ${betRow("mines")}
@@ -612,7 +617,7 @@ function renderGames(){
       <div class="game-result" id="gr-mines"></div>
     </div>
     <div class="card">
-      <div style="font-size:50px">📈</div>
+      <div class="big-emoji">📈</div>
       <h2>Краш</h2>
       <p class="chances">Множитель растёт — успей забрать до краша.</p>
       ${betRow("crash")}
@@ -622,7 +627,7 @@ function renderGames(){
       <div class="game-result" id="gr-crash"></div>
     </div>
     <div class="card">
-      <div style="font-size:50px">🃏</div>
+      <div class="big-emoji">🃏</div>
       <h2>Блекджек</h2>
       <p class="chances">Набери ближе к 21, чем дилер. Перебор — проигрыш.</p>
       ${betRow("bj")}
