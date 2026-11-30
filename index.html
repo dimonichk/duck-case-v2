@@ -48,6 +48,16 @@
   .btn.green { background:#2ecc71; }
   .btn.purple { background:#7c5cff; }
 
+  /* ===== КАРТОЧКИ КЕЙСОВ: картинка = фон всей карточки ===== */
+  .card.case-card { position:relative; overflow:hidden; padding:0; min-height:230px; }
+  .case-bg { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; z-index:0; }
+  .case-overlay { position:absolute; inset:0; z-index:1;
+    background:linear-gradient(180deg, rgba(15,15,20,.05) 0%, rgba(15,15,20,.45) 55%, rgba(15,15,20,.92) 100%); }
+  .case-content { position:relative; z-index:2; padding:16px; display:flex; flex-direction:column; justify-content:flex-end; min-height:230px; }
+  .case-content h2 { font-size:18px; margin:6px 0 4px; text-shadow:0 2px 6px rgba(0,0,0,.6); }
+  .case-content .price { font-size:17px; text-shadow:0 2px 6px rgba(0,0,0,.6); }
+  .case-content .big-emoji { font-size:64px; line-height:80px; }
+
   .nav { position:fixed; bottom:0; left:0; right:0; background:#16161f; border-top:1px solid #26263a; display:flex; justify-content:space-around; padding:10px 0 16px; z-index:10; }
   .nav-item { text-align:center; font-size:10px; color:#888; cursor:pointer; flex:1; padding:4px 0; border-radius:12px; position:relative; }
   .nav-item .icon { font-size:20px; display:block; margin-bottom:3px; }
@@ -61,7 +71,6 @@
   .w-item { font-size:16px; text-align:left; }
   .w-item small { display:block; font-size:11px; color:#aaa; }
   .w-row .btn { width:auto; padding:10px 16px; font-size:14px; flex-shrink:0; }
-  .w-img { width:42px; height:42px; object-fit:contain; flex-shrink:0; }
 
   @keyframes pop { 0%{transform:scale(.3);opacity:0} 60%{transform:scale(1.25)} 100%{transform:scale(1);opacity:1} }
   .pop { animation:pop .5s ease; }
@@ -283,7 +292,7 @@
 const tg = window.Telegram.WebApp;
 tg.expand();
 
-const IMG_V = "?v=30";
+const IMG_V = "?v=31";
 
 let balance = 100, opened = 0, giftsCount = 0, inventory = {};
 let spinning = false, lastCase = "lucky";
@@ -308,8 +317,6 @@ const UPGRADES = [
   { from:"stars150",to:"nft",      chance:0.08 }
 ];
 
-/* Картинки кейсов — те, что ты загружал на GitHub.
-   Код ищет их в папке images/, а если не находит — в корне репозитория. */
 const CASES = [
   { id:"lucky", name:"Lucky Case", emoji:"🍀", img:"lucky.png", price:15,
     prizes:[
@@ -361,10 +368,20 @@ const CASES = [
     ]}
 ];
 
+/* Картинка кейса теперь НЕ квадратик по центру, а фон всей карточки:
+   растягивается на всю площадь (object-fit:cover), её собственный фон
+   сливается с карточкой, а поверх лежит затемняющий градиент.
+   Файл ищется сначала в images/, потом в корне. */
 function caseImgTag(c){
-  if(!c.img) return `<div class="big-emoji">${c.emoji}</div>`;
-  return `<img src="images/${c.img}${IMG_V}" alt="${c.name}"
-    onerror="if(!this.dataset.f){this.dataset.f=1;this.src='${c.img}${IMG_V}';}else{this.outerHTML='<div class=big-emoji>${c.emoji}</div>'}">`;
+  if(!c.img) return `<div class="case-content"><div class="big-emoji">${c.emoji}</div><h2>${c.emoji} ${c.name}</h2><div class="price">${c.price} ⭐</div><button class="btn purple" onclick="openCase('${c.id}')">Купить</button></div>`;
+  return `<img class="case-bg" src="images/${c.img}${IMG_V}" alt="${c.name}"
+    onerror="if(!this.dataset.f){this.dataset.f=1;this.src='${c.img}${IMG_V}';}else{this.remove();}">
+    <div class="case-overlay"></div>
+    <div class="case-content">
+      <h2>${c.emoji} ${c.name}</h2>
+      <div class="price">${c.price} ⭐</div>
+      <button class="btn purple" onclick="openCase('${c.id}')">Купить</button>
+    </div>`;
 }
 
 const NFTS = [
@@ -434,11 +451,8 @@ document.querySelectorAll(".nav-item").forEach(item=>{
 /* ===== КЕЙСЫ ===== */
 function renderCases(){
   document.getElementById("page-cases").innerHTML = CASES.map(c => `
-    <div class="card">
+    <div class="card case-card">
       ${caseImgTag(c)}
-      <h2>${c.emoji} ${c.name}</h2>
-      <div class="price">${c.price} ⭐</div>
-      <button class="btn purple" onclick="openCase('${c.id}')">Купить</button>
     </div>
   `).join("");
 }
@@ -683,7 +697,7 @@ function playCoin(){
   }, 1500);
 }
 
-/* Мины — множитель ИСПРАВЛЕН: растёт с первой же клетки и всегда больше ставки */
+/* Мины — честный множитель: растёт с первой же клетки и всегда больше ставки */
 const mines = { active:false, bombs:[], opened:0, bet:0 };
 function minesAction(){
   if(mines.active){ cashMines(); } else { startMines(); }
@@ -705,9 +719,6 @@ function renderMines(){
   document.getElementById("mines-grid").innerHTML =
     Array.from({length:25},(_,i)=>`<button class="mine-cell" id="mc-${i}" onclick="pickMine(${i})">?</button>`).join("");
 }
-/* 25 клеток, 3 бомбы = 22 безопасных.
-   Множитель за k открытых клеток: (22/25) * (21/22) * ... — честная математика,
-   при k=1 даёт 1.14x, дальше растёт. */
 function minesMult(){
   let mult = 1;
   for(let k=1;k<=mines.opened;k++) mult *= (25-k-2) / (25-k) * (25/22);
@@ -777,11 +788,11 @@ function cashCrash(){
   document.getElementById("gr-crash").innerHTML = "<span class='pop'>✅ Забрал на "+crash.mult.toFixed(2)+"x — +"+win+"⭐</span>";
 }
 
-/* Блекджек — туз ИСПРАВЛЕН: считается как 11, а при переборе автоматически как 1 */
+/* Блекджек — туз 11, при переборе автоматически 1 */
 let bj = { p:[], d:[], bet:0, active:false };
 const SUITS = ["♠️","♥️","♦️","♣️"];
 function drawCard(){
-  const r = Math.floor(Math.random()*13)+2; // 2..14, где 14 = туз
+  const r = Math.floor(Math.random()*13)+2;
   const v = r === 14 ? 11 : (r > 10 ? 10 : r);
   const f = ["","2","3","4","5","6","7","8","9","10","В","Д","К","Т"][r-1];
   return { v, f: f + SUITS[Math.floor(Math.random()*4)] };
