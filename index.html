@@ -27,9 +27,9 @@
   .hc-blue   { background:linear-gradient(135deg,#2a6df5,#38b6ff); }
   .hc-green  { background:linear-gradient(135deg,#2ecc71,#159a52); }
   .hc-purple { background:linear-gradient(135deg,#8e5cff,#5c2ec2); }
-  .hc-orange { background:linear-gradient(135deg,#f5a623,#d9741a); }
   .hc-pink   { background:linear-gradient(135deg,#ff5c8a,#c2185b); }
   .hc-teal   { background:linear-gradient(135deg,#1abc9c,#0e7a66); }
+  .hc-gold   { background:linear-gradient(135deg,#ffc93c,#e0940a); }
 
   /* МЕНЮ: строки-список */
   .m-row { background:#1c1c26; border:1px solid #26263a; border-radius:14px; padding:16px; margin-bottom:10px; display:flex; justify-content:space-between; align-items:center; cursor:pointer; }
@@ -63,6 +63,7 @@
   .w-item { font-size:16px; text-align:left; }
   .w-item small { display:block; font-size:11px; color:#aaa; }
   .w-row .btn { width:auto; padding:10px 16px; font-size:14px; flex-shrink:0; }
+  .w-img { width:42px; height:42px; object-fit:contain; flex-shrink:0; }
 
   @keyframes pop { 0%{transform:scale(.3);opacity:0} 60%{transform:scale(1.25)} 100%{transform:scale(1);opacity:1} }
   .pop { animation:pop .5s ease; }
@@ -128,7 +129,7 @@
       <div class="h-title">Кейсы</div><div class="h-sub">6 кейсов с призами</div>
       <div class="big-label">Cases</div><div class="h-emoji">📦</div>
     </div>
-    <div class="h-card hc-gold" onclick="goPage('gifts')" style="background:linear-gradient(135deg,#ffc93c,#e0940a)">
+    <div class="h-card hc-gold" onclick="goPage('gifts')">
       <div class="h-title">Магазин</div><div class="h-sub">Подарки за звёзды</div>
       <div class="big-label">Shop</div><div class="h-emoji">🎁</div>
     </div>
@@ -184,25 +185,25 @@
     <p class="chances">Обменяй звёзды на подарки.<br>После покупки подарок появится во вкладке <b>📤 Вывести</b> — забери его там!</p>
   </div>
   <div class="card">
-    <div style="font-size:50px">🧸</div>
+    <img src="images/bear.png?v=20" alt="Мишка" onerror="this.outerHTML='<div class=big-emoji>🧸</div>'">
     <h2>Мишка</h2>
     <div class="price">25 ⭐</div>
     <button class="gift-btn" onclick="buyGift('bear')">Купить</button>
   </div>
   <div class="card">
-    <div style="font-size:50px">🌹</div>
+    <img src="images/rose.png?v=20" alt="Роза" onerror="this.outerHTML='<div class=big-emoji>🌹</div>'">
     <h2>Роза</h2>
     <div class="price">50 ⭐</div>
     <button class="gift-btn" onclick="buyGift('rose')">Купить</button>
   </div>
   <div class="card">
-    <div style="font-size:50px">💎</div>
+    <img src="images/diamond.png?v=20" alt="Алмаз" onerror="this.outerHTML='<div class=big-emoji>💎</div>'">
     <h2>Алмаз</h2>
     <div class="price">150 ⭐</div>
     <button class="gift-btn" onclick="buyGift('diamond')">Купить</button>
   </div>
   <div class="card">
-    <div style="font-size:50px">🖼️</div>
+    <img src="images/nft.png?v=20" alt="NFT" onerror="this.outerHTML='<div class=big-emoji>🖼️</div>'">
     <h2>NFT</h2>
     <p class="chances">Случайный NFT из коллекции.<br>Какой выпадет — узнаешь при выводе!</p>
     <div class="price">600 ⭐</div>
@@ -284,7 +285,7 @@
 const tg = window.Telegram.WebApp;
 tg.expand();
 
-const IMG_V = "?v=19";
+const IMG_V = "?v=20";
 
 let balance = 100, opened = 0, giftsCount = 0, inventory = {};
 let spinning = false, lastCase = "lucky";
@@ -310,7 +311,7 @@ const UPGRADES = [
 ];
 
 const CASES = [
-  { id:"lucky", name:"Lucky Case", emoji:"🍀", img:"lucky.png", price:15,
+  { id:"lucky", name:"Lucky Case", emoji:"🍀", img:"images/lucky.png", price:15,
     prizes:[
       {name:"1 звезда", value:1, weight:49, html:"⭐<span class='star-num'>1</span>"},
       {name:"5 звёзд", value:5, weight:30, html:"⭐<span class='star-num'>5</span>"},
@@ -318,7 +319,7 @@ const CASES = [
       {name:"Мишка", weight:5, rare:true, item:"bear", html:"🧸"},
       {name:"Роза", weight:1, rare:true, item:"rose", html:"🌹"}
     ]},
-  { id:"duck", name:"Duck Case", emoji:"🦆", img:"duck.png", price:25,
+  { id:"duck", name:"Duck Case", emoji:"🦆", img:"images/duck.png", price:25,
     prizes:[
       {name:"2 звезды", value:2, weight:50, html:"⭐<span class='star-num'>2</span>"},
       {name:"8 звёзд", value:8, weight:30, html:"⭐<span class='star-num'>8</span>"},
@@ -326,7 +327,7 @@ const CASES = [
       {name:"Роза", weight:5, rare:true, item:"rose", html:"🌹"},
       {name:"Ракета", weight:1, rare:true, item:"rocket", html:"🚀"}
     ]},
-  { id:"golden", name:"Golden Case", emoji:"🥇", img:"golden.png", price:50,
+  { id:"golden", name:"Golden Case", emoji:"🥇", img:"images/golden.png", price:50,
     prizes:[
       {name:"5 звёзд", value:5, weight:50, html:"⭐<span class='star-num'>5</span>"},
       {name:"15 звёзд", value:15, weight:30, html:"⭐<span class='star-num'>15</span>"},
@@ -334,7 +335,7 @@ const CASES = [
       {name:"Ракета", weight:5, rare:true, item:"rocket", html:"🚀"},
       {name:"Кубок", weight:1, rare:true, item:"trophy", html:"🏆"}
     ]},
-  { id:"ruby", name:"Ruby Case", emoji:"💎", img:"ruby.png", price:100,
+  { id:"ruby", name:"Ruby Case", emoji:"💎", img:"images/ruby.png", price:100,
     prizes:[
       {name:"10 звёзд", value:10, weight:50, html:"⭐<span class='star-num'>10</span>"},
       {name:"35 звёзд", value:35, weight:30, html:"⭐<span class='star-num'>35</span>"},
@@ -342,7 +343,7 @@ const CASES = [
       {name:"Алмаз", weight:5, rare:true, item:"diamond", html:"💎"},
       {name:"150 звёзд", value:150, weight:1, rare:true, html:"⭐<span class='star-num'>150</span>"}
     ]},
-  { id:"ghost", name:"Ghost Case", emoji:"👻", img:"ghost.png", price:150,
+  { id:"ghost", name:"Ghost Case", emoji:"👻", img:"images/ghost.png", price:150,
     prizes:[
       {name:"20 звёзд", value:20, weight:50, html:"⭐<span class='star-num'>20</span>"},
       {name:"60 звёзд", value:60, weight:30, html:"⭐<span class='star-num'>60</span>"},
@@ -360,7 +361,15 @@ const CASES = [
     ]}
 ];
 
-const NFTS = ["Pixel Duck 🎨", "Golden Ape 🐵", "Crypto Frog 🐸", "Robot Punk 🤖", "Ocean Wave 🌊"];
+/* NFT: имена + картинки. Загрузи в images/: nft1.png ... nft5.png
+   Пока файлов нет — покажется эмодзи, когда загрузишь — картинки подхватятся сами */
+const NFTS = [
+  {name:"Pixel Duck 🎨", img:"images/nft1.png"},
+  {name:"Golden Ape 🐵", img:"images/nft2.png"},
+  {name:"Crypto Frog 🐸", img:"images/nft3.png"},
+  {name:"Robot Punk 🤖", img:"images/nft4.png"},
+  {name:"Ocean Wave 🌊", img:"images/nft5.png"}
+];
 const bets = {};
 
 function updateUI(){
@@ -825,11 +834,13 @@ function renderWithdraw(){
   el.innerHTML = keys.length
     ? keys.map(k=>{
         const it = ITEMS[k];
-        const label = k==="nft" ? "NFT" : it.emoji+" "+it.name;
         const cnt = inventory[k]>1 ? " ×"+inventory[k] : "";
-        const sub = k==="nft" ? "Название выпадет при выводе" : "Стоимость: "+it.value+"⭐";
+        const sub = k==="nft" ? "Название и картинка выпадут при выводе" : "Стоимость: "+it.value+"⭐";
+        const label = k==="nft" ? "NFT" : (it.emoji+" "+it.name);
         return `<div class="w-row">
-          <span class="w-item">${label}${cnt}<small>${sub}</small></span>
+          ${k==="nft"
+            ? `<img class="w-img" src="images/nft.png${IMG_V}" onerror="this.style.display='none'"><span class="w-item">${label}${cnt}<small>${sub}</small></span>`
+            : `<span class="w-item">${label}${cnt}<small>${sub}</small></span>`}
           <button class="btn" onclick="withdrawGift('${k}')">Вывести</button>
         </div>`;
       }).join("")
@@ -838,8 +849,8 @@ function renderWithdraw(){
 
 function withdrawGift(kind){
   const it = ITEMS[kind];
-  const nftName = kind==="nft" ? NFTS[Math.floor(Math.random()*NFTS.length)] : null;
-  const title = nftName ? ("🖼️ "+nftName) : (it.emoji+" "+it.name);
+  const nft = kind==="nft" ? NFTS[Math.floor(Math.random()*NFTS.length)] : null;
+  const title = nft ? ("🖼️ "+nft.name) : (it.emoji+" "+it.name);
   const user = (tg.initDataUnsafe && tg.initDataUnsafe.user && tg.initDataUnsafe.user.username)
     ? "@"+tg.initDataUnsafe.user.username
     : ("мой id: "+(myId||"неизвестен"));
