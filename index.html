@@ -273,7 +273,7 @@
 const tg = window.Telegram.WebApp;
 tg.expand();
 
-const IMG_V = "?v=38";
+const IMG_V = "?v=39";
 
 let balance = 0, opened = 0, giftsCount = 0, inventory = {};
 let spinning = false, lastCase = "lucky";
@@ -290,12 +290,12 @@ const ITEMS = {
 };
 
 /* ===== КАРТИНКИ ПРЕДМЕТОВ =====
-   Файлы в папке images/: item-bear.jpg, item-rose.jpg, item-rocket.jpg,
-   item-trophy.jpg, item-diamond.jpg, item-stars.jpg, item-nft.jpg */
+   Сначала пробует item-XXX.jpg в корне (где лежит index.html),
+   потом item-XXX.png в корне, потом показывает эмодзи. */
 function itemImg(kind){
   const emoji = ITEMS[kind] ? ITEMS[kind].emoji : "";
-  const onError = "if(!this.dataset.f){this.dataset.f=1;this.src='images/"+kind+".png"+IMG_V+"';}else{this.replaceWith(document.createTextNode('"+emoji+"'));}";
-  return `<img src="images/${kind}.jpg${IMG_V}" alt="" onerror="${onError}">`;
+  const onError = "if(!this.dataset.f){this.dataset.f=1;this.src='"+kind+".png"+IMG_V+"';}else{this.replaceWith(document.createTextNode('"+emoji+"'));}";
+  return `<img src="${kind}.jpg${IMG_V}" alt="" onerror="${onError}">`;
 }
 
 const UPGRADES = [
@@ -358,14 +358,15 @@ const CASES = [
     ]}
 ];
 
+/* Картинки кейсов: сначала корень (где они лежат на GitHub), потом папка images/ */
 function caseImgTag(c){
   if(!c.img) return `<div class="case-overlay"></div><div class="case-inner">
     <h2>${c.emoji} ${c.name}</h2>
     <div class="price">${c.price} ⭐</div>
     <button class="btn purple" onclick="openCase('${c.id}')">Купить</button>
   </div>`;
-  return `<img class="case-bg" src="images/${c.img}${IMG_V}" alt="${c.name}"
-    onerror="if(!this.dataset.f){this.dataset.f=1;this.src='${c.img}${IMG_V}';}else{this.remove();}">
+  return `<img class="case-bg" src="${c.img}${IMG_V}" alt="${c.name}"
+    onerror="if(!this.dataset.f){this.dataset.f=1;this.src='images/${c.img}${IMG_V}';}else{this.remove();}">
     <div class="case-overlay"></div>
     <div class="case-inner">
       <h2>${c.emoji} ${c.name}</h2>
@@ -374,8 +375,7 @@ function caseImgTag(c){
     </div>`;
 }
 
-/* Магазин: карточки с картинками подарков
-   Файлы в папке images/: gift-bear.jpg, gift-rose.jpg, gift-diamond.jpg, gift-nft.jpg */
+/* Магазин: сначала gift-XXX.jpg в корне, потом gift-XXX.png в корне */
 const GIFTS = [
   { id:"bear",    name:"Мишка", emoji:"🧸", price:25,  img:"gift-bear" },
   { id:"rose",    name:"Роза",  emoji:"🌹", price:50,  img:"gift-rose" },
@@ -453,8 +453,8 @@ function renderCases(){
 function renderGifts(){
   document.getElementById("gifts-list").innerHTML = GIFTS.map(g => {
     const img = g.img
-      ? `<img class="case-bg" src="images/${g.img}.jpg${IMG_V}" alt="${g.name}"
-           onerror="if(!this.dataset.f){this.dataset.f=1;this.src='images/${g.img}.png${IMG_V}';}else{this.remove();}">`
+      ? `<img class="case-bg" src="${g.img}.jpg${IMG_V}" alt="${g.name}"
+           onerror="if(!this.dataset.f){this.dataset.f=1;this.src='${g.img}.png${IMG_V}';}else{this.remove();}">`
       : "";
     const sub = g.sub ? `<p class="chances">${g.sub}</p>` : "";
     return `<div class="card case-card">
@@ -714,7 +714,7 @@ function playCoin(){
   }, 1500);
 }
 
-/* Мины — честный множитель: растёт с первой же клетки и всегда больше ставки */
+/* Мины */
 const mines = { active:false, bombs:[], opened:0, bet:0 };
 function minesAction(){
   if(mines.active){ cashMines(); } else { startMines(); }
