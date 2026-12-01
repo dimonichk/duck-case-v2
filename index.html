@@ -67,7 +67,6 @@
 
   .info p { color:#bbb; line-height:1.6; margin-bottom:12px; }
   .profile-item { background:#1c1c26; border:1px solid #26263a; border-radius:12px; padding:14px; margin-bottom:10px; display:flex; justify-content:space-between; }
-  .gift-btn { background:#2a2a3d; color:#fff; border:1px solid #3d3d55; width:100%; padding:12px; border-radius:12px; font-size:15px; font-weight:bold; cursor:pointer; margin-top:8px; }
   .w-row { display:flex; justify-content:space-between; align-items:center; gap:10px; background:#242434; border-radius:12px; padding:10px 12px; margin:8px 0; }
   .w-item { font-size:16px; text-align:left; display:flex; align-items:center; gap:10px; }
   .w-item img { width:34px; height:34px; object-fit:contain; }
@@ -274,32 +273,30 @@
 const tg = window.Telegram.WebApp;
 tg.expand();
 
-const IMG_V = "?v=34";
+const IMG_V = "?v=38";
 
 let balance = 0, opened = 0, giftsCount = 0, inventory = {};
 let spinning = false, lastCase = "lucky";
 let myId = (tg.initDataUnsafe && tg.initDataUnsafe.user) ? tg.initDataUnsafe.user.id : 0;
 
-/* ===== КАРТИНКИ ПРЕДМЕТОВ И ПОДАРКОВ =====
-   Файл ищется в images/, при ошибке — в корне репозитория.
-   Имена файлов: item-bear.png, item-rose.png, item-rocket.png, item-trophy.png,
-   item-diamond.png, item-stars.png, item-nft.png
-   gift-bear.png, gift-rose.png, gift-diamond.png, gift-nft.png */
-function itemImg(kind){
-  const file = kind + ".png";
-  return `<img src="images/${file}${IMG_V}" alt=""
-    onerror="if(!this.dataset.f){this.dataset.f=1;this.src='${file}${IMG_V}';}else{this.replaceWith(document.createTextNode('${ITEMS[kind].emoji}'));}">`;
-}
-
 const ITEMS = {
-  bear:    { name:"Мишка",    emoji:"🧸", value:25, img:"item-bear" },
-  rose:    { name:"Роза",     emoji:"🌹", value:50, img:"item-rose" },
-  rocket:  { name:"Ракета",   emoji:"🚀", value:75, img:"item-rocket" },
-  trophy:  { name:"Кубок",    emoji:"🏆", value:100, img:"item-trophy" },
-  diamond: { name:"Алмаз",    emoji:"💎", value:150, img:"item-diamond" },
-  stars150:{ name:"150 звёзд",emoji:"⭐",  value:150, img:"item-stars" },
-  nft:     { name:"NFT",      emoji:"🖼️", value:600, img:"item-nft" }
+  bear:    { name:"Мишка",    emoji:"🧸", value:25 },
+  rose:    { name:"Роза",     emoji:"🌹", value:50 },
+  rocket:  { name:"Ракета",   emoji:"🚀", value:75 },
+  trophy:  { name:"Кубок",    emoji:"🏆", value:100 },
+  diamond: { name:"Алмаз",    emoji:"💎", value:150 },
+  stars150:{ name:"150 звёзд",emoji:"⭐",  value:150 },
+  nft:     { name:"NFT",      emoji:"🖼️", value:600 }
 };
+
+/* ===== КАРТИНКИ ПРЕДМЕТОВ =====
+   Файлы в папке images/: item-bear.jpg, item-rose.jpg, item-rocket.jpg,
+   item-trophy.jpg, item-diamond.jpg, item-stars.jpg, item-nft.jpg */
+function itemImg(kind){
+  const emoji = ITEMS[kind] ? ITEMS[kind].emoji : "";
+  const onError = "if(!this.dataset.f){this.dataset.f=1;this.src='images/"+kind+".png"+IMG_V+"';}else{this.replaceWith(document.createTextNode('"+emoji+"'));}";
+  return `<img src="images/${kind}.jpg${IMG_V}" alt="" onerror="${onError}">`;
+}
 
 const UPGRADES = [
   { from:"bear",    to:"rose",     chance:0.20 },
@@ -361,8 +358,6 @@ const CASES = [
     ]}
 ];
 
-/* Картинка кейса = фон всей карточки, картинка НЕ ограничена квадратом.
-   Файл ищется в images/, при ошибке — в корне репозитория, иначе карточка остаётся тёмной. */
 function caseImgTag(c){
   if(!c.img) return `<div class="case-overlay"></div><div class="case-inner">
     <h2>${c.emoji} ${c.name}</h2>
@@ -379,7 +374,8 @@ function caseImgTag(c){
     </div>`;
 }
 
-/* Магазин: карточки с картинками подарков */
+/* Магазин: карточки с картинками подарков
+   Файлы в папке images/: gift-bear.jpg, gift-rose.jpg, gift-diamond.jpg, gift-nft.jpg */
 const GIFTS = [
   { id:"bear",    name:"Мишка", emoji:"🧸", price:25,  img:"gift-bear" },
   { id:"rose",    name:"Роза",  emoji:"🌹", price:50,  img:"gift-rose" },
@@ -453,12 +449,12 @@ function renderCases(){
   `).join("");
 }
 
-/* ===== МАГАЗИН (карточки с картинками) ===== */
+/* ===== МАГАЗИН ===== */
 function renderGifts(){
   document.getElementById("gifts-list").innerHTML = GIFTS.map(g => {
     const img = g.img
-      ? `<img class="case-bg" src="images/${g.img}.png${IMG_V}" alt="${g.name}"
-           onerror="if(!this.dataset.f){this.dataset.f=1;this.src='${g.img}.png${IMG_V}';}else{this.remove();}">`
+      ? `<img class="case-bg" src="images/${g.img}.jpg${IMG_V}" alt="${g.name}"
+           onerror="if(!this.dataset.f){this.dataset.f=1;this.src='images/${g.img}.png${IMG_V}';}else{this.remove();}">`
       : "";
     const sub = g.sub ? `<p class="chances">${g.sub}</p>` : "";
     return `<div class="card case-card">
