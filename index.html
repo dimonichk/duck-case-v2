@@ -47,17 +47,21 @@
   .btn.green { background:#2ecc71; }
   .btn.purple { background:#7c5cff; }
 
-  /* ===== КАРТОЧКИ С КАРТИНКОЙ-ФОНОМ (кейсы, магазин) ===== */
-  .card.case-card { position:relative; overflow:hidden; padding:0; min-height:240px; background:#15151c; text-align:center; }
-  .card.case-card .case-bg { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; z-index:0; }
-  .card.case-card .case-overlay { position:absolute; inset:0; z-index:1;
-    background:linear-gradient(180deg, rgba(15,15,20,0) 0%, rgba(15,15,20,.35) 55%, rgba(15,15,20,.95) 100%); }
-  .card.case-card .case-inner { position:relative; z-index:2; min-height:240px; padding:16px;
-    display:flex; flex-direction:column; justify-content:flex-end; align-items:center; }
-  .card.case-card .case-inner h2 { font-size:18px; margin:6px 0 4px; text-shadow:0 2px 8px rgba(0,0,0,.8); }
-  .card.case-card .case-inner .price { font-size:17px; text-shadow:0 2px 8px rgba(0,0,0,.8); }
+  /* Аватарка профиля */
+  .avatar { width:88px; height:88px; border-radius:50%; margin:0 auto 4px; overflow:hidden;
+    background:linear-gradient(135deg,#2a6df5,#38b6ff); display:flex; align-items:center; justify-content:center;
+    font-size:36px; font-weight:800; color:#fff; border:2px solid #2a2a3a; }
+  .avatar img { width:100%; height:100%; object-fit:cover; }
+
+  /* ===== КАРТОЧКИ С КАРТИНКОЙ (кейсы, магазин) =====
+     Картинка — обычный блок сверху, целиком, без растягивания */
+  .card.case-card { padding:0; overflow:hidden; background:#15151c; text-align:center; }
+  .card.case-card .case-bg { display:block; width:100%; height:180px; object-fit:contain; background:#101017; }
+  .card.case-card .case-inner { padding:14px 16px 16px; }
+  .card.case-card .case-inner h2 { font-size:18px; margin:4px 0; }
+  .card.case-card .case-inner .price { font-size:17px; }
   .card.case-card .case-inner .btn { margin-top:10px; }
-  .card.case-card .case-inner .chances { text-shadow:0 2px 8px rgba(0,0,0,.8); }
+  .card.case-card .case-inner .chances { margin:6px 0 0; }
 
   .nav { position:fixed; bottom:0; left:0; right:0; background:#16161f; border-top:1px solid #26263a; display:flex; justify-content:space-around; padding:10px 0 16px; z-index:10; }
   .nav-item { text-align:center; font-size:10px; color:#888; cursor:pointer; flex:1; padding:4px 0; border-radius:12px; position:relative; }
@@ -211,8 +215,9 @@
 </div>
 <div class="page" id="page-profile">
   <div class="card">
-    <div class="big-emoji">👤</div>
+    <div class="avatar" id="avatar">🦆</div>
     <h2 id="username">Игрок</h2>
+    <p class="chances" id="user-tag"></p>
     <p class="chances">Твой профиль в Duck Case</p>
   </div>
   <div class="profile-item"><span>⭐ Звёзды</span><span id="profile-balance">0</span></div>
@@ -273,7 +278,7 @@
 const tg = window.Telegram.WebApp;
 tg.expand();
 
-const IMG_V = "?v=39";
+const IMG_V = "?v=40";
 
 let balance = 0, opened = 0, giftsCount = 0, inventory = {};
 let spinning = false, lastCase = "lucky";
@@ -290,8 +295,7 @@ const ITEMS = {
 };
 
 /* ===== КАРТИНКИ ПРЕДМЕТОВ =====
-   Сначала пробует item-XXX.jpg в корне (где лежит index.html),
-   потом item-XXX.png в корне, потом показывает эмодзи. */
+   Сначала пробует item-XXX.jpg в корне, потом item-XXX.png, потом эмодзи. */
 function itemImg(kind){
   const emoji = ITEMS[kind] ? ITEMS[kind].emoji : "";
   const onError = "if(!this.dataset.f){this.dataset.f=1;this.src='"+kind+".png"+IMG_V+"';}else{this.replaceWith(document.createTextNode('"+emoji+"'));}";
@@ -358,16 +362,15 @@ const CASES = [
     ]}
 ];
 
-/* Картинки кейсов: сначала корень (где они лежат на GitHub), потом папка images/ */
+/* Картинки кейсов: сначала корень, потом папка images/ */
 function caseImgTag(c){
-  if(!c.img) return `<div class="case-overlay"></div><div class="case-inner">
+  if(!c.img) return `<div class="case-inner">
     <h2>${c.emoji} ${c.name}</h2>
     <div class="price">${c.price} ⭐</div>
     <button class="btn purple" onclick="openCase('${c.id}')">Купить</button>
   </div>`;
   return `<img class="case-bg" src="${c.img}${IMG_V}" alt="${c.name}"
     onerror="if(!this.dataset.f){this.dataset.f=1;this.src='images/${c.img}${IMG_V}';}else{this.remove();}">
-    <div class="case-overlay"></div>
     <div class="case-inner">
       <h2>${c.emoji} ${c.name}</h2>
       <div class="price">${c.price} ⭐</div>
@@ -375,7 +378,7 @@ function caseImgTag(c){
     </div>`;
 }
 
-/* Магазин: сначала gift-XXX.jpg в корне, потом gift-XXX.png в корне */
+/* Магазин: сначала gift-XXX.jpg в корне, потом gift-XXX.png */
 const GIFTS = [
   { id:"bear",    name:"Мишка", emoji:"🧸", price:25,  img:"gift-bear" },
   { id:"rose",    name:"Роза",  emoji:"🌹", price:50,  img:"gift-rose" },
@@ -459,7 +462,6 @@ function renderGifts(){
     const sub = g.sub ? `<p class="chances">${g.sub}</p>` : "";
     return `<div class="card case-card">
       ${img}
-      <div class="case-overlay"></div>
       <div class="case-inner">
         <h2>${g.emoji} ${g.name}</h2>
         ${sub}
@@ -892,7 +894,6 @@ function renderWithdraw(){
 
 function withdrawGift(kind){
   const it = ITEMS[kind];
-  /* NFT выводится просто как NFT — без случайных названий */
   const title = it.name;
   const user = (tg.initDataUnsafe && tg.initDataUnsafe.user && tg.initDataUnsafe.user.username)
     ? "@"+tg.initDataUnsafe.user.username
@@ -907,7 +908,20 @@ function withdrawGift(kind){
 }
 
 /* ===== ПРОФИЛЬ ===== */
+function renderAvatar(){
+  const el = document.getElementById("avatar");
+  const u = (tg.initDataUnsafe && tg.initDataUnsafe.user) ? tg.initDataUnsafe.user : null;
+  if(u && u.photo_url){
+    el.innerHTML = `<img src="${u.photo_url}" alt="" onerror="this.remove();">`;
+  } else {
+    el.textContent = (u && u.first_name) ? u.first_name[0].toUpperCase() : "🦆";
+  }
+}
+
 function renderProfile(){
+  renderAvatar();
+  const u = (tg.initDataUnsafe && tg.initDataUnsafe.user) ? tg.initDataUnsafe.user : null;
+  document.getElementById("user-tag").textContent = (u && u.username) ? "@"+u.username : "";
   const inv = document.getElementById("profile-inventory");
   const keys = Object.keys(inventory).filter(k=>inventory[k]>0);
   inv.innerHTML = keys.length
