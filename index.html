@@ -3,14 +3,15 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Duck Case</title>
+<title>Duck Case — Winter</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
   * { margin:0; padding:0; box-sizing:border-box; font-family:-apple-system,'Segoe UI',Roboto,sans-serif; }
-  body { background:#0f0f14; color:#fff; padding-bottom:84px; }
+  body { background:linear-gradient(180deg,#0b1628 0%,#12233f 60%,#0f1a2e 100%); color:#fff; padding-bottom:84px; min-height:100vh; }
   .header { padding:16px; display:flex; justify-content:space-between; align-items:center; }
   .header h1 { font-size:20px; }
-  .balance { background:#1c1c26; padding:8px 16px; border-radius:24px; font-weight:bold; font-size:15px; border:1px solid #2a2a3a; }
+  .header h1 .snowflake { color:#8ecbff; }
+  .balance { background:#1b2a45; padding:8px 16px; border-radius:24px; font-weight:bold; font-size:15px; border:1px solid #2c4066; }
   .balance span { color:#ffc93c; margin-right:5px; }
 
   .page { display:none; padding:0 16px; }
@@ -23,32 +24,35 @@
   .h-card .h-sub { font-size:11px; opacity:.75; position:relative; z-index:2; margin-top:2px; }
   .h-card .h-emoji { font-size:52px; position:absolute; bottom:8px; right:10px; z-index:2; filter:drop-shadow(0 4px 8px rgba(0,0,0,.35)); }
   .h-card .big-label { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; font-size:38px; font-weight:800; color:rgba(255,255,255,.10); letter-spacing:3px; text-transform:uppercase; }
-  .hc-blue   { background:linear-gradient(135deg,#2a6df5,#38b6ff); }
+  .hc-blue   { background:linear-gradient(135deg,#2a6df5,#7cc7ff); }
   .hc-green  { background:linear-gradient(135deg,#2ecc71,#159a52); }
   .hc-purple { background:linear-gradient(135deg,#8e5cff,#5c2ec2); }
   .hc-pink   { background:linear-gradient(135deg,#ff5c8a,#c2185b); }
   .hc-teal   { background:linear-gradient(135deg,#1abc9c,#0e7a66); }
   .hc-gold   { background:linear-gradient(135deg,#ffc93c,#e0940a); }
+  .hc-ice    { background:linear-gradient(135deg,#5fb8ff,#a6e2ff); }
+  .h-card .h-cap { position:absolute; top:0; left:0; right:0; height:14px; background:rgba(255,255,255,.85); border-radius:0 0 60% 60%/0 0 14px 14px; z-index:3; }
 
-  .m-row { background:#1c1c26; border:1px solid #26263a; border-radius:14px; padding:16px; margin-bottom:10px; display:flex; justify-content:space-between; align-items:center; cursor:pointer; }
-  .m-row:active { background:#242434; }
+  .m-row { background:#1b2a45; border:1px solid #2c4066; border-radius:14px; padding:16px; margin-bottom:10px; display:flex; justify-content:space-between; align-items:center; cursor:pointer; }
+  .m-row:active { background:#24365c; }
   .m-row .m-left { display:flex; align-items:center; gap:12px; font-size:16px; font-weight:600; }
   .m-row .m-ico { font-size:24px; }
   .m-row .m-arrow { color:#555; }
 
-  .card { background:#1c1c26; border:1px solid #26263a; border-radius:16px; padding:16px; margin-bottom:14px; text-align:center; }
+  .card { background:#1b2a45; border:1px solid #2c4066; border-radius:16px; padding:16px; margin-bottom:14px; text-align:center; }
   .card .big-emoji { font-size:70px; line-height:110px; }
   .card h2 { font-size:18px; margin:10px 0 4px; }
   .price { color:#ffc93c; font-weight:bold; }
-  .chances { font-size:13px; color:#aaa; margin:8px 0; line-height:1.5; }
+  .chances { font-size:13px; color:#9fb3d1; margin:8px 0; line-height:1.5; }
   .btn { background:#3b82f6; color:#fff; border:none; width:100%; padding:14px; border-radius:12px; font-size:16px; font-weight:bold; cursor:pointer; }
   .btn:active { opacity:.8; }
-  .btn.gray { background:#2a2a3d; }
+  .btn.gray { background:#2a3a5c; }
   .btn.green { background:#2ecc71; }
   .btn.purple { background:#7c5cff; }
+  .btn.ice { background:linear-gradient(135deg,#5fb8ff,#3a86d6); }
 
-  /* ===== КАРТОЧКИ С КАРТИНКОЙ-ФОНОМ (кейсы, магазин) — как было ===== */
-  .card.case-card { position:relative; overflow:hidden; padding:0; min-height:240px; background:#15151c; text-align:center; }
+  /* ===== КАРТОЧКИ С КАРТИНКОЙ-ФОНОМ (кейсы, магазин) ===== */
+  .card.case-card { position:relative; overflow:hidden; padding:0; min-height:240px; background:#141e33; text-align:center; }
   .card.case-card .case-bg { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; z-index:0; }
   .card.case-card .case-overlay { position:absolute; inset:0; z-index:1;
     background:linear-gradient(180deg, rgba(15,15,20,0) 0%, rgba(15,15,20,.35) 55%, rgba(15,15,20,.95) 100%); }
@@ -59,45 +63,50 @@
   .card.case-card .case-inner .btn { margin-top:10px; }
   .card.case-card .case-inner .chances { text-shadow:0 2px 8px rgba(0,0,0,.8); }
 
-  /* Аватарка профиля */
   .avatar { width:88px; height:88px; border-radius:50%; margin:0 auto 4px; overflow:hidden;
-    background:linear-gradient(135deg,#2a6df5,#38b6ff); display:flex; align-items:center; justify-content:center;
-    font-size:36px; font-weight:800; color:#fff; border:2px solid #2a2a3a; }
+    background:linear-gradient(135deg,#5fb8ff,#2a6df5); display:flex; align-items:center; justify-content:center;
+    font-size:36px; font-weight:800; color:#fff; border:2px solid #2c4066; }
   .avatar img { width:100%; height:100%; object-fit:cover; }
 
-  .nav { position:fixed; bottom:0; left:0; right:0; background:#16161f; border-top:1px solid #26263a; display:flex; justify-content:space-around; padding:10px 0 16px; z-index:10; }
-  .nav-item { text-align:center; font-size:10px; color:#888; cursor:pointer; flex:1; padding:4px 0; border-radius:12px; position:relative; }
+  .nav { position:fixed; bottom:0; left:0; right:0; background:#101c30; border-top:1px solid #2c4066; display:flex; justify-content:space-around; padding:10px 0 16px; z-index:10; }
+  .nav-item { text-align:center; font-size:10px; color:#7d92b5; cursor:pointer; flex:1; padding:4px 0; border-radius:12px; position:relative; }
   .nav-item .icon { font-size:20px; display:block; margin-bottom:3px; }
   .nav-item.active { color:#fff; }
-  .nav-item.active::before { content:""; position:absolute; top:-2px; left:20%; right:20%; height:3px; border-radius:0 0 3px 3px; background:#3b82f6; }
+  .nav-item.active::before { content:""; position:absolute; top:-2px; left:20%; right:20%; height:3px; border-radius:0 0 3px 3px; background:#8ecbff; }
 
-  .info p { color:#bbb; line-height:1.6; margin-bottom:12px; }
-  .profile-item { background:#1c1c26; border:1px solid #26263a; border-radius:12px; padding:14px; margin-bottom:10px; display:flex; justify-content:space-between; }
-  .w-row { display:flex; justify-content:space-between; align-items:center; gap:10px; background:#242434; border-radius:12px; padding:10px 12px; margin:8px 0; }
+  .info p { color:#b9c8e0; line-height:1.6; margin-bottom:12px; }
+  .profile-item { background:#1b2a45; border:1px solid #2c4066; border-radius:12px; padding:14px; margin-bottom:10px; display:flex; justify-content:space-between; }
+  .w-row { display:flex; justify-content:space-between; align-items:center; gap:10px; background:#24365c; border-radius:12px; padding:10px 12px; margin:8px 0; }
   .w-item { font-size:16px; text-align:left; display:flex; align-items:center; gap:10px; }
   .w-item img { width:34px; height:34px; object-fit:contain; }
-  .w-item small { display:block; font-size:11px; color:#aaa; }
+  .w-item small { display:block; font-size:11px; color:#9fb3d1; }
   .w-row .btn { width:auto; padding:10px 16px; font-size:14px; flex-shrink:0; }
 
   @keyframes pop { 0%{transform:scale(.3);opacity:0} 60%{transform:scale(1.25)} 100%{transform:scale(1);opacity:1} }
   .pop { animation:pop .5s ease; }
   @keyframes shake { 0%,100%{transform:translateX(0)} 25%{transform:translateX(-8px)} 75%{transform:translateX(8px)} }
   .shake { animation:shake .4s ease; }
-  @keyframes flash { 0%,100%{background:#1c1c26} 50%{background:#5c1c1c} }
+  @keyframes flash { 0%,100%{background:#1b2a45} 50%{background:#5c1c1c} }
   .flash { animation:flash .3s ease 3; }
 
-  #roulette { display:none; position:fixed; inset:0; background:rgba(10,10,16,.96); z-index:100; padding-top:40px; }
+  /* ===== СНЕГОПАД ===== */
+  #snow { position:fixed; inset:0; pointer-events:none; z-index:5; overflow:hidden; }
+  .flake { position:absolute; top:-20px; color:#cfe8ff; opacity:.7; animation:fall linear infinite; text-shadow:0 0 6px rgba(140,200,255,.4); }
+  @keyframes fall { to { transform:translateY(110vh) rotate(360deg); } }
+
+  #roulette { display:none; position:fixed; inset:0; background:rgba(10,16,28,.96); z-index:100; padding-top:40px; }
   #roulette.show { display:block; }
   .r-title { text-align:center; font-size:18px; font-weight:bold; margin-bottom:20px; }
-  #r-viewport { position:relative; overflow:hidden; height:120px; background:#1c1c26; border-radius:12px; margin:0 12px; }
+  #r-viewport { position:relative; overflow:hidden; height:120px; background:#1b2a45; border-radius:12px; margin:0 12px; }
   #r-viewport::before, #r-viewport::after { content:""; position:absolute; top:0; width:60px; height:100%; z-index:2; pointer-events:none; }
-  #r-viewport::before { left:0; background:linear-gradient(90deg,#1c1c26,transparent); }
-  #r-viewport::after { right:0; background:linear-gradient(-90deg,#1c1c26,transparent); }
+  #r-viewport::before { left:0; background:linear-gradient(90deg,#1b2a45,transparent); }
+  #r-viewport::after { right:0; background:linear-gradient(-90deg,#1b2a45,transparent); }
   .r-marker { position:absolute; left:50%; top:0; bottom:0; width:3px; margin-left:-1.5px; background:#ffc93c; z-index:3; }
   #r-strip { display:flex; align-items:center; height:100%; will-change:transform; }
-  .r-item { width:90px; height:90px; flex-shrink:0; margin-right:8px; background:#2a2a3d; border-radius:12px; display:flex; align-items:center; justify-content:center; font-size:38px; }
+  .r-item { width:90px; height:90px; flex-shrink:0; margin-right:8px; background:#2a3a5c; border-radius:12px; display:flex; align-items:center; justify-content:center; font-size:38px; }
   .r-item .star-num { font-size:20px; font-weight:bold; color:#ffc93c; }
   .r-item.rare { background:#3d2a4d; box-shadow:0 0 12px #a45cff inset; }
+  .r-item.ice-rare { background:#2a4a6d; box-shadow:0 0 14px #8ecbff inset; }
   .r-item img { width:70px; height:70px; object-fit:contain; }
   .r-result { text-align:center; font-size:17px; margin:22px 12px 14px; min-height:24px; }
   .r-result img { width:40px; height:40px; object-fit:contain; vertical-align:middle; }
@@ -105,38 +114,40 @@
   .r-buttons .btn { flex:1; }
 
   .bet-row { display:flex; gap:8px; justify-content:center; margin:12px 0; flex-wrap:wrap; }
-  .bet-chip { background:#2a2a3d; border:2px solid transparent; color:#fff; padding:8px 14px; border-radius:10px; font-size:14px; cursor:pointer; }
-  .bet-chip.sel { border-color:#3b82f6; color:#3b82f6; font-weight:bold; }
+  .bet-chip { background:#2a3a5c; border:2px solid transparent; color:#fff; padding:8px 14px; border-radius:10px; font-size:14px; cursor:pointer; }
+  .bet-chip.sel { border-color:#8ecbff; color:#8ecbff; font-weight:bold; }
   .game-result { min-height:48px; font-size:16px; margin-top:10px; }
   .dice-anim { font-size:64px; min-height:80px; line-height:80px; }
   .crash-num { font-size:44px; font-weight:bold; color:#2ecc71; min-height:60px; line-height:60px; }
   .crash-num.dead { color:#e74c3c; }
   .mines-grid { display:grid; grid-template-columns:repeat(5,1fr); gap:8px; margin:12px 0; }
-  .mine-cell { background:#2a2a3d; border:none; border-radius:10px; height:48px; font-size:20px; cursor:pointer; color:#fff; }
+  .mine-cell { background:#2a3a5c; border:none; border-radius:10px; height:48px; font-size:20px; cursor:pointer; color:#fff; }
   .mine-cell.safe { background:#1e5c33; }
   .mine-cell.boom { background:#5c1c1c; }
   .mine-cell:disabled { cursor:default; }
   .bj-cards { font-size:36px; letter-spacing:6px; min-height:50px; }
 
-  #upgrader { display:none; position:fixed; inset:0; background:rgba(10,10,16,.97); z-index:100; padding-top:40px; }
+  #upgrader { display:none; position:fixed; inset:0; background:rgba(10,16,28,.97); z-index:100; padding-top:40px; }
   #upgrader.show { display:block; }
-  .u-zone { position:relative; height:56px; background:#2a2a3d; border-radius:12px; margin:16px 12px; overflow:hidden; }
-  .u-winzone { position:absolute; top:0; bottom:0; background:rgba(59,130,246,.35); border-left:2px solid #3b82f6; border-right:2px solid #3b82f6; }
+  .u-zone { position:relative; height:56px; background:#2a3a5c; border-radius:12px; margin:16px 12px; overflow:hidden; }
+  .u-winzone { position:absolute; top:0; bottom:0; background:rgba(59,130,246,.35); border-left:2px solid #8ecbff; border-right:2px solid #8ecbff; }
   .u-marker { position:absolute; top:6px; bottom:6px; width:4px; background:#ffc93c; border-radius:2px; z-index:2; }
   .u-items { display:flex; justify-content:center; align-items:center; gap:16px; font-size:44px; margin:10px 0; }
   .u-items img { width:64px; height:64px; object-fit:contain; }
-  .u-arrow { font-size:26px; color:#3b82f6; }
+  .u-arrow { font-size:26px; color:#8ecbff; }
   .inv-grid { display:flex; flex-wrap:wrap; gap:8px; justify-content:center; margin-top:10px; }
-  .inv-item { background:#2a2a3d; border:2px solid transparent; color:#fff; border-radius:10px; padding:8px 12px; font-size:22px; cursor:pointer; text-align:center; }
+  .inv-item { background:#2a3a5c; border:2px solid transparent; color:#fff; border-radius:10px; padding:8px 12px; font-size:22px; cursor:pointer; text-align:center; }
   .inv-item img { width:40px; height:40px; object-fit:contain; display:block; margin:0 auto; }
-  .inv-item.sel { border-color:#3b82f6; }
-  .inv-item small { display:block; font-size:10px; color:#aaa; }
+  .inv-item.sel { border-color:#8ecbff; }
+  .inv-item small { display:block; font-size:10px; color:#9fb3d1; }
 </style>
 </head>
 <body>
 
+<div id="snow"></div>
+
 <div class="header">
-  <h1>Duck Case</h1>
+  <h1>Duck Case <span class="snowflake">❄️</span></h1>
   <div class="balance"><span>⭐</span><span id="balance">0</span></div>
 </div>
 
@@ -144,28 +155,34 @@
 <div class="page active" id="page-home">
   <div class="home-grid">
     <div class="h-card hc-blue" onclick="goPage('cases')">
-      <div class="h-title">Кейсы</div><div class="h-sub">6 кейсов с призами</div>
+      <div class="h-cap"></div>
+      <div class="h-title">Кейсы</div><div class="h-sub">7 кейсов · зима пришла</div>
       <div class="big-label">Cases</div><div class="h-emoji">📦</div>
     </div>
     <div class="h-card hc-gold" onclick="goPage('gifts')">
+      <div class="h-cap"></div>
       <div class="h-title">Магазин</div><div class="h-sub">Подарки за звёзды</div>
       <div class="big-label">Shop</div><div class="h-emoji">🎁</div>
     </div>
     <div class="h-card hc-green" onclick="goPage('games')">
+      <div class="h-cap"></div>
       <div class="h-title">Игры</div><div class="h-sub">Мины · Краш · Блекджек</div>
       <div class="big-label">Games</div><div class="h-emoji">🎮</div>
     </div>
     <div class="h-card hc-purple" onclick="goPage('upgrade')">
+      <div class="h-cap"></div>
       <div class="h-title">Апгрейд</div><div class="h-sub">Улучшай предметы</div>
       <div class="big-label">Upgrade</div><div class="h-emoji">⚙️</div>
     </div>
     <div class="h-card hc-pink" onclick="goPage('withdraw')">
+      <div class="h-cap"></div>
       <div class="h-title">Вывести</div><div class="h-sub">Забрать подарки</div>
       <div class="big-label">Out</div><div class="h-emoji">📤</div>
     </div>
-    <div class="h-card hc-teal" onclick="goPage('profile')">
+    <div class="h-card hc-ice" onclick="goPage('profile')">
+      <div class="h-cap"></div>
       <div class="h-title">Профиль</div><div class="h-sub">Статистика и инвентарь</div>
-      <div class="big-label">Me</div><div class="h-emoji">👤</div>
+      <div class="big-label">Me</div><div class="h-emoji">☃️</div>
     </div>
   </div>
 </div>
@@ -175,7 +192,7 @@
   <div class="m-row" onclick="goPage('games')"><span class="m-left"><span class="m-ico">🎮</span>Игры</span><span class="m-arrow">›</span></div>
   <div class="m-row" onclick="goPage('upgrade')"><span class="m-left"><span class="m-ico">⚙️</span>Апгрейдор</span><span class="m-arrow">›</span></div>
   <div class="m-row" onclick="goPage('withdraw')"><span class="m-left"><span class="m-ico">📤</span>Вывести подарок</span><span class="m-arrow">›</span></div>
-  <div class="m-row" onclick="goPage('profile')"><span class="m-left"><span class="m-ico">👤</span>Профиль</span><span class="m-arrow">›</span></div>
+  <div class="m-row" onclick="goPage('profile')"><span class="m-left"><span class="m-ico">☃️</span>Профиль</span><span class="m-arrow">›</span></div>
   <div class="m-row" onclick="goPage('help')"><span class="m-left"><span class="m-ico">💬</span>Помощь</span><span class="m-arrow">›</span></div>
 </div>
 
@@ -193,7 +210,7 @@
   </div>
   <div class="card info">
     <h2 style="margin-bottom:8px">Цепочка апгрейда</h2>
-    <p>🧸 → 🌹 → 🚀 → 💎 → ⭐150 → 🖼️<br>🏆 → 💎</p>
+    <p>🧸 → 🌹 → 🚀 → 💎 → ⭐150 → 🖼️<br>🏆 → 💎<br>⛄ → 💎</p>
   </div>
 </div>
 <div class="page" id="page-gifts">
@@ -220,7 +237,7 @@
     <div class="avatar" id="avatar">🦆</div>
     <h2 id="username">Игрок</h2>
     <p class="chances" id="user-tag"></p>
-    <p class="chances">Твой профиль в Duck Case</p>
+    <p class="chances">Твой профиль в Duck Case ❄️</p>
   </div>
   <div class="profile-item"><span>⭐ Звёзды</span><span id="profile-balance">0</span></div>
   <div class="profile-item"><span>📦 Открыто кейсов</span><span id="opened">0</span></div>
@@ -234,7 +251,7 @@
   <div class="card info">
     <h2 style="margin-bottom:12px">Помощь</h2>
     <p>⭐ <b>Звёзды</b> — валюта Duck Case. Получай из кейсов и игр.</p>
-    <p>📦 <b>Кейсы</b> — крути рулетку и выбивай призы.</p>
+    <p>📦 <b>Кейсы</b> — крути рулетку и выбивай призы. Зимой появился Снежный кейс ⛄</p>
     <p>⚙️ <b>Апгрейдор</b> — улучшай предметы по цепочке. Не угадаешь — предмет сгорит.</p>
     <p>🎮 <b>Игры</b> — Мины, Краш, Блекджек и другие.</p>
     <p>🎁 <b>Подарки</b> — купил? Открой вкладку <b>📤 Вывести</b>, нажми «Вывести» у подарка и отправь сообщение @tsartixc.</p>
@@ -280,7 +297,7 @@
 const tg = window.Telegram.WebApp;
 tg.expand();
 
-const IMG_V = "?v=41";
+const IMG_V = "?v=42";
 
 let balance = 0, opened = 0, giftsCount = 0, inventory = {};
 let spinning = false, lastCase = "lucky";
@@ -293,6 +310,7 @@ const ITEMS = {
   trophy:  { name:"Кубок",    emoji:"🏆", value:100 },
   diamond: { name:"Алмаз",    emoji:"💎", value:150 },
   stars150:{ name:"150 звёзд",emoji:"⭐",  value:150 },
+  snowman: { name:"Снеговик", emoji:"⛄", value:300 },
   nft:     { name:"NFT",      emoji:"🖼️", value:600 }
 };
 
@@ -309,6 +327,7 @@ const UPGRADES = [
   { from:"rose",    to:"rocket",   chance:0.18 },
   { from:"rocket",  to:"diamond",  chance:0.15 },
   { from:"trophy",  to:"diamond",  chance:0.15 },
+  { from:"snowman", to:"diamond",  chance:0.30 },
   { from:"diamond", to:"stars150", chance:0.12 },
   { from:"stars150",to:"nft",      chance:0.08 }
 ];
@@ -346,6 +365,14 @@ const CASES = [
       {name:"Алмаз", weight:5, rare:true, item:"diamond", html:"💎"},
       {name:"150 звёзд", value:150, weight:1, rare:true, html:"⭐<span class='star-num'>150</span>"}
     ]},
+  { id:"snow", name:"Снежный кейс", emoji:"⛄", img:"snow.png", price:150, snow:true,
+    prizes:[
+      {name:"25 звёзд", value:25, weight:50, html:"⭐<span class='star-num'>25</span>"},
+      {name:"75 звёзд", value:75, weight:30, html:"⭐<span class='star-num'>75</span>"},
+      {name:"180 звёзд", value:180, weight:14, html:"⭐<span class='star-num'>180</span>"},
+      {name:"Снеговик", weight:5, rare:true, item:"snowman", ice:true, html:"⛄"},
+      {name:"200 звёзд", value:200, weight:1, rare:true, ice:true, html:"⭐<span class='star-num'>200</span>"}
+    ]},
   { id:"ghost", name:"Ghost Case", emoji:"👻", img:"ghost.png", price:150,
     prizes:[
       {name:"20 звёзд", value:20, weight:50, html:"⭐<span class='star-num'>20</span>"},
@@ -366,6 +393,7 @@ const CASES = [
 
 /* Картинки кейсов: сначала корень, потом папка images/ */
 function caseImgTag(c){
+  const cls = c.snow ? "ice-rare" : "rare";
   if(!c.img) return `<div class="case-overlay"></div><div class="case-inner">
     <h2>${c.emoji} ${c.name}</h2>
     <div class="price">${c.price} ⭐</div>
@@ -385,6 +413,7 @@ function caseImgTag(c){
 const GIFTS = [
   { id:"bear",    name:"Мишка", emoji:"🧸", price:25,  img:"gift-bear" },
   { id:"rose",    name:"Роза",  emoji:"🌹", price:50,  img:"gift-rose" },
+  { id:"snowman", name:"Снеговик", emoji:"⛄", price:300, img:"gift-snowman", sub:"Зимний лимитированный подарок ❄️" },
   { id:"diamond", name:"Алмаз", emoji:"💎", price:150, img:"gift-diamond" },
   { id:"nft",     name:"NFT",   emoji:"🖼️", price:600, img:"gift-nft", sub:"Случайный NFT из коллекции.<br>Какой выпадет — узнаешь при выводе!" }
 ];
@@ -427,6 +456,23 @@ function handleGive(){
     }
     history.replaceState(null, "", location.pathname);
   }catch(e){}
+}
+
+/* ===== СНЕГОПАД ===== */
+function startSnow(){
+  const box = document.getElementById("snow");
+  const glyphs = ["❄","❅","❆","•"];
+  for(let i=0;i<40;i++){
+    const f = document.createElement("div");
+    f.className = "flake";
+    f.textContent = glyphs[Math.floor(Math.random()*glyphs.length)];
+    f.style.left = Math.random()*100 + "%";
+    f.style.fontSize = (8 + Math.random()*14) + "px";
+    f.style.animationDuration = (6 + Math.random()*10) + "s";
+    f.style.animationDelay = (Math.random()*10) + "s";
+    f.style.opacity = .35 + Math.random()*.5;
+    box.appendChild(f);
+  }
 }
 
 /* ===== НАВИГАЦИЯ ===== */
@@ -501,8 +547,9 @@ function showRoulette(c, prize){
   let items = [];
   for(let i=0;i<COUNT;i++) items.push(i===WIN ? prize : c.prizes[Math.floor(Math.random()*c.prizes.length)]);
   strip.innerHTML = items.map(p=>{
-    if(p.item && ITEMS[p.item]) return `<div class="r-item ${p.rare?"rare":""}">${itemImg(p.item)}</div>`;
-    return `<div class="r-item ${p.rare?"rare":""}">${p.html}</div>`;
+    const rareCls = p.ice ? "ice-rare" : (p.rare ? "rare" : "");
+    if(p.item && ITEMS[p.item]) return `<div class="r-item ${rareCls}">${itemImg(p.item)}</div>`;
+    return `<div class="r-item ${rareCls}">${p.html}</div>`;
   }).join("");
   strip.style.transition = "none";
   strip.style.transform = "translateX(0)";
@@ -604,7 +651,7 @@ function renderGames(){
       <h2>Duck Flip</h2>
       <p class="chances">1% — джекпот x50</p>
       ${betRow("flip")}
-      <button class="btn purple" onclick="playFlip()">ИГРАТЬ</button>
+      <button class="btn ice" onclick="playFlip()">ИГРАТЬ</button>
       <div class="game-result" id="gr-flip"></div>
     </div>
     <div class="card">
@@ -612,7 +659,7 @@ function renderGames(){
       <h2>Кубик</h2>
       <p class="chances">1% — джекпот x50</p>
       ${betRow("dice")}
-      <button class="btn purple" onclick="playDice()">БРОСИТЬ</button>
+      <button class="btn ice" onclick="playDice()">БРОСИТЬ</button>
       <div class="dice-anim" id="dice-anim"></div>
       <div class="game-result" id="gr-dice"></div>
     </div>
@@ -621,7 +668,7 @@ function renderGames(){
       <h2>Монетка</h2>
       <p class="chances">1% — джекпот x50</p>
       ${betRow("coin")}
-      <button class="btn purple" onclick="playCoin()">БРОСИТЬ</button>
+      <button class="btn ice" onclick="playCoin()">БРОСИТЬ</button>
       <div class="dice-anim" id="coin-anim"></div>
       <div class="game-result" id="gr-coin"></div>
     </div>
@@ -630,7 +677,7 @@ function renderGames(){
       <h2>Мины</h2>
       <p class="chances">25 клеток, 3 бомбы. Открывай клетки и забирай до взрыва.</p>
       ${betRow("mines")}
-      <button class="btn purple" id="mines-btn" onclick="minesAction()">СТАРТ</button>
+      <button class="btn ice" id="mines-btn" onclick="minesAction()">СТАРТ</button>
       <div class="mines-grid" id="mines-grid" style="display:none"></div>
       <div class="game-result" id="gr-mines"></div>
     </div>
@@ -640,7 +687,7 @@ function renderGames(){
       <p class="chances">Множитель растёт — успей забрать до краша.</p>
       ${betRow("crash")}
       <div class="crash-num" id="crash-num">1.00x</div>
-      <button class="btn purple" id="crash-start" onclick="startCrash()">СТАРТ</button>
+      <button class="btn ice" id="crash-start" onclick="startCrash()">СТАРТ</button>
       <button class="btn green" id="crash-cash" style="display:none" onclick="cashCrash()">ЗАБРАТЬ</button>
       <div class="game-result" id="gr-crash"></div>
     </div>
@@ -650,9 +697,9 @@ function renderGames(){
       <p class="chances">Набери ближе к 21, чем дилер. Перебор — проигрыш.</p>
       ${betRow("bj")}
       <div class="bj-cards" id="bj-player"></div>
-      <div class="bj-cards" id="bj-dealer" style="font-size:24px;color:#aaa"></div>
+      <div class="bj-cards" id="bj-dealer" style="font-size:24px;color:#9fb3d1"></div>
       <div class="game-result" id="gr-bj"></div>
-      <button class="btn purple" id="bj-deal" onclick="bjDeal()">РАЗДАТЬ</button>
+      <button class="btn ice" id="bj-deal" onclick="bjDeal()">РАЗДАТЬ</button>
       <button class="btn" id="bj-hit" style="display:none" onclick="bjHit()">ЕЩЁ</button>
       <button class="btn gray" id="bj-stand" style="display:none" onclick="bjStand()">ХВАТИТ</button>
     </div>`;
@@ -887,7 +934,7 @@ function renderWithdraw(){
     ? keys.map(k=>{
         const it = ITEMS[k];
         const cnt = inventory[k]>1 ? " ×"+inventory[k] : "";
-        const sub = k==="nft" ? "Случайный NFT" : "Стоимость: "+it.value+"⭐";
+        const sub = k==="nft" ? "Случайный NFT" : (k==="snowman" ? "Зимний лимитированный ❄️" : "Стоимость: "+it.value+"⭐");
         return `<div class="w-row">
           <span class="w-item">${itemImg(k)} ${it.name}${cnt}<small>${sub}</small></span>
           <button class="btn" onclick="withdrawGift('${k}')">Вывести</button>
@@ -950,6 +997,7 @@ renderProfile();
 renderWithdraw();
 updateUI();
 handleGive();
+startSnow();
 </script>
 </body>
 </html>
