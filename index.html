@@ -63,6 +63,17 @@
   .card.case-card .case-inner .btn { margin-top:10px; }
   .card.case-card .case-inner .chances { text-shadow:0 2px 8px rgba(0,0,0,.8); }
 
+  /* ===== БАННЕР МАГАЗИНА ===== */
+  .shop-banner { position:relative; overflow:hidden; border-radius:20px; margin-bottom:14px; min-height:220px; background:#141e33; text-align:center; }
+  .shop-banner .case-bg { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; z-index:0; }
+  .shop-banner .case-overlay { position:absolute; inset:0; z-index:1;
+    background:linear-gradient(180deg, rgba(11,22,40,.1) 0%, rgba(11,22,40,.3) 55%, rgba(11,22,40,.95) 100%); }
+  .shop-banner .banner-inner { position:relative; z-index:2; min-height:220px; padding:18px;
+    display:flex; flex-direction:column; justify-content:flex-end; align-items:center; }
+  .shop-banner .banner-inner h2 { font-size:24px; font-weight:900; margin-bottom:4px; text-shadow:0 2px 10px rgba(0,0,0,.85); }
+  .shop-banner .banner-inner .chances { font-size:14px; text-shadow:0 2px 10px rgba(0,0,0,.85); }
+  .shop-banner .banner-emoji { font-size:64px; line-height:220px; }
+
   .avatar { width:88px; height:88px; border-radius:50%; margin:0 auto 4px; overflow:hidden;
     background:linear-gradient(135deg,#5fb8ff,#2a6df5); display:flex; align-items:center; justify-content:center;
     font-size:36px; font-weight:800; color:#fff; border:2px solid #2c4066; }
@@ -161,7 +172,7 @@
     </div>
     <div class="h-card hc-gold" onclick="goPage('gifts')">
       <div class="h-cap"></div>
-      <div class="h-title">Магазин</div><div class="h-sub">Подарки за звёзды</div>
+      <div class="h-title">Магазин</div><div class="h-sub">Подарки и NFT</div>
       <div class="big-label">Shop</div><div class="h-emoji">🎁</div>
     </div>
     <div class="h-card hc-green" onclick="goPage('games')">
@@ -214,9 +225,17 @@
   </div>
 </div>
 <div class="page" id="page-gifts">
+  <!-- БАННЕР МАГАЗИНА: картинка shop_tg_nft -->
+  <div class="shop-banner" id="shop-banner">
+    <img class="case-bg" src="shop_tg_nft.jpg?v=43" alt="Магазин"
+      onerror="if(!this.dataset.f){this.dataset.f=1;this.src='shop_tg_nft.png?v=43';}else{this.remove();}">
+    <div class="case-overlay"></div>
+    <div class="banner-inner">
+      <h2>🎁 Магазин</h2>
+      <p class="chances">Подарки за звёзды · NFT-коллекция</p>
+    </div>
+  </div>
   <div class="card">
-    <div class="big-emoji">🎁</div>
-    <h2>Магазин</h2>
     <p class="chances">Обменяй звёзды на подарки.<br>После покупки подарок появится во вкладке <b>📤 Вывести</b> — забери его там!</p>
   </div>
   <div id="gifts-list"></div>
@@ -297,7 +316,7 @@
 const tg = window.Telegram.WebApp;
 tg.expand();
 
-const IMG_V = "?v=42";
+const IMG_V = "?v=43";
 
 let balance = 0, opened = 0, giftsCount = 0, inventory = {};
 let spinning = false, lastCase = "lucky";
@@ -393,7 +412,6 @@ const CASES = [
 
 /* Картинки кейсов: сначала корень, потом папка images/ */
 function caseImgTag(c){
-  const cls = c.snow ? "ice-rare" : "rare";
   if(!c.img) return `<div class="case-overlay"></div><div class="case-inner">
     <h2>${c.emoji} ${c.name}</h2>
     <div class="price">${c.price} ⭐</div>
