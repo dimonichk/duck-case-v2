@@ -84,6 +84,11 @@
   .nav-item.active { color:#fff; }
   .nav-item.active::before { content:""; position:absolute; top:-2px; left:20%; right:20%; height:3px; border-radius:0 0 3px 3px; background:#8ecbff; }
 
+  /* Кнопка "назад" на страницах игр */
+  .back-btn { display:inline-flex; align-items:center; gap:6px; background:#1b2a45; border:1px solid #2c4066; color:#8ecbff;
+    padding:8px 14px; border-radius:12px; font-size:14px; font-weight:600; cursor:pointer; margin-bottom:12px; }
+  .back-btn:active { background:#24365c; }
+
   .info p { color:#b9c8e0; line-height:1.6; margin-bottom:12px; }
   .profile-item { background:#1b2a45; border:1px solid #2c4066; border-radius:12px; padding:14px; margin-bottom:10px; display:flex; justify-content:space-between; }
   .w-row { display:flex; justify-content:space-between; align-items:center; gap:10px; background:#24365c; border-radius:12px; padding:10px 12px; margin:8px 0; }
@@ -158,13 +163,15 @@
   .bet-user { display:flex; justify-content:space-between; align-items:center; gap:10px; background:#16222e; border-radius:10px; padding:9px 10px; margin-bottom:7px; }
   .bet-user.me { border:1px solid #2c5080; }
   .b-left { display:flex; align-items:center; gap:10px; min-width:0; }
-  .b-ava { width:34px; height:34px; flex-shrink:0; border-radius:9px; display:flex; align-items:center; justify-content:center; font-weight:800; font-size:14px; color:#fff; }
+  .b-ava { width:34px; height:34px; flex-shrink:0; border-radius:9px; overflow:hidden; display:flex; align-items:center; justify-content:center; font-weight:800; font-size:14px; color:#fff; }
+  .b-ava img { width:100%; height:100%; object-fit:cover; }
   .b-name { font-weight:700; font-size:13px; }
   .b-sub { font-size:12px; color:#6f8aa3; }
   .b-right { font-weight:bold; font-size:14px; flex-shrink:0; }
   .b-win { color:#5fd4a0; }
   .b-pot { color:#8ecbff; }
   .b-lose { color:#ef8080; }
+  .b-inline { width:14px; height:14px; object-fit:contain; vertical-align:-2px; }
 
   #upgrader { display:none; position:fixed; inset:0; background:rgba(10,16,28,.97); z-index:100; padding-top:40px; }
   #upgrader.show { display:block; }
@@ -236,7 +243,18 @@
 </div>
 
 <div class="page" id="page-cases"></div>
+
+<!-- СПИСОК ИГР: клик открывает отдельную страницу -->
 <div class="page" id="page-games"></div>
+
+<!-- ОТДЕЛЬНЫЕ СТРАНИЦЫ ИГР -->
+<div class="page" id="page-g-crash"></div>
+<div class="page" id="page-g-flip"></div>
+<div class="page" id="page-g-dice"></div>
+<div class="page" id="page-g-coin"></div>
+<div class="page" id="page-g-mines"></div>
+<div class="page" id="page-g-bj"></div>
+
 <div class="page" id="page-upgrade">
   <div class="card">
     <div class="big-emoji">⚙️</div>
@@ -253,7 +271,6 @@
   </div>
 </div>
 <div class="page" id="page-gifts">
-  <!-- БАННЕР МАГАЗИНА: грузим shop_tg_nft.jpg -->
   <div class="shop-banner" id="shop-banner">
     <img class="case-bg" src="shop_tg_nft.jpg?v=45" alt="Магазин">
     <div class="case-overlay"></div>
@@ -298,8 +315,8 @@
     <h2 style="margin-bottom:12px">Помощь</h2>
     <p>⭐ <b>Звёзды</b> — валюта Duck Case. Получай из кейсов и игр.</p>
     <p>📦 <b>Кейсы</b> — крути рулетку и выбивай призы. Зимой появился Снежный кейс ⛄</p>
-    <p>🚀 <b>Краш</b> — множитель растёт, забирай до взрыва. История раундов сверху, ставки живых игроков снизу.</p>
-    <p>⚙️ <b>Апгрейдор</b> — улучшай предметы по цепочке. Не угадаешь — предмет сгорит.</p>
+    <p>🚀 <b>Краш</b> — множитель растёт, забирай до взрыва. Краш чаще всего случается на 1–2x.</p>
+    <p>🎮 <b>Игры</b> — каждая игра открывается отдельной страницей.</p>
     <p>🎁 <b>Подарки</b> — купил? Открой вкладку <b>📤 Вывести</b>, нажми «Вывести» у подарка и отправь сообщение @tsartixc.</p>
     <p>💬 <b>Вопросы, предложения, проблемы</b> — пиши <b>@tsartixc</b></p>
   </div>
@@ -348,6 +365,8 @@ const IMG_V = "?v=45";
 let balance = 0, opened = 0, giftsCount = 0, inventory = {};
 let spinning = false, lastCase = "lucky";
 let myId = (tg.initDataUnsafe && tg.initDataUnsafe.user) ? tg.initDataUnsafe.user.id : 0;
+let myName = (tg.initDataUnsafe && tg.initDataUnsafe.user && tg.initDataUnsafe.user.first_name) ? tg.initDataUnsafe.user.first_name : "Игрок";
+let myPhoto = (tg.initDataUnsafe && tg.initDataUnsafe.user && tg.initDataUnsafe.user.photo_url) ? tg.initDataUnsafe.user.photo_url : null;
 
 const ITEMS = {
   bear:    { name:"Мишка",    emoji:"🧸", value:25 },
@@ -360,12 +379,16 @@ const ITEMS = {
   nft:     { name:"NFT",      emoji:"🖼️", value:600 }
 };
 
-/* ===== КАРТИНКИ ПРЕДМЕТОВ =====
-   Сначала пробует item-XXX.jpg в корне, потом item-XXX.png, потом эмодзи. */
 function itemImg(kind){
   const emoji = ITEMS[kind] ? ITEMS[kind].emoji : "";
   const onError = "if(!this.dataset.f){this.dataset.f=1;this.src='"+kind+".png"+IMG_V+"';}else{this.replaceWith(document.createTextNode('"+emoji+"'));}";
   return `<img src="${kind}.jpg${IMG_V}" alt="" onerror="${onError}">`;
+}
+
+/* Моя аватарка для списков ставок */
+function myAvaHtml(){
+  if(myPhoto) return `<img src="${myPhoto}" alt="" onerror="this.replaceWith(document.createTextNode('${myName[0].toUpperCase()}'))">`;
+  return myName[0].toUpperCase();
 }
 
 const UPGRADES = [
@@ -437,7 +460,6 @@ const CASES = [
     ]}
 ];
 
-/* Картинки кейсов: сначала корень, потом папка images/ */
 function caseImgTag(c){
   if(!c.img) return `<div class="case-overlay"></div><div class="case-inner">
     <h2>${c.emoji} ${c.name}</h2>
@@ -454,7 +476,6 @@ function caseImgTag(c){
     </div>`;
 }
 
-/* Магазин: сначала gift-XXX.jpg в корне, потом gift-XXX.png */
 const GIFTS = [
   { id:"bear",    name:"Мишка", emoji:"🧸", price:25,  img:"gift-bear" },
   { id:"rose",    name:"Роза",  emoji:"🌹", price:50,  img:"gift-rose" },
@@ -480,7 +501,6 @@ function save(){
   updateUI();
 }
 
-/* ===== ВЫДАЧА ЗВЁЗД ОТ АДМИНА ===== */
 function handleGive(){
   try{
     const p = new URLSearchParams(location.search);
@@ -503,7 +523,6 @@ function handleGive(){
   }catch(e){}
 }
 
-/* ===== СНЕГОПАД ===== */
 function startSnow(){
   const box = document.getElementById("snow");
   const glyphs = ["❄","❅","❆","•"];
@@ -522,6 +541,7 @@ function startSnow(){
 
 /* ===== НАВИГАЦИЯ ===== */
 function goPage(name){
+  if(name === "games") renderGamesList();
   document.querySelectorAll(".nav-item").forEach(i=>i.classList.remove("active"));
   document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
   document.getElementById("page-"+name).classList.add("active");
@@ -544,6 +564,23 @@ function renderCases(){
       ${caseImgTag(c)}
     </div>
   `).join("");
+}
+
+/* ===== СПИСОК ИГР: каждая — отдельная страница ===== */
+function renderGamesList(){
+  const games = [
+    { id:"crash", emoji:"🚀", name:"Краш",   sub:"Забери до взрыва" },
+    { id:"flip",  emoji:"🦆", name:"Duck Flip", sub:"1% — джекпот x50" },
+    { id:"dice",  emoji:"🎲", name:"Кубик",  sub:"1% — джекпот x50" },
+    { id:"coin",  emoji:"🪙", name:"Монетка",sub:"1% — джекпот x50" },
+    { id:"mines", emoji:"💣", name:"Мины",   sub:"25 клеток, 3 бомбы" },
+    { id:"bj",    emoji:"🃏", name:"Блекджек", sub:"Набери 21" }
+  ];
+  document.getElementById("page-games").innerHTML = games.map(g=>`
+    <div class="m-row" onclick="goPage('g-${g.id}')">
+      <span class="m-left"><span class="m-ico">${g.emoji}</span>${g.name}<small class="b-sub" style="display:block;font-size:11px;color:#9fb3d1">${g.sub}</small></span>
+      <span class="m-arrow">›</span>
+    </div>`).join("");
 }
 
 /* ===== МАГАЗИН ===== */
@@ -688,9 +725,11 @@ function closeUpgrader(){
   document.getElementById("upgrader").classList.remove("show");
 }
 
-/* ===== ИГРЫ ===== */
-function renderGames(){
-  document.getElementById("page-games").innerHTML = `
+/* ===== РЕНДЕР СТРАНИЦ ИГР ===== */
+function backBtn(){ return `<button class="back-btn" onclick="goPage('games')">← Назад</button>`; }
+
+function buildGamePages(){
+  document.getElementById("page-g-crash").innerHTML = backBtn() + `
     <div class="card">
       <h2>🚀 Краш</h2>
       <div class="crash-hist" id="crash-hist"></div>
@@ -704,9 +743,10 @@ function renderGames(){
       <div class="crash-msg" id="crash-msg"></div>
       <div class="bets-list">
         <div class="bets-title">Ставки игроков</div>
-        <div id="crash-bets"><div class="b-sub" style="padding:6px">Ставок пока нет</div></div>
+        <div id="crash-bets"><div class="b-sub" style="padding:6px;color:#6f8aa3;font-size:12px">Ставок пока нет</div></div>
       </div>
-    </div>
+    </div>`;
+  document.getElementById("page-g-flip").innerHTML = backBtn() + `
     <div class="card">
       <div class="big-emoji">🦆</div>
       <h2>Duck Flip</h2>
@@ -714,7 +754,8 @@ function renderGames(){
       ${betRow("flip")}
       <button class="btn ice" onclick="playFlip()">ИГРАТЬ</button>
       <div class="game-result" id="gr-flip"></div>
-    </div>
+    </div>`;
+  document.getElementById("page-g-dice").innerHTML = backBtn() + `
     <div class="card">
       <div class="big-emoji">🎲</div>
       <h2>Кубик</h2>
@@ -723,7 +764,8 @@ function renderGames(){
       <button class="btn ice" onclick="playDice()">БРОСИТЬ</button>
       <div class="dice-anim" id="dice-anim"></div>
       <div class="game-result" id="gr-dice"></div>
-    </div>
+    </div>`;
+  document.getElementById("page-g-coin").innerHTML = backBtn() + `
     <div class="card">
       <div class="big-emoji">🪙</div>
       <h2>Монетка</h2>
@@ -732,7 +774,8 @@ function renderGames(){
       <button class="btn ice" onclick="playCoin()">БРОСИТЬ</button>
       <div class="dice-anim" id="coin-anim"></div>
       <div class="game-result" id="gr-coin"></div>
-    </div>
+    </div>`;
+  document.getElementById("page-g-mines").innerHTML = backBtn() + `
     <div class="card">
       <div class="big-emoji">💣</div>
       <h2>Мины</h2>
@@ -741,7 +784,8 @@ function renderGames(){
       <button class="btn ice" id="mines-btn" onclick="minesAction()">СТАРТ</button>
       <div class="mines-grid" id="mines-grid" style="display:none"></div>
       <div class="game-result" id="gr-mines"></div>
-    </div>
+    </div>`;
+  document.getElementById("page-g-bj").innerHTML = backBtn() + `
     <div class="card">
       <div class="big-emoji">🃏</div>
       <h2>Блекджек</h2>
@@ -782,9 +826,15 @@ const CRASH_NAMES = ["Apostrof","H7","Kira","MoonDuck","Zed","Nikita","Sasha","F
 const AVA_COLORS = ["#7c5cff","#2ecc71","#e67e22","#e91e63","#3498db","#9b59b6","#1abc9c","#f39c12"];
 const crashG = {
   stage:"idle", bet:0, mult:1, crashAt:0, timer:null,
-  players:[], hist:[1.74,2.77,2.20,2.21,1.40,1.00],
+  players:[], hist:[1.74,1.71,1.71,2.95,1.23,1.40],
   cashed:false, win:0
 };
+
+/* Кривая краша: чаще всего 1.0–2.0x, выше 3x — редко */
+function rollCrashPoint(){
+  const r = Math.random();
+  return Math.max(1.01, Math.round((1 + Math.pow(r,2.4)*3.5)*100)/100);
+}
 
 function chipCls(x){ return x < 1.2 ? "c-red" : (x < 2 ? "c-blue" : "c-green"); }
 function renderCrashHist(){
@@ -795,6 +845,7 @@ function renderCrashHist(){
 function seedCrashStars(){
   const stage = document.getElementById("crash-stage");
   if(!stage) return;
+  stage.querySelectorAll(".crash-star").forEach(s=>s.remove());
   for(let i=0;i<26;i++){
     const s = document.createElement("div");
     s.className = "crash-star";
@@ -820,17 +871,16 @@ function startCrash(){
   balance -= bet; save();
   crashG.stage = "flying"; crashG.bet = bet; crashG.mult = 1;
   crashG.cashed = false; crashG.win = 0;
-  crashG.crashAt = Math.max(1.01, Math.round((0.97/(1-Math.random()))*100)/100);
-  // боты: кто-то забирает рано, кто-то ждёт до упора
+  crashG.crashAt = rollCrashPoint();
   const n = 3 + Math.floor(Math.random()*4);
-  crashG.players = [{ me:true, name:"Вы", bet, target:null, cashed:false, won:0, lost:false, color:"#2a9df4" }];
+  crashG.players = [{ me:true, name:myName, photo:myPhoto, bet, target:null, cashed:false, won:0, lost:false, color:"#2a9df4" }];
   for(let i=0;i<n;i++){
-    const never = Math.random() < 0.25;
+    const never = Math.random() < 0.3;
     crashG.players.push({
       me:false,
       name: CRASH_NAMES[Math.floor(Math.random()*CRASH_NAMES.length)],
       bet: [1,2,3,5,10,15,25][Math.floor(Math.random()*7)],
-      target: never ? null : Math.round((1.1+Math.random()*2.5)*100)/100,
+      target: never ? null : Math.round((1.1+Math.random()*2)*100)/100,
       cashed:false, won:0, lost:false,
       color: AVA_COLORS[Math.floor(Math.random()*AVA_COLORS.length)]
     });
@@ -854,7 +904,6 @@ function crashTick(){
   crashG.mult = Math.round((crashG.mult*1.05+0.005)*100)/100;
   if(crashG.mult >= crashG.crashAt){ doCrash(); return; }
   document.getElementById("crash-mult").textContent = crashG.mult.toFixed(2)+"x";
-  // ракета летит по диагонали
   const p = Math.min(1, (crashG.mult-1)/2);
   const r = document.getElementById("crash-rocket");
   r.style.left = (6 + p*68)+"%";
@@ -871,7 +920,9 @@ function cashCrash(){
   crashG.win = Math.round(crashG.bet*crashG.mult);
   balance += crashG.win; save();
   const u = crashG.players[0];
-  u.target = crashG.mult; u.cashed = true;
+  u.target = crashG.mult;
+  u.cashed = true;
+  u.won = crashG.win; /* фикс: выигрыш теперь в профиле игрока — больше не undefined */
   const btn = document.getElementById("crash-btn");
   btn.classList.remove("cash");
   btn.disabled = true;
@@ -896,7 +947,6 @@ function doCrash(){
   crashG.hist.push(x);
   if(crashG.hist.length > 10) crashG.hist.shift();
   renderCrashHist();
-  // разбираем ботов
   crashG.players.forEach(p=>{
     if(p.me) return;
     if(p.target && p.target <= x){ p.cashed = true; p.won = Math.round(p.bet*p.target); }
@@ -928,7 +978,7 @@ function renderCrashBets(){
     let sub, right;
     if(p.me){
       sub = p.bet+"⭐ ставка";
-      if(p.cashed) right = '<span class="b-win">+'+p.win+'⭐</span>';
+      if(p.cashed) right = '<span class="b-win">+'+p.won+'⭐</span>';
       else if(crashed) right = '<span class="b-lose">−'+p.bet+'⭐</span>';
       else right = '<span class="b-win">'+Math.round(p.bet*crashG.mult)+'⭐</span>';
     } else {
@@ -937,9 +987,12 @@ function renderCrashBets(){
       else if(crashed) right = '<span class="b-lose">−'+p.bet+'⭐</span>';
       else right = '<span class="b-pot">'+(p.target ? (p.bet*Math.min(crashG.mult, p.target)).toFixed(2)+"⭐" : "—")+'</span>';
     }
+    const ava = p.me && p.photo
+      ? `<span class="b-ava" style="background:${p.color}"><img src="${p.photo}" alt="" onerror="this.replaceWith(document.createTextNode('${p.name[0].toUpperCase()}'))"></span>`
+      : `<span class="b-ava" style="background:${p.color}">${p.name[0].toUpperCase()}</span>`;
     return `<div class="bet-user ${p.me?"me":""}">
       <span class="b-left">
-        <span class="b-ava" style="background:${p.color}">${p.name[0].toUpperCase()}</span>
+        ${ava}
         <span><span class="b-name">${p.name}</span><br><span class="b-sub">${sub}</span></span>
       </span>
       <span class="b-right">${right}</span>
@@ -1149,11 +1202,10 @@ function withdrawGift(kind){
 /* ===== ПРОФИЛЬ ===== */
 function renderAvatar(){
   const el = document.getElementById("avatar");
-  const u = (tg.initDataUnsafe && tg.initDataUnsafe.user) ? tg.initDataUnsafe.user : null;
-  if(u && u.photo_url){
-    el.innerHTML = `<img src="${u.photo_url}" alt="" onerror="this.remove();">`;
+  if(myPhoto){
+    el.innerHTML = `<img src="${myPhoto}" alt="" onerror="this.remove();">`;
   } else {
-    el.textContent = (u && u.first_name) ? u.first_name[0].toUpperCase() : "🦆";
+    el.textContent = myName[0].toUpperCase();
   }
 }
 
@@ -1178,8 +1230,9 @@ opened = parseInt(localStorage.getItem("duck_opened") || "0");
 giftsCount = parseInt(localStorage.getItem("duck_gifts") || "0");
 inventory = JSON.parse(localStorage.getItem("duck_inv") || "{}");
 renderCases();
+renderGamesList();
+buildGamePages();
 renderGifts();
-renderGames();
 renderUpgrader();
 renderProfile();
 renderWithdraw();
