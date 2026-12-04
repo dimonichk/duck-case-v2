@@ -62,14 +62,14 @@
   .case-tile {
     position:relative; overflow:hidden; cursor:pointer;
     border-radius:18px;
-    padding:6px;                                   /* толщина рамки */
+    padding:6px;
     background:linear-gradient(160deg,#a56bff 0%,#7c3fe0 45%,#5b2bb8 100%);
     box-shadow:0 3px 10px rgba(0,0,0,.45), inset 0 1px 2px rgba(255,255,255,.45);
     transition:transform .15s;
     aspect-ratio:1/1.15;
   }
   .case-tile:active { transform:scale(.96); }
-  .case-tile .tile-inner {                          /* тёмная внутренняя плашка */
+  .case-tile .tile-inner {
     position:absolute; inset:6px; border-radius:13px; overflow:hidden;
     background:#221a3d; z-index:0;
   }
@@ -151,9 +151,15 @@
   .r-buttons { display:flex; gap:10px; padding:0 12px; }
   .r-buttons .btn { flex:1; }
 
-  .bet-row { display:flex; gap:8px; justify-content:center; margin:12px 0; flex-wrap:wrap; }
+  /* ===== СТАВКИ: чипы + своя сумма ===== */
+  .bet-row { display:flex; gap:8px; justify-content:center; margin:12px 0; flex-wrap:wrap; align-items:center; }
   .bet-chip { background:#2a3a5c; border:2px solid transparent; color:#fff; padding:8px 14px; border-radius:10px; font-size:14px; cursor:pointer; }
   .bet-chip.sel { border-color:#8ecbff; color:#8ecbff; font-weight:bold; }
+  .bet-custom { display:flex; gap:6px; align-items:center; }
+  .bet-input { width:74px; background:#16222e; border:2px solid #2c4066; color:#fff; padding:8px 8px; border-radius:10px; font-size:14px; text-align:center; outline:none; -moz-appearance:textfield; }
+  .bet-input::-webkit-outer-spin-button, .bet-input::-webkit-inner-spin-button { -webkit-appearance:none; margin:0; }
+  .bet-input:focus { border-color:#8ecbff; }
+  .bet-ok { background:#7c5cff; border:none; color:#fff; padding:8px 12px; border-radius:10px; font-size:13px; font-weight:800; cursor:pointer; }
   .game-result { min-height:48px; font-size:16px; margin-top:10px; }
   .dice-anim { font-size:64px; min-height:80px; line-height:80px; }
   .mines-grid { display:grid; grid-template-columns:repeat(5,1fr); gap:8px; margin:12px 0; }
@@ -215,7 +221,7 @@
 <div id="snow"></div>
 
 <div class="header">
-  <h1>Duck Case <span class="snowflake">❄️</span><span class="ver">v54</span></h1>
+  <h1>Duck Case <span class="snowflake">❄️</span><span class="ver">v55</span></h1>
   <div class="balance"><span>⭐</span><span id="balance">0</span></div>
 </div>
 
@@ -223,29 +229,29 @@
 <div class="page active" id="page-home">
   <div class="home-grid">
     <div class="h-card hc-img" onclick="goPage('cases')">
-      <img class="h-bg" src="case-bot-bot.jpg?v=54" alt="Кейсы"
-        onerror="if(!this.dataset.f){this.dataset.f=1;this.src='case-bot-bot.png?v=54';}else{this.remove();}">
+      <img class="h-bg" src="case-bot-bot.jpg?v=55" alt="Кейсы"
+        onerror="if(!this.dataset.f){this.dataset.f=1;this.src='case-bot-bot.png?v=55';}else{this.remove();}">
       <div class="h-grad"></div>
       <div class="h-title">Кейсы</div>
       <div class="h-sub">7 кейсов · зима пришла</div>
     </div>
     <div class="h-card hc-img" onclick="goPage('gifts')">
-      <img class="h-bg" src="nft-bot-casw.jpg?v=54" alt="Магазин"
-        onerror="if(!this.dataset.f){this.dataset.f=1;this.src='nft-bot-casw.png?v=54';}else{this.remove();}">
+      <img class="h-bg" src="nft-bot-casw.jpg?v=55" alt="Магазин"
+        onerror="if(!this.dataset.f){this.dataset.f=1;this.src='nft-bot-casw.png?v=55';}else{this.remove();}">
       <div class="h-grad"></div>
       <div class="h-title">Магазин</div>
       <div class="h-sub">Подарки и NFT</div>
     </div>
     <div class="h-card hc-img" onclick="goPage('games')">
-      <img class="h-bg" src="play-play-bot.jpg?v=54" alt="Игры"
-        onerror="if(!this.dataset.f){this.dataset.f=1;this.src='play-play-bot.png?v=54';}else{this.remove();}">
+      <img class="h-bg" src="play-play-bot.jpg?v=55" alt="Игры"
+        onerror="if(!this.dataset.f){this.dataset.f=1;this.src='play-play-bot.png?v=55';}else{this.remove();}">
       <div class="h-grad"></div>
       <div class="h-title">Игры</div>
       <div class="h-sub">Краш · Мины · Блекджек</div>
     </div>
     <div class="h-card hc-img" onclick="goPage('upgrade')">
-      <img class="h-bg" src="star-sigma-star.jpg?v=54" alt="Апгрейд"
-        onerror="if(!this.dataset.f){this.dataset.f=1;this.src='star-sigma-star.png?v=54';}else{this.remove();}">
+      <img class="h-bg" src="star-sigma-star.jpg?v=55" alt="Апгрейд"
+        onerror="if(!this.dataset.f){this.dataset.f=1;this.src='star-sigma-star.png?v=55';}else{this.remove();}">
       <div class="h-grad"></div>
       <div class="h-title">Апгрейд</div>
       <div class="h-sub">Улучшай предметы</div>
@@ -300,8 +306,8 @@
 </div>
 <div class="page" id="page-gifts">
   <div class="shop-banner" id="shop-banner">
-    <img class="case-bg" src="nft-bot-casw.jpg?v=54" alt="Магазин"
-      onerror="if(!this.dataset.f){this.dataset.f=1;this.src='nft-bot-casw.png?v=54';}else{this.remove();}">
+    <img class="case-bg" src="nft-bot-casw.jpg?v=55" alt="Магазин"
+      onerror="if(!this.dataset.f){this.dataset.f=1;this.src='nft-bot-casw.png?v=55';}else{this.remove();}">
     <div class="case-overlay"></div>
     <div class="banner-inner">
       <h2>🎁 Магазин</h2>
@@ -342,6 +348,8 @@
     <p>⭐ <b>Звёзды</b> — валюта Duck Case. Получай из кейсов и игр.</p>
     <p>📦 <b>Кейсы</b> — крути рулетку и выбивай призы. Зимой появился Снежный кейс ⛄</p>
     <p>🚀 <b>Краш</b> — множитель растёт, забирай до взрыва. Краш чаще всего случается на 1–2x.</p>
+    <p>💣 <b>Мины</b> — множитель растёт с каждой клеткой: 1 клетка ≈ 1.14x, 10 клеток ≈ 5x, все 22 ≈ 2300x.</p>
+    <p>💰 <b>Ставки</b> — выбирай чип или впиши любую свою сумму в поле «Своя» и нажми ОК.</p>
     <p>🎮 <b>Игры</b> — каждая игра открывается отдельной страницей.</p>
     <p>🎁 <b>Подарки</b> — купил? Открой вкладку <b>📤 Вывести</b>, нажми «Вывести» у подарка и отправь сообщение @tsartixc.</p>
     <p>💬 <b>Вопросы, предложения, проблемы</b> — пиши <b>@tsartixc</b></p>
@@ -386,7 +394,7 @@
 const tg = window.Telegram.WebApp;
 tg.expand();
 
-const IMG_V = "?v=54";
+const IMG_V = "?v=55";
 
 /* Кастомные имена файлов картинок для предметов (item → файл) */
 const ITEM_FILE = {
@@ -821,17 +829,36 @@ function buildGamePages(){
   renderCrashBets();
 }
 
+/* ===== СТАВКИ: чипы + поле «Своя» ===== */
 function betRow(id){
-  return '<div class="bet-row">'+[5,10,25,50].map(function(n,i){
-    return '<button class="bet-chip '+(i===1?"sel":"")+'" data-game="'+id+'" onclick="setBet(\''+id+'\','+n+',this)">'+n+'⭐</button>';
-  }).join("")+'</div>';
+  return '<div class="bet-row">'
+    + [5,10,25,50].map(function(n,i){
+        return '<button class="bet-chip '+(i===1?"sel":"")+'" data-game="'+id+'" onclick="setBet(\''+id+'\','+n+',this)">'+n+'⭐</button>';
+      }).join("")
+    + '<span class="bet-custom">'
+      + '<input type="number" class="bet-input" id="bet-input-'+id+'" min="1" placeholder="Своя"'
+      + ' onkeydown="if(event.key===\'Enter\'){applyCustomBet(\''+id+\',this);}">'
+      + '<button class="bet-ok" onclick="applyCustomBet(\''+id+'\',document.getElementById(\'bet-input-'+id+'\'))">ОК</button>'
+    + '</span>'
+    + '</div>';
 }
 
 function setBet(gameId, n, btn){
   bets[gameId] = n;
+  const inp = document.getElementById("bet-input-"+gameId);
+  if(inp) inp.value = "";
   document.querySelectorAll('.bet-chip[data-game="'+gameId+'"]').forEach(function(b){ b.classList.remove("sel"); });
-  btn.classList.add("sel");
+  if(btn) btn.classList.add("sel");
 }
+
+function applyCustomBet(gameId, inputEl){
+  let v = parseInt(inputEl.value, 10);
+  if(!v || v < 1){ inputEl.value = ""; return; }
+  bets[gameId] = Math.min(v, 1000000);
+  document.querySelectorAll('.bet-chip[data-game="'+gameId+'"]').forEach(function(b){ b.classList.remove("sel"); });
+  inputEl.value = bets[gameId];
+}
+
 function getBet(id){ return bets[id] || 10; }
 function tryBet(id){
   const bet = getBet(id);
@@ -1081,11 +1108,15 @@ function renderMines(){
   document.getElementById("mines-grid").innerHTML =
     Array.from({length:25},function(_,i){ return '<button class="mine-cell" id="mc-'+i+'" onclick="pickMine('+i+')">?</button>'; }).join("");
 }
+
+/* Множитель мин: обратная вероятность выжить.
+   P(выжить после n клеток) = C(22,n)/C(25,n), множитель = 1/P */
 function minesMult(){
   let mult = 1;
-  for(let k=1;k<=mines.opened;k++) mult *= (25-k-2) / (25-k) * (25/22);
+  for(let k=0;k<mines.opened;k++) mult *= (25-k)/(22-k);
   return Math.round(mult*100)/100;
 }
+
 function pickMine(i){
   if(!mines.active) return;
   const cell = document.getElementById("mc-"+i);
@@ -1111,7 +1142,7 @@ function cashMines(){
   const win = Math.round(mines.bet * minesMult());
   balance += win; save();
   document.getElementById("mines-btn").textContent = "СТАРТ";
-  document.getElementById("gr-mines").innerHTML = "<span class='pop'>✅ Забрал "+win+"⭐</span>";
+  document.getElementById("gr-mines").innerHTML = "<span class='pop'>✅ Забрал "+win+"⭐ (×"+minesMult().toFixed(2)+")</span>";
 }
 
 /* Блекджек — туз 11, при переборе автоматически 1 */
