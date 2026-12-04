@@ -29,7 +29,6 @@
   .hc-ice  { background:linear-gradient(135deg,#5fb8ff,#a6e2ff); }
   .h-card .h-cap { position:absolute; top:0; left:0; right:0; height:14px; background:rgba(255,255,255,.85); border-radius:0 0 60% 60%/0 0 14px 14px; z-index:3; }
 
-  /* ===== КАРТОЧКИ С КАРТИНКОЙ (главное меню) ===== */
   .h-card.hc-img { padding:0; background:#141e33; position:relative; overflow:hidden; }
   .h-card.hc-img .h-bg { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; z-index:0; }
   .h-card.hc-img .h-grad { position:absolute; inset:0; z-index:1;
@@ -69,10 +68,7 @@
     aspect-ratio:1/1.15;
   }
   .case-tile:active { transform:scale(.96); }
-  .case-tile .tile-inner {
-    position:absolute; inset:6px; border-radius:13px; overflow:hidden;
-    background:#221a3d; z-index:0;
-  }
+  .case-tile .tile-inner { position:absolute; inset:6px; border-radius:13px; overflow:hidden; background:#221a3d; z-index:0; }
   .case-tile .tile-bg { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; z-index:0; }
   .case-tile .tile-grad { position:absolute; inset:0; z-index:1;
     background:linear-gradient(180deg, rgba(20,12,40,0) 45%, rgba(20,12,40,.92) 100%); }
@@ -87,7 +83,6 @@
   .case-tile .tile-rare { position:absolute; top:10px; right:10px; z-index:2; background:rgba(164,92,255,.9);
     font-size:9px; font-weight:800; letter-spacing:1px; padding:3px 7px; border-radius:8px; }
 
-  /* ===== БАННЕР МАГАЗИНА ===== */
   .shop-banner { position:relative; overflow:hidden; border-radius:20px; margin-bottom:14px; min-height:200px; background:#141e33; text-align:center; }
   .shop-banner .case-bg { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; z-index:0; }
   .shop-banner .case-overlay { position:absolute; inset:0; z-index:1;
@@ -127,7 +122,6 @@
   @keyframes flash { 0%,100%{background:#1b2a45} 50%{background:#5c1c1c} }
   .flash { animation:flash .3s ease 3; }
 
-  /* ===== СНЕГОПАД ===== */
   #snow { position:fixed; inset:0; pointer-events:none; z-index:5; overflow:hidden; }
   .flake { position:absolute; top:-20px; color:#cfe8ff; opacity:.7; animation:fall linear infinite; text-shadow:0 0 6px rgba(140,200,255,.4); }
   @keyframes fall { to { transform:translateY(110vh) rotate(360deg); } }
@@ -156,7 +150,7 @@
   .bet-chip { background:#2a3a5c; border:2px solid transparent; color:#fff; padding:8px 14px; border-radius:10px; font-size:14px; cursor:pointer; }
   .bet-chip.sel { border-color:#8ecbff; color:#8ecbff; font-weight:bold; }
   .bet-custom { display:flex; gap:6px; align-items:center; }
-  .bet-input { width:74px; background:#16222e; border:2px solid #2c4066; color:#fff; padding:8px 8px; border-radius:10px; font-size:14px; text-align:center; outline:none; -moz-appearance:textfield; }
+  .bet-input { width:74px; background:#16222e; border:2px solid #2c4066; color:#fff; padding:8px 8px; border-radius:10px; font-size:14px; text-align:center; outline:none; }
   .bet-input::-webkit-outer-spin-button, .bet-input::-webkit-inner-spin-button { -webkit-appearance:none; margin:0; }
   .bet-input:focus { border-color:#8ecbff; }
   .bet-ok { background:#7c5cff; border:none; color:#fff; padding:8px 12px; border-radius:10px; font-size:13px; font-weight:800; cursor:pointer; }
@@ -221,7 +215,7 @@
 <div id="snow"></div>
 
 <div class="header">
-  <h1>Duck Case <span class="snowflake">❄️</span><span class="ver">v55</span></h1>
+  <h1>Duck Case <span class="snowflake">❄️</span><span class="ver">v57</span></h1>
   <div class="balance"><span>⭐</span><span id="balance">0</span></div>
 </div>
 
@@ -229,29 +223,29 @@
 <div class="page active" id="page-home">
   <div class="home-grid">
     <div class="h-card hc-img" onclick="goPage('cases')">
-      <img class="h-bg" src="case-bot-bot.jpg?v=55" alt="Кейсы"
-        onerror="if(!this.dataset.f){this.dataset.f=1;this.src='case-bot-bot.png?v=55';}else{this.remove();}">
+      <img class="h-bg" src="case-bot-bot.jpg?v=57" alt="Кейсы"
+        onerror="if(!this.dataset.f){this.dataset.f=1;this.src='case-bot-bot.png?v=57';}else{this.remove();}">
       <div class="h-grad"></div>
       <div class="h-title">Кейсы</div>
       <div class="h-sub">7 кейсов · зима пришла</div>
     </div>
     <div class="h-card hc-img" onclick="goPage('gifts')">
-      <img class="h-bg" src="nft-bot-casw.jpg?v=55" alt="Магазин"
-        onerror="if(!this.dataset.f){this.dataset.f=1;this.src='nft-bot-casw.png?v=55';}else{this.remove();}">
+      <img class="h-bg" src="nft-bot-casw.jpg?v=57" alt="Магазин"
+        onerror="if(!this.dataset.f){this.dataset.f=1;this.src='nft-bot-casw.png?v=57';}else{this.remove();}">
       <div class="h-grad"></div>
       <div class="h-title">Магазин</div>
       <div class="h-sub">Подарки и NFT</div>
     </div>
     <div class="h-card hc-img" onclick="goPage('games')">
-      <img class="h-bg" src="play-play-bot.jpg?v=55" alt="Игры"
-        onerror="if(!this.dataset.f){this.dataset.f=1;this.src='play-play-bot.png?v=55';}else{this.remove();}">
+      <img class="h-bg" src="play-play-bot.jpg?v=57" alt="Игры"
+        onerror="if(!this.dataset.f){this.dataset.f=1;this.src='play-play-bot.png?v=57';}else{this.remove();}">
       <div class="h-grad"></div>
       <div class="h-title">Игры</div>
       <div class="h-sub">Краш · Мины · Блекджек</div>
     </div>
     <div class="h-card hc-img" onclick="goPage('upgrade')">
-      <img class="h-bg" src="star-sigma-star.jpg?v=55" alt="Апгрейд"
-        onerror="if(!this.dataset.f){this.dataset.f=1;this.src='star-sigma-star.png?v=55';}else{this.remove();}">
+      <img class="h-bg" src="star-sigma-star.jpg?v=57" alt="Апгрейд"
+        onerror="if(!this.dataset.f){this.dataset.f=1;this.src='star-sigma-star.png?v=57';}else{this.remove();}">
       <div class="h-grad"></div>
       <div class="h-title">Апгрейд</div>
       <div class="h-sub">Улучшай предметы</div>
@@ -306,8 +300,8 @@
 </div>
 <div class="page" id="page-gifts">
   <div class="shop-banner" id="shop-banner">
-    <img class="case-bg" src="nft-bot-casw.jpg?v=55" alt="Магазин"
-      onerror="if(!this.dataset.f){this.dataset.f=1;this.src='nft-bot-casw.png?v=55';}else{this.remove();}">
+    <img class="case-bg" src="nft-bot-casw.jpg?v=57" alt="Магазин"
+      onerror="if(!this.dataset.f){this.dataset.f=1;this.src='nft-bot-casw.png?v=57';}else{this.remove();}">
     <div class="case-overlay"></div>
     <div class="banner-inner">
       <h2>🎁 Магазин</h2>
@@ -394,7 +388,7 @@
 const tg = window.Telegram.WebApp;
 tg.expand();
 
-const IMG_V = "?v=55";
+const IMG_V = "?v=57";
 
 /* Кастомные имена файлов картинок для предметов (item → файл) */
 const ITEM_FILE = {
@@ -836,9 +830,8 @@ function betRow(id){
         return '<button class="bet-chip '+(i===1?"sel":"")+'" data-game="'+id+'" onclick="setBet(\''+id+'\','+n+',this)">'+n+'⭐</button>';
       }).join("")
     + '<span class="bet-custom">'
-      + '<input type="number" class="bet-input" id="bet-input-'+id+'" min="1" placeholder="Своя"'
-      + ' onkeydown="if(event.key===\'Enter\'){applyCustomBet(\''+id+\',this);}">'
-      + '<button class="bet-ok" onclick="applyCustomBet(\''+id+'\',document.getElementById(\'bet-input-'+id+'\'))">ОК</button>'
+      + '<input type="number" class="bet-input" id="bet-input-'+id+'" min="1" placeholder="Своя">'
+      + '<button class="bet-ok" data-game="'+id+'">ОК</button>'
     + '</span>'
     + '</div>';
 }
@@ -852,11 +845,24 @@ function setBet(gameId, n, btn){
 }
 
 function applyCustomBet(gameId, inputEl){
-  let v = parseInt(inputEl.value, 10);
+  const v = parseInt(inputEl.value, 10);
   if(!v || v < 1){ inputEl.value = ""; return; }
   bets[gameId] = Math.min(v, 1000000);
   document.querySelectorAll('.bet-chip[data-game="'+gameId+'"]').forEach(function(b){ b.classList.remove("sel"); });
   inputEl.value = bets[gameId];
+}
+
+/* Enter в поле «Своя» — вешаем listener'ом, а не атрибутом */
+function wireCustomBets(){
+  document.querySelectorAll(".bet-ok").forEach(function(btn){
+    const gameId = btn.dataset.game;
+    const inp = document.getElementById("bet-input-"+gameId);
+    if(!inp) return;
+    btn.addEventListener("click", function(){ applyCustomBet(gameId, inp); });
+    inp.addEventListener("keydown", function(e){
+      if(e.key === "Enter"){ e.preventDefault(); applyCustomBet(gameId, inp); }
+    });
+  });
 }
 
 function getBet(id){ return bets[id] || 10; }
@@ -1277,6 +1283,7 @@ renderCases();
 renderGifts();
 renderGamesList();
 buildGamePages();
+wireCustomBets();
 renderUpgrader();
 renderProfile();
 renderWithdraw();
