@@ -24,16 +24,12 @@
   .h-card .h-sub { font-size:11px; opacity:.75; position:relative; z-index:2; margin-top:2px; }
   .h-card .h-emoji { font-size:52px; position:absolute; bottom:8px; right:10px; z-index:2; filter:drop-shadow(0 4px 8px rgba(0,0,0,.35)); }
   .h-card .big-label { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; font-size:38px; font-weight:800; color:rgba(255,255,255,.10); letter-spacing:3px; text-transform:uppercase; }
-  .hc-blue   { background:linear-gradient(135deg,#2a6df5,#7cc7ff); }
-  .hc-green  { background:linear-gradient(135deg,#2ecc71,#159a52); }
-  .hc-purple { background:linear-gradient(135deg,#8e5cff,#5c2ec2); }
   .hc-pink   { background:linear-gradient(135deg,#ff5c8a,#c2185b); }
   .hc-teal   { background:linear-gradient(135deg,#1abc9c,#0e7a66); }
-  .hc-gold   { background:linear-gradient(135deg,#ffc93c,#e0940a); }
   .hc-ice    { background:linear-gradient(135deg,#5fb8ff,#a6e2ff); }
   .h-card .h-cap { position:absolute; top:0; left:0; right:0; height:14px; background:rgba(255,255,255,.85); border-radius:0 0 60% 60%/0 0 14px 14px; z-index:3; }
 
-  /* ===== КАРТОЧКИ С КАРТИНКОЙ (кейсы, магазин) ===== */
+  /* ===== КАРТОЧКИ С КАРТИНКОЙ (кейсы, магазин, игры, апгрейд) ===== */
   .h-card.hc-img { padding:0; background:#141e33; position:relative; overflow:hidden; }
   .h-card.hc-img .h-bg { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; z-index:0; }
   .h-card.hc-img .h-grad { position:absolute; inset:0; z-index:1;
@@ -208,34 +204,42 @@
 <!-- ГЛАВНАЯ -->
 <div class="page active" id="page-home">
   <div class="home-grid">
-    <!-- КЕЙСЫ: теперь с картинкой case-bot-bot -->
+    <!-- КЕЙСЫ -->
     <div class="h-card hc-img" onclick="goPage('cases')">
-      <img class="h-bg" src="case-bot-bot.jpg?v=47" alt="Кейсы"
-        onerror="if(!this.dataset.f){this.dataset.f=1;this.src='case-bot-bot.png?v=47';}else{this.remove();}">
+      <img class="h-bg" src="case-bot-bot.jpg?v=48" alt="Кейсы"
+        onerror="if(!this.dataset.f){this.dataset.f=1;this.src='case-bot-bot.png?v=48';}else{this.remove();}">
       <div class="h-grad"></div>
       <div class="h-title">Кейсы</div>
       <div class="h-sub">7 кейсов · зима пришла</div>
     </div>
 
-    <!-- МАГАЗИН: картинка nft-bot-casw -->
+    <!-- МАГАЗИН -->
     <div class="h-card hc-img" onclick="goPage('gifts')">
-      <img class="h-bg" src="nft-bot-casw.jpg?v=47" alt="Магазин"
-        onerror="if(!this.dataset.f){this.dataset.f=1;this.src='nft-bot-casw.png?v=47';}else{this.remove();}">
+      <img class="h-bg" src="nft-bot-casw.jpg?v=48" alt="Магазин"
+        onerror="if(!this.dataset.f){this.dataset.f=1;this.src='nft-bot-casw.png?v=48';}else{this.remove();}">
       <div class="h-grad"></div>
       <div class="h-title">Магазин</div>
       <div class="h-sub">Подарки и NFT</div>
     </div>
 
-    <div class="h-card hc-green" onclick="goPage('games')">
-      <div class="h-cap"></div>
-      <div class="h-title">Игры</div><div class="h-sub">Краш · Мины · Блекджек</div>
-      <div class="big-label">Games</div><div class="h-emoji">🎮</div>
+    <!-- ИГРЫ: картинка play-play-bot -->
+    <div class="h-card hc-img" onclick="goPage('games')">
+      <img class="h-bg" src="play-play-bot.jpg?v=48" alt="Игры"
+        onerror="if(!this.dataset.f){this.dataset.f=1;this.src='play-play-bot.png?v=48';}else{this.remove();}">
+      <div class="h-grad"></div>
+      <div class="h-title">Игры</div>
+      <div class="h-sub">Краш · Мины · Блекджек</div>
     </div>
-    <div class="h-card hc-purple" onclick="goPage('upgrade')">
-      <div class="h-cap"></div>
-      <div class="h-title">Апгрейд</div><div class="h-sub">Улучшай предметы</div>
-      <div class="big-label">Upgrade</div><div class="h-emoji">⚙️</div>
+
+    <!-- АПГРЕЙД: картинка star-sigma-star -->
+    <div class="h-card hc-img" onclick="goPage('upgrade')">
+      <img class="h-bg" src="star-sigma-star.jpg?v=48" alt="Апгрейд"
+        onerror="if(!this.dataset.f){this.dataset.f=1;this.src='star-sigma-star.png?v=48';}else{this.remove();}">
+      <div class="h-grad"></div>
+      <div class="h-title">Апгрейд</div>
+      <div class="h-sub">Улучшай предметы</div>
     </div>
+
     <div class="h-card hc-pink" onclick="goPage('withdraw')">
       <div class="h-cap"></div>
       <div class="h-title">Вывести</div><div class="h-sub">Забрать подарки</div>
@@ -288,8 +292,8 @@
 </div>
 <div class="page" id="page-gifts">
   <div class="shop-banner" id="shop-banner">
-    <img class="case-bg" src="nft-bot-casw.jpg?v=47" alt="Магазин"
-      onerror="if(!this.dataset.f){this.dataset.f=1;this.src='nft-bot-casw.png?v=47';}else{this.remove();}">
+    <img class="case-bg" src="nft-bot-casw.jpg?v=48" alt="Магазин"
+      onerror="if(!this.dataset.f){this.dataset.f=1;this.src='nft-bot-casw.png?v=48';}else{this.remove();}">
     <div class="case-overlay"></div>
     <div class="banner-inner">
       <h2>🎁 Магазин</h2>
@@ -377,7 +381,7 @@
 const tg = window.Telegram.WebApp;
 tg.expand();
 
-const IMG_V = "?v=47";
+const IMG_V = "?v=48";
 
 let balance = 0, opened = 0, giftsCount = 0, inventory = {};
 let spinning = false, lastCase = "lucky";
