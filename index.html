@@ -24,12 +24,11 @@
   .h-card .h-sub { font-size:11px; opacity:.75; position:relative; z-index:2; margin-top:2px; }
   .h-card .h-emoji { font-size:52px; position:absolute; bottom:8px; right:10px; z-index:2; filter:drop-shadow(0 4px 8px rgba(0,0,0,.35)); }
   .h-card .big-label { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; font-size:38px; font-weight:800; color:rgba(255,255,255,.10); letter-spacing:3px; text-transform:uppercase; }
-  .hc-pink   { background:linear-gradient(135deg,#ff5c8a,#c2185b); }
-  .hc-teal   { background:linear-gradient(135deg,#1abc9c,#0e7a66); }
-  .hc-ice    { background:linear-gradient(135deg,#5fb8ff,#a6e2ff); }
+  .hc-pink { background:linear-gradient(135deg,#ff5c8a,#c2185b); }
+  .hc-ice  { background:linear-gradient(135deg,#5fb8ff,#a6e2ff); }
   .h-card .h-cap { position:absolute; top:0; left:0; right:0; height:14px; background:rgba(255,255,255,.85); border-radius:0 0 60% 60%/0 0 14px 14px; z-index:3; }
 
-  /* ===== КАРТОЧКИ С КАРТИНКОЙ (кейсы, магазин, игры, апгрейд) ===== */
+  /* ===== КАРТОЧКИ С КАРТИНКОЙ (главное меню) ===== */
   .h-card.hc-img { padding:0; background:#141e33; position:relative; overflow:hidden; }
   .h-card.hc-img .h-bg { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; z-index:0; }
   .h-card.hc-img .h-grad { position:absolute; inset:0; z-index:1;
@@ -57,27 +56,33 @@
   .btn.purple { background:#7c5cff; }
   .btn.ice { background:linear-gradient(135deg,#5fb8ff,#3a86d6); }
 
-  /* ===== КАРТОЧКИ С КАРТИНКОЙ-ФОНОМ ===== */
-  .card.case-card { position:relative; overflow:hidden; padding:0; min-height:240px; background:#141e33; text-align:center; }
-  .card.case-card .case-bg { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; z-index:0; }
-  .card.case-card .case-overlay { position:absolute; inset:0; z-index:1;
-    background:linear-gradient(180deg, rgba(15,15,20,0) 0%, rgba(15,15,20,.35) 55%, rgba(15,15,20,.95) 100%); }
-  .card.case-card .case-inner { position:relative; z-index:2; min-height:240px; padding:16px;
-    display:flex; flex-direction:column; justify-content:flex-end; align-items:center; }
-  .card.case-card .case-inner h2 { font-size:18px; margin:6px 0 4px; text-shadow:0 2px 8px rgba(0,0,0,.8); }
-  .card.case-card .case-inner .price { font-size:17px; text-shadow:0 2px 8px rgba(0,0,0,.8); }
-  .card.case-card .case-inner .btn { margin-top:10px; }
-  .card.case-card .case-inner .chances { text-shadow:0 2px 8px rgba(0,0,0,.8); }
+  /* ===== КОМПАКТНАЯ СЕТКА КЕЙСОВ И МАГАЗИНА (2 колонки, как в JetX) ===== */
+  .cases-grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  .case-tile { position:relative; overflow:hidden; border-radius:16px; background:#141e33; border:1px solid #2c4066; cursor:pointer; transition:transform .15s; }
+  .case-tile:active { transform:scale(.96); }
+  .case-tile .tile-bg { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; z-index:0; }
+  .case-tile .tile-grad { position:absolute; inset:0; z-index:1;
+    background:linear-gradient(180deg, rgba(10,14,22,0) 45%, rgba(10,14,22,.92) 100%); }
+  .case-tile .tile-bottom { position:absolute; left:0; right:0; bottom:0; z-index:2;
+    display:flex; align-items:center; justify-content:space-between; gap:6px; padding:10px 10px; }
+  .case-tile .tile-name { font-size:13px; font-weight:800; text-shadow:0 1px 6px rgba(0,0,0,.9);
+    white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .case-tile .tile-price { flex-shrink:0; background:#7c5cff; color:#fff; font-size:12px; font-weight:800;
+    padding:5px 9px; border-radius:9px; box-shadow:0 2px 8px rgba(124,92,255,.5); }
+  .case-tile .tile-badge { position:absolute; top:8px; left:8px; z-index:2; font-size:18px;
+    filter:drop-shadow(0 2px 6px rgba(0,0,0,.6)); }
+  .case-tile .tile-rare { position:absolute; top:8px; right:8px; z-index:2; background:rgba(164,92,255,.9);
+    font-size:9px; font-weight:800; letter-spacing:1px; padding:3px 7px; border-radius:8px; }
 
   /* ===== БАННЕР МАГАЗИНА ===== */
-  .shop-banner { position:relative; overflow:hidden; border-radius:20px; margin-bottom:14px; min-height:260px; background:#141e33; text-align:center; }
+  .shop-banner { position:relative; overflow:hidden; border-radius:20px; margin-bottom:14px; min-height:200px; background:#141e33; text-align:center; }
   .shop-banner .case-bg { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; z-index:0; }
   .shop-banner .case-overlay { position:absolute; inset:0; z-index:1;
     background:linear-gradient(180deg, rgba(11,22,40,.05) 0%, rgba(11,22,40,.2) 55%, rgba(11,22,40,.9) 100%); }
-  .shop-banner .banner-inner { position:relative; z-index:2; min-height:260px; padding:18px;
+  .shop-banner .banner-inner { position:relative; z-index:2; min-height:200px; padding:16px;
     display:flex; flex-direction:column; justify-content:flex-end; align-items:center; }
-  .shop-banner .banner-inner h2 { font-size:24px; font-weight:900; margin-bottom:4px; text-shadow:0 2px 10px rgba(0,0,0,.85); }
-  .shop-banner .banner-inner .chances { font-size:14px; text-shadow:0 2px 10px rgba(0,0,0,.85); }
+  .shop-banner .banner-inner h2 { font-size:22px; font-weight:900; margin-bottom:4px; text-shadow:0 2px 10px rgba(0,0,0,.85); }
+  .shop-banner .banner-inner .chances { font-size:13px; text-shadow:0 2px 10px rgba(0,0,0,.85); }
 
   .avatar { width:88px; height:88px; border-radius:50%; margin:0 auto 4px; overflow:hidden;
     background:linear-gradient(135deg,#5fb8ff,#2a6df5); display:flex; align-items:center; justify-content:center;
@@ -204,42 +209,34 @@
 <!-- ГЛАВНАЯ -->
 <div class="page active" id="page-home">
   <div class="home-grid">
-    <!-- КЕЙСЫ -->
     <div class="h-card hc-img" onclick="goPage('cases')">
-      <img class="h-bg" src="case-bot-bot.jpg?v=48" alt="Кейсы"
-        onerror="if(!this.dataset.f){this.dataset.f=1;this.src='case-bot-bot.png?v=48';}else{this.remove();}">
+      <img class="h-bg" src="case-bot-bot.jpg?v=50" alt="Кейсы"
+        onerror="if(!this.dataset.f){this.dataset.f=1;this.src='case-bot-bot.png?v=50';}else{this.remove();}">
       <div class="h-grad"></div>
       <div class="h-title">Кейсы</div>
       <div class="h-sub">7 кейсов · зима пришла</div>
     </div>
-
-    <!-- МАГАЗИН -->
     <div class="h-card hc-img" onclick="goPage('gifts')">
-      <img class="h-bg" src="nft-bot-casw.jpg?v=48" alt="Магазин"
-        onerror="if(!this.dataset.f){this.dataset.f=1;this.src='nft-bot-casw.png?v=48';}else{this.remove();}">
+      <img class="h-bg" src="nft-bot-casw.jpg?v=50" alt="Магазин"
+        onerror="if(!this.dataset.f){this.dataset.f=1;this.src='nft-bot-casw.png?v=50';}else{this.remove();}">
       <div class="h-grad"></div>
       <div class="h-title">Магазин</div>
       <div class="h-sub">Подарки и NFT</div>
     </div>
-
-    <!-- ИГРЫ: картинка play-play-bot -->
     <div class="h-card hc-img" onclick="goPage('games')">
-      <img class="h-bg" src="play-play-bot.jpg?v=48" alt="Игры"
-        onerror="if(!this.dataset.f){this.dataset.f=1;this.src='play-play-bot.png?v=48';}else{this.remove();}">
+      <img class="h-bg" src="play-play-bot.jpg?v=50" alt="Игры"
+        onerror="if(!this.dataset.f){this.dataset.f=1;this.src='play-play-bot.png?v=50';}else{this.remove();}">
       <div class="h-grad"></div>
       <div class="h-title">Игры</div>
       <div class="h-sub">Краш · Мины · Блекджек</div>
     </div>
-
-    <!-- АПГРЕЙД: картинка star-sigma-star -->
     <div class="h-card hc-img" onclick="goPage('upgrade')">
-      <img class="h-bg" src="star-sigma-star.jpg?v=48" alt="Апгрейд"
-        onerror="if(!this.dataset.f){this.dataset.f=1;this.src='star-sigma-star.png?v=48';}else{this.remove();}">
+      <img class="h-bg" src="star-sigma-star.jpg?v=50" alt="Апгрейд"
+        onerror="if(!this.dataset.f){this.dataset.f=1;this.src='star-sigma-star.png?v=50';}else{this.remove();}">
       <div class="h-grad"></div>
       <div class="h-title">Апгрейд</div>
       <div class="h-sub">Улучшай предметы</div>
     </div>
-
     <div class="h-card hc-pink" onclick="goPage('withdraw')">
       <div class="h-cap"></div>
       <div class="h-title">Вывести</div><div class="h-sub">Забрать подарки</div>
@@ -264,10 +261,8 @@
 
 <div class="page" id="page-cases"></div>
 
-<!-- СПИСОК ИГР -->
 <div class="page" id="page-games"></div>
 
-<!-- ОТДЕЛЬНЫЕ СТРАНИЦЫ ИГР -->
 <div class="page" id="page-g-crash"></div>
 <div class="page" id="page-g-flip"></div>
 <div class="page" id="page-g-dice"></div>
@@ -292,16 +287,13 @@
 </div>
 <div class="page" id="page-gifts">
   <div class="shop-banner" id="shop-banner">
-    <img class="case-bg" src="nft-bot-casw.jpg?v=48" alt="Магазин"
-      onerror="if(!this.dataset.f){this.dataset.f=1;this.src='nft-bot-casw.png?v=48';}else{this.remove();}">
+    <img class="case-bg" src="nft-bot-casw.jpg?v=50" alt="Магазин"
+      onerror="if(!this.dataset.f){this.dataset.f=1;this.src='nft-bot-casw.png?v=50';}else{this.remove();}">
     <div class="case-overlay"></div>
     <div class="banner-inner">
       <h2>🎁 Магазин</h2>
       <p class="chances">Подарки за звёзды · NFT-коллекция</p>
     </div>
-  </div>
-  <div class="card">
-    <p class="chances">Обменяй звёзды на подарки.<br>После покупки подарок появится во вкладке <b>📤 Вывести</b> — забери его там!</p>
   </div>
   <div id="gifts-list"></div>
 </div>
@@ -381,7 +373,7 @@
 const tg = window.Telegram.WebApp;
 tg.expand();
 
-const IMG_V = "?v=48";
+const IMG_V = "?v=50";
 
 let balance = 0, opened = 0, giftsCount = 0, inventory = {};
 let spinning = false, lastCase = "lucky";
@@ -406,11 +398,6 @@ function itemImg(kind){
   return `<img src="${kind}.jpg${IMG_V}" alt="" onerror="${onError}">`;
 }
 
-function myAvaHtml(){
-  if(myPhoto) return `<img src="${myPhoto}" alt="" onerror="this.replaceWith(document.createTextNode('${myName[0].toUpperCase()}'))">`;
-  return myName[0].toUpperCase();
-}
-
 const UPGRADES = [
   { from:"bear",    to:"rose",     chance:0.20 },
   { from:"rose",    to:"rocket",   chance:0.18 },
@@ -422,7 +409,7 @@ const UPGRADES = [
 ];
 
 const CASES = [
-  { id:"lucky", name:"Lucky Case", emoji:"🍀", img:"lucky.png", price:15,
+  { id:"lucky", name:"Lucky", emoji:"🍀", img:"lucky.png", price:15,
     prizes:[
       {name:"1 звезда", value:1, weight:49, html:"⭐<span class='star-num'>1</span>"},
       {name:"5 звёзд", value:5, weight:30, html:"⭐<span class='star-num'>5</span>"},
@@ -430,7 +417,7 @@ const CASES = [
       {name:"Мишка", weight:5, rare:true, item:"bear", html:"🧸"},
       {name:"Роза", weight:1, rare:true, item:"rose", html:"🌹"}
     ]},
-  { id:"duck", name:"Duck Case", emoji:"🦆", img:"duck.png", price:25,
+  { id:"duck", name:"Duck", emoji:"🦆", img:"duck.png", price:25,
     prizes:[
       {name:"2 звезды", value:2, weight:50, html:"⭐<span class='star-num'>2</span>"},
       {name:"8 звёзд", value:8, weight:30, html:"⭐<span class='star-num'>8</span>"},
@@ -438,7 +425,7 @@ const CASES = [
       {name:"Роза", weight:5, rare:true, item:"rose", html:"🌹"},
       {name:"Ракета", weight:1, rare:true, item:"rocket", html:"🚀"}
     ]},
-  { id:"golden", name:"Golden Case", emoji:"🥇", img:"golden.png", price:50,
+  { id:"golden", name:"Golden", emoji:"🥇", img:"golden.png", price:50,
     prizes:[
       {name:"5 звёзд", value:5, weight:50, html:"⭐<span class='star-num'>5</span>"},
       {name:"15 звёзд", value:15, weight:30, html:"⭐<span class='star-num'>15</span>"},
@@ -446,7 +433,7 @@ const CASES = [
       {name:"Ракета", weight:5, rare:true, item:"rocket", html:"🚀"},
       {name:"Кубок", weight:1, rare:true, item:"trophy", html:"🏆"}
     ]},
-  { id:"ruby", name:"Ruby Case", emoji:"💎", img:"ruby.png", price:100,
+  { id:"ruby", name:"Ruby", emoji:"💎", img:"ruby.png", price:100,
     prizes:[
       {name:"10 звёзд", value:10, weight:50, html:"⭐<span class='star-num'>10</span>"},
       {name:"35 звёзд", value:35, weight:30, html:"⭐<span class='star-num'>35</span>"},
@@ -454,7 +441,7 @@ const CASES = [
       {name:"Алмаз", weight:5, rare:true, item:"diamond", html:"💎"},
       {name:"150 звёзд", value:150, weight:1, rare:true, html:"⭐<span class='star-num'>150</span>"}
     ]},
-  { id:"snow", name:"Снежный кейс", emoji:"⛄", img:"snow.png", price:150, snow:true,
+  { id:"snow", name:"Снежный", emoji:"⛄", img:"snow.png", price:150, snow:true,
     prizes:[
       {name:"25 звёзд", value:25, weight:50, html:"⭐<span class='star-num'>25</span>"},
       {name:"75 звёзд", value:75, weight:30, html:"⭐<span class='star-num'>75</span>"},
@@ -462,7 +449,7 @@ const CASES = [
       {name:"Снеговик", weight:5, rare:true, item:"snowman", ice:true, html:"⛄"},
       {name:"200 звёзд", value:200, weight:1, rare:true, ice:true, html:"⭐<span class='star-num'>200</span>"}
     ]},
-  { id:"ghost", name:"Ghost Case", emoji:"👻", img:"ghost.png", price:150,
+  { id:"ghost", name:"Ghost", emoji:"👻", img:"ghost.png", price:150,
     prizes:[
       {name:"20 звёзд", value:20, weight:50, html:"⭐<span class='star-num'>20</span>"},
       {name:"60 звёзд", value:60, weight:30, html:"⭐<span class='star-num'>60</span>"},
@@ -470,7 +457,7 @@ const CASES = [
       {name:"150 звёзд", value:150, weight:5, rare:true, html:"⭐<span class='star-num'>150</span>"},
       {name:"200 звёзд", value:200, weight:1, rare:true, html:"⭐<span class='star-num'>200</span>"}
     ]},
-  { id:"cosmic", name:"Cosmic Case", emoji:"🌌", img:null, price:300,
+  { id:"cosmic", name:"Cosmic", emoji:"🌌", img:null, price:300,
     prizes:[
       {name:"40 звёзд", value:40, weight:50, html:"⭐<span class='star-num'>40</span>"},
       {name:"120 звёзд", value:120, weight:30, html:"⭐<span class='star-num'>120</span>"},
@@ -480,29 +467,50 @@ const CASES = [
     ]}
 ];
 
-function caseImgTag(c){
-  if(!c.img) return `<div class="case-overlay"></div><div class="case-inner">
-    <h2>${c.emoji} ${c.name}</h2>
-    <div class="price">${c.price} ⭐</div>
-    <button class="btn purple" onclick="openCase('${c.id}')">Купить</button>
+/* Кейс-плитка: картинка сверху, внизу название + цена в фиолетовой плашке */
+function caseTile(c){
+  const badge = `<span class="tile-badge">${c.emoji}</span>`;
+  const rareBadge = c.rareTag ? `<span class="tile-rare">${c.rareTag}</span>` : "";
+  const img = c.img
+    ? `<img class="tile-bg" src="${c.img}${IMG_V}" alt="${c.name}"
+         onerror="if(!this.dataset.f){this.dataset.f=1;this.src='images/${c.img}${IMG_V}';}else{this.remove();}">`
+    : `<div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:64px;z-index:0;background:linear-gradient(135deg,#1e2c4d,#3a2a5c)">${c.emoji}</div>`;
+  return `<div class="case-tile" onclick="openCase('${c.id}')">
+    ${img}
+    <div class="tile-grad"></div>
+    ${badge}${rareBadge}
+    <div class="tile-bottom">
+      <span class="tile-name">${c.name}</span>
+      <span class="tile-price">${c.price} ⭐</span>
+    </div>
   </div>`;
-  return `<img class="case-bg" src="${c.img}${IMG_V}" alt="${c.name}"
-    onerror="if(!this.dataset.f){this.dataset.f=1;this.src='images/${c.img}${IMG_V}';}else{this.remove();}">
-    <div class="case-overlay"></div>
-    <div class="case-inner">
-      <h2>${c.emoji} ${c.name}</h2>
-      <div class="price">${c.price} ⭐</div>
-      <button class="btn purple" onclick="openCase('${c.id}')">Купить</button>
-    </div>`;
 }
 
 const GIFTS = [
   { id:"bear",    name:"Мишка", emoji:"🧸", price:25,  img:"gift-bear" },
   { id:"rose",    name:"Роза",  emoji:"🌹", price:50,  img:"gift-rose" },
-  { id:"snowman", name:"Снеговик", emoji:"⛄", price:300, img:"gift-snowman", sub:"Зимний лимитированный подарок ❄️" },
-  { id:"diamond", name:"Алмаз", emoji:"💎", price:150, img:"gift-diamond" },
-  { id:"nft",     name:"NFT",   emoji:"🖼️", price:600, img:"gift-nft", sub:"Случайный NFT из коллекции.<br>Какой выпадет — узнаешь при выводе!" }
+  { id:"snowman", name:"Снеговик", emoji:"⛄", price:300, img:"gift-snowman", rareTag:"ЗИМА" },
+  { id:"diamond", name:"Алмаз", emoji:"💎", price:150, img:"gift-diamond", rareTag:"RARE" },
+  { id:"nft",     name:"NFT",   emoji:"🖼️", price:600, img:"gift-nft", rareTag:"NFT" }
 ];
+
+/* Плитка подарка для магазина — как у кейсов */
+function giftTile(g){
+  const img = g.img
+    ? `<img class="tile-bg" src="${g.img}.jpg${IMG_V}" alt="${g.name}"
+         onerror="if(!this.dataset.f){this.dataset.f=1;this.src='${g.img}.png${IMG_V}';}else{this.remove();}">`
+    : `<div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:64px;z-index:0;background:linear-gradient(135deg,#1e2c4d,#3a2a5c)">${g.emoji}</div>`;
+  return `<div class="case-tile" onclick="buyGift('${g.id}')">
+    ${img}
+    <div class="tile-grad"></div>
+    <span class="tile-badge">${g.emoji}</span>
+    ${g.rareTag ? `<span class="tile-rare">${g.rareTag}</span>` : ""}
+    <div class="tile-bottom">
+      <span class="tile-name">${g.name}</span>
+      <span class="tile-price">${g.price} ⭐</span>
+    </div>
+  </div>`;
+}
 
 const bets = {};
 
@@ -577,13 +585,10 @@ document.querySelectorAll(".nav-item").forEach(item=>{
   item.addEventListener("click", ()=>goPage(item.dataset.page));
 });
 
-/* ===== КЕЙСЫ ===== */
+/* ===== КЕЙСЫ (компактная сетка 2 колонки) ===== */
 function renderCases(){
-  document.getElementById("page-cases").innerHTML = CASES.map(c => `
-    <div class="card case-card">
-      ${caseImgTag(c)}
-    </div>
-  `).join("");
+  document.getElementById("page-cases").innerHTML =
+    `<div class="cases-grid">` + CASES.map(c => caseTile(c)).join("") + `</div>`;
 }
 
 /* ===== СПИСОК ИГР ===== */
@@ -598,30 +603,15 @@ function renderGamesList(){
   ];
   document.getElementById("page-games").innerHTML = games.map(g=>`
     <div class="m-row" onclick="goPage('g-${g.id}')">
-      <span class="m-left"><span class="m-ico">${g.emoji}</span>${g.name}<small class="b-sub" style="display:block;font-size:11px;color:#9fb3d1">${g.sub}</small></span>
+      <span class="m-left"><span class="m-ico">${g.emoji}</span>${g.name}<small style="display:block;font-size:11px;color:#9fb3d1">${g.sub}</small></span>
       <span class="m-arrow">›</span>
     </div>`).join("");
 }
 
-/* ===== МАГАЗИН ===== */
+/* ===== МАГАЗИН (компактная сетка 2 колонки) ===== */
 function renderGifts(){
-  document.getElementById("gifts-list").innerHTML = GIFTS.map(g => {
-    const img = g.img
-      ? `<img class="case-bg" src="${g.img}.jpg${IMG_V}" alt="${g.name}"
-           onerror="if(!this.dataset.f){this.dataset.f=1;this.src='${g.img}.png${IMG_V}';}else{this.remove();}">`
-      : "";
-    const sub = g.sub ? `<p class="chances">${g.sub}</p>` : "";
-    return `<div class="card case-card">
-      ${img}
-      <div class="case-overlay"></div>
-      <div class="case-inner">
-        <h2>${g.emoji} ${g.name}</h2>
-        ${sub}
-        <div class="price">${g.price} ⭐</div>
-        <button class="btn purple" onclick="buyGift('${g.id}')">Купить</button>
-      </div>
-    </div>`;
-  }).join("");
+  document.getElementById("gifts-list").innerHTML =
+    `<div class="cases-grid">` + GIFTS.map(g => giftTile(g)).join("") + `</div>`;
 }
 
 function rollPrize(c){
@@ -745,7 +735,7 @@ function closeUpgrader(){
   document.getElementById("upgrader").classList.remove("show");
 }
 
-/* ===== РЕНДЕР СТРАНИЦ ИГР ===== */
+/* ===== СТРАНИЦЫ ИГР ===== */
 function backBtn(){ return `<button class="back-btn" onclick="goPage('games')">← Назад</button>`; }
 
 function buildGamePages(){
@@ -989,7 +979,7 @@ function renderCrashBets(){
   const el = document.getElementById("crash-bets");
   if(!el) return;
   if(!crashG.players.length){
-    el.innerHTML = '<div class="b-sub" style="padding:6px;color:#6f8aa3;font-size:12px">Ставок пока нет</div>';
+    el.innerHTML = '<div style="padding:6px;color:#6f8aa3;font-size:12px">Ставок пока нет</div>';
     return;
   }
   const crashed = crashG.stage === "crashed";
