@@ -11,6 +11,7 @@
   .header { padding:16px; display:flex; justify-content:space-between; align-items:center; }
   .header h1 { font-size:20px; }
   .header h1 .snowflake { color:#8ecbff; }
+  .header .ver { font-size:10px; color:#5f7a94; vertical-align:super; }
   .balance { background:#1b2a45; padding:8px 16px; border-radius:24px; font-weight:bold; font-size:15px; border:1px solid #2c4066; }
   .balance span { color:#ffc93c; margin-right:5px; }
 
@@ -56,20 +57,20 @@
   .btn.purple { background:#7c5cff; }
   .btn.ice { background:linear-gradient(135deg,#5fb8ff,#3a86d6); }
 
-  /* ===== КОМПАКТНАЯ СЕТКА КЕЙСОВ И МАГАЗИНА (2 колонки, как в JetX) ===== */
+  /* ===== КОМПАКТНАЯ СЕТКА КЕЙСОВ И МАГАЗИНА (2 колонки всегда) ===== */
   .cases-grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
-  .case-tile { position:relative; overflow:hidden; border-radius:16px; background:#141e33; border:1px solid #2c4066; cursor:pointer; transition:transform .15s; }
+  .case-tile { position:relative; overflow:hidden; border-radius:16px; background:#141e33; border:1px solid #2c4066; cursor:pointer; transition:transform .15s; aspect-ratio:1/1.15; }
   .case-tile:active { transform:scale(.96); }
   .case-tile .tile-bg { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; z-index:0; }
   .case-tile .tile-grad { position:absolute; inset:0; z-index:1;
     background:linear-gradient(180deg, rgba(10,14,22,0) 45%, rgba(10,14,22,.92) 100%); }
   .case-tile .tile-bottom { position:absolute; left:0; right:0; bottom:0; z-index:2;
-    display:flex; align-items:center; justify-content:space-between; gap:6px; padding:10px 10px; }
+    display:flex; align-items:center; justify-content:space-between; gap:6px; padding:10px; }
   .case-tile .tile-name { font-size:13px; font-weight:800; text-shadow:0 1px 6px rgba(0,0,0,.9);
     white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
   .case-tile .tile-price { flex-shrink:0; background:#7c5cff; color:#fff; font-size:12px; font-weight:800;
     padding:5px 9px; border-radius:9px; box-shadow:0 2px 8px rgba(124,92,255,.5); }
-  .case-tile .tile-badge { position:absolute; top:8px; left:8px; z-index:2; font-size:18px;
+  .case-tile .tile-badge { position:absolute; top:8px; left:8px; z-index:2; font-size:20px;
     filter:drop-shadow(0 2px 6px rgba(0,0,0,.6)); }
   .case-tile .tile-rare { position:absolute; top:8px; right:8px; z-index:2; background:rgba(164,92,255,.9);
     font-size:9px; font-weight:800; letter-spacing:1px; padding:3px 7px; border-radius:8px; }
@@ -202,7 +203,7 @@
 <div id="snow"></div>
 
 <div class="header">
-  <h1>Duck Case <span class="snowflake">❄️</span></h1>
+  <h1>Duck Case <span class="snowflake">❄️</span><span class="ver">v52</span></h1>
   <div class="balance"><span>⭐</span><span id="balance">0</span></div>
 </div>
 
@@ -210,29 +211,29 @@
 <div class="page active" id="page-home">
   <div class="home-grid">
     <div class="h-card hc-img" onclick="goPage('cases')">
-      <img class="h-bg" src="case-bot-bot.jpg?v=50" alt="Кейсы"
-        onerror="if(!this.dataset.f){this.dataset.f=1;this.src='case-bot-bot.png?v=50';}else{this.remove();}">
+      <img class="h-bg" src="case-bot-bot.jpg?v=52" alt="Кейсы"
+        onerror="if(!this.dataset.f){this.dataset.f=1;this.src='case-bot-bot.png?v=52';}else{this.remove();}">
       <div class="h-grad"></div>
       <div class="h-title">Кейсы</div>
       <div class="h-sub">7 кейсов · зима пришла</div>
     </div>
     <div class="h-card hc-img" onclick="goPage('gifts')">
-      <img class="h-bg" src="nft-bot-casw.jpg?v=50" alt="Магазин"
-        onerror="if(!this.dataset.f){this.dataset.f=1;this.src='nft-bot-casw.png?v=50';}else{this.remove();}">
+      <img class="h-bg" src="nft-bot-casw.jpg?v=52" alt="Магазин"
+        onerror="if(!this.dataset.f){this.dataset.f=1;this.src='nft-bot-casw.png?v=52';}else{this.remove();}">
       <div class="h-grad"></div>
       <div class="h-title">Магазин</div>
       <div class="h-sub">Подарки и NFT</div>
     </div>
     <div class="h-card hc-img" onclick="goPage('games')">
-      <img class="h-bg" src="play-play-bot.jpg?v=50" alt="Игры"
-        onerror="if(!this.dataset.f){this.dataset.f=1;this.src='play-play-bot.png?v=50';}else{this.remove();}">
+      <img class="h-bg" src="play-play-bot.jpg?v=52" alt="Игры"
+        onerror="if(!this.dataset.f){this.dataset.f=1;this.src='play-play-bot.png?v=52';}else{this.remove();}">
       <div class="h-grad"></div>
       <div class="h-title">Игры</div>
       <div class="h-sub">Краш · Мины · Блекджек</div>
     </div>
     <div class="h-card hc-img" onclick="goPage('upgrade')">
-      <img class="h-bg" src="star-sigma-star.jpg?v=50" alt="Апгрейд"
-        onerror="if(!this.dataset.f){this.dataset.f=1;this.src='star-sigma-star.png?v=50';}else{this.remove();}">
+      <img class="h-bg" src="star-sigma-star.jpg?v=52" alt="Апгрейд"
+        onerror="if(!this.dataset.f){this.dataset.f=1;this.src='star-sigma-star.png?v=52';}else{this.remove();}">
       <div class="h-grad"></div>
       <div class="h-title">Апгрейд</div>
       <div class="h-sub">Улучшай предметы</div>
@@ -287,8 +288,8 @@
 </div>
 <div class="page" id="page-gifts">
   <div class="shop-banner" id="shop-banner">
-    <img class="case-bg" src="nft-bot-casw.jpg?v=50" alt="Магазин"
-      onerror="if(!this.dataset.f){this.dataset.f=1;this.src='nft-bot-casw.png?v=50';}else{this.remove();}">
+    <img class="case-bg" src="nft-bot-casw.jpg?v=52" alt="Магазин"
+      onerror="if(!this.dataset.f){this.dataset.f=1;this.src='nft-bot-casw.png?v=52';}else{this.remove();}">
     <div class="case-overlay"></div>
     <div class="banner-inner">
       <h2>🎁 Магазин</h2>
@@ -373,7 +374,7 @@
 const tg = window.Telegram.WebApp;
 tg.expand();
 
-const IMG_V = "?v=50";
+const IMG_V = "?v=52";
 
 let balance = 0, opened = 0, giftsCount = 0, inventory = {};
 let spinning = false, lastCase = "lucky";
@@ -395,7 +396,7 @@ const ITEMS = {
 function itemImg(kind){
   const emoji = ITEMS[kind] ? ITEMS[kind].emoji : "";
   const onError = "if(!this.dataset.f){this.dataset.f=1;this.src='"+kind+".png"+IMG_V+"';}else{this.replaceWith(document.createTextNode('"+emoji+"'));}";
-  return `<img src="${kind}.jpg${IMG_V}" alt="" onerror="${onError}">`;
+  return '<img src="'+kind+'.jpg'+IMG_V+'" alt="" onerror="'+onError.replace(/"/g,"&quot;")+'">';
 }
 
 const UPGRADES = [
@@ -467,23 +468,15 @@ const CASES = [
     ]}
 ];
 
-/* Кейс-плитка: картинка сверху, внизу название + цена в фиолетовой плашке */
 function caseTile(c){
-  const badge = `<span class="tile-badge">${c.emoji}</span>`;
-  const rareBadge = c.rareTag ? `<span class="tile-rare">${c.rareTag}</span>` : "";
+  const badge = '<span class="tile-badge">'+c.emoji+'</span>';
+  const rareBadge = c.rareTag ? '<span class="tile-rare">'+c.rareTag+'</span>' : "";
   const img = c.img
-    ? `<img class="tile-bg" src="${c.img}${IMG_V}" alt="${c.name}"
-         onerror="if(!this.dataset.f){this.dataset.f=1;this.src='images/${c.img}${IMG_V}';}else{this.remove();}">`
-    : `<div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:64px;z-index:0;background:linear-gradient(135deg,#1e2c4d,#3a2a5c)">${c.emoji}</div>`;
-  return `<div class="case-tile" onclick="openCase('${c.id}')">
-    ${img}
-    <div class="tile-grad"></div>
-    ${badge}${rareBadge}
-    <div class="tile-bottom">
-      <span class="tile-name">${c.name}</span>
-      <span class="tile-price">${c.price} ⭐</span>
-    </div>
-  </div>`;
+    ? '<img class="tile-bg" src="'+c.img+IMG_V+'" alt="'+c.name+'" onerror="if(!this.dataset.f){this.dataset.f=1;this.src=\'images/'+c.img+IMG_V+'\';}else{this.remove();}">'
+    : '<div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:64px;z-index:0;background:linear-gradient(135deg,#1e2c4d,#3a2a5c)">'+c.emoji+'</div>';
+  return '<div class="case-tile" onclick="openCase(\''+c.id+'\')">'+img+
+    '<div class="tile-grad"></div>'+badge+rareBadge+
+    '<div class="tile-bottom"><span class="tile-name">'+c.name+'</span><span class="tile-price">'+c.price+' ⭐</span></div></div>';
 }
 
 const GIFTS = [
@@ -494,22 +487,14 @@ const GIFTS = [
   { id:"nft",     name:"NFT",   emoji:"🖼️", price:600, img:"gift-nft", rareTag:"NFT" }
 ];
 
-/* Плитка подарка для магазина — как у кейсов */
 function giftTile(g){
   const img = g.img
-    ? `<img class="tile-bg" src="${g.img}.jpg${IMG_V}" alt="${g.name}"
-         onerror="if(!this.dataset.f){this.dataset.f=1;this.src='${g.img}.png${IMG_V}';}else{this.remove();}">`
-    : `<div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:64px;z-index:0;background:linear-gradient(135deg,#1e2c4d,#3a2a5c)">${g.emoji}</div>`;
-  return `<div class="case-tile" onclick="buyGift('${g.id}')">
-    ${img}
-    <div class="tile-grad"></div>
-    <span class="tile-badge">${g.emoji}</span>
-    ${g.rareTag ? `<span class="tile-rare">${g.rareTag}</span>` : ""}
-    <div class="tile-bottom">
-      <span class="tile-name">${g.name}</span>
-      <span class="tile-price">${g.price} ⭐</span>
-    </div>
-  </div>`;
+    ? '<img class="tile-bg" src="'+g.img+'.jpg'+IMG_V+'" alt="'+g.name+'" onerror="if(!this.dataset.f){this.dataset.f=1;this.src=\''+g.img+'.png'+IMG_V+'\';}else{this.remove();}">'
+    : '<div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:64px;z-index:0;background:linear-gradient(135deg,#1e2c4d,#3a2a5c)">'+g.emoji+'</div>';
+  return '<div class="case-tile" onclick="buyGift(\''+g.id+'\')">'+img+
+    '<div class="tile-grad"></div><span class="tile-badge">'+g.emoji+'</span>'+
+    (g.rareTag ? '<span class="tile-rare">'+g.rareTag+'</span>' : "")+
+    '<div class="tile-bottom"><span class="tile-name">'+g.name+'</span><span class="tile-price">'+g.price+' ⭐</span></div></div>';
 }
 
 const bets = {};
@@ -545,7 +530,7 @@ function handleGive(){
       localStorage.setItem("duck_claimed", JSON.stringify(claimed.slice(-100)));
       localStorage.setItem("duck_balance", balance);
       updateUI();
-      setTimeout(()=>{ tg.showAlert("🎁 Начислено " + amount + "⭐!"); }, 500);
+      setTimeout(function(){ tg.showAlert("🎁 Начислено " + amount + "⭐!"); }, 500);
     }
     history.replaceState(null, "", location.pathname);
   }catch(e){}
@@ -569,26 +554,28 @@ function startSnow(){
 
 /* ===== НАВИГАЦИЯ ===== */
 function goPage(name){
-  if(name === "games") renderGamesList();
-  document.querySelectorAll(".nav-item").forEach(i=>i.classList.remove("active"));
-  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
-  document.getElementById("page-"+name).classList.add("active");
+  const target = document.getElementById("page-"+name);
+  if(!target) return;
+  document.querySelectorAll(".nav-item").forEach(function(i){ i.classList.remove("active"); });
+  document.querySelectorAll(".page").forEach(function(p){ p.classList.remove("active"); });
+  target.classList.add("active");
   const nav = document.querySelector('.nav-item[data-page="'+name+'"]');
   if(nav) nav.classList.add("active");
+  if(name === "games") renderGamesList();
   if(name === "upgrade") renderUpgrader();
   if(name === "profile") renderProfile();
   if(name === "withdraw") renderWithdraw();
   window.scrollTo(0,0);
 }
 
-document.querySelectorAll(".nav-item").forEach(item=>{
-  item.addEventListener("click", ()=>goPage(item.dataset.page));
+document.querySelectorAll(".nav-item").forEach(function(item){
+  item.addEventListener("click", function(){ goPage(item.dataset.page); });
 });
 
 /* ===== КЕЙСЫ (компактная сетка 2 колонки) ===== */
 function renderCases(){
   document.getElementById("page-cases").innerHTML =
-    `<div class="cases-grid">` + CASES.map(c => caseTile(c)).join("") + `</div>`;
+    '<div class="cases-grid">' + CASES.map(function(c){ return caseTile(c); }).join("") + '</div>';
 }
 
 /* ===== СПИСОК ИГР ===== */
@@ -601,29 +588,30 @@ function renderGamesList(){
     { id:"mines", emoji:"💣", name:"Мины",   sub:"25 клеток, 3 бомбы" },
     { id:"bj",    emoji:"🃏", name:"Блекджек", sub:"Набери 21" }
   ];
-  document.getElementById("page-games").innerHTML = games.map(g=>`
-    <div class="m-row" onclick="goPage('g-${g.id}')">
-      <span class="m-left"><span class="m-ico">${g.emoji}</span>${g.name}<small style="display:block;font-size:11px;color:#9fb3d1">${g.sub}</small></span>
-      <span class="m-arrow">›</span>
-    </div>`).join("");
+  document.getElementById("page-games").innerHTML = games.map(function(g){
+    return '<div class="m-row" onclick="goPage(\'g-'+g.id+'\')">'+
+      '<span class="m-left"><span class="m-ico">'+g.emoji+'</span>'+g.name+
+      '<small style="display:block;font-size:11px;color:#9fb3d1">'+g.sub+'</small></span>'+
+      '<span class="m-arrow">›</span></div>';
+  }).join("");
 }
 
 /* ===== МАГАЗИН (компактная сетка 2 колонки) ===== */
 function renderGifts(){
   document.getElementById("gifts-list").innerHTML =
-    `<div class="cases-grid">` + GIFTS.map(g => giftTile(g)).join("") + `</div>`;
+    '<div class="cases-grid">' + GIFTS.map(function(g){ return giftTile(g); }).join("") + '</div>';
 }
 
 function rollPrize(c){
-  const total = c.prizes.reduce((s,p)=>s+p.weight,0);
+  const total = c.prizes.reduce(function(s,p){ return s+p.weight; },0);
   let r = Math.random()*total;
-  for(const p of c.prizes){ r -= p.weight; if(r <= 0) return p; }
+  for(let i=0;i<c.prizes.length;i++){ r -= c.prizes[i].weight; if(r <= 0) return c.prizes[i]; }
   return c.prizes[0];
 }
 
 function openCase(id){
   if(spinning) return;
-  const c = CASES.find(x=>x.id===id);
+  const c = CASES.find(function(x){ return x.id===id; });
   lastCase = id;
   if(balance < c.price){ alert("Не хватает звёзд! Нужно ещё "+(c.price-balance)+"⭐"); return; }
   showRoulette(c, rollPrize(c));
@@ -638,10 +626,10 @@ function showRoulette(c, prize){
   const COUNT = 50, WIN = 45;
   let items = [];
   for(let i=0;i<COUNT;i++) items.push(i===WIN ? prize : c.prizes[Math.floor(Math.random()*c.prizes.length)]);
-  strip.innerHTML = items.map(p=>{
+  strip.innerHTML = items.map(function(p){
     const rareCls = p.ice ? "ice-rare" : (p.rare ? "rare" : "");
-    if(p.item && ITEMS[p.item]) return `<div class="r-item ${rareCls}">${itemImg(p.item)}</div>`;
-    return `<div class="r-item ${rareCls}">${p.html}</div>`;
+    if(p.item && ITEMS[p.item]) return '<div class="r-item '+rareCls+'">'+itemImg(p.item)+'</div>';
+    return '<div class="r-item '+rareCls+'">'+p.html+'</div>';
   }).join("");
   strip.style.transition = "none";
   strip.style.transform = "translateX(0)";
@@ -649,11 +637,11 @@ function showRoulette(c, prize){
   const vp = document.getElementById("r-viewport");
   const w = strip.children[0].offsetWidth + 8;
   const target = WIN*w + strip.children[0].offsetWidth/2 - vp.offsetWidth/2 + (Math.random()*36-18);
-  requestAnimationFrame(()=>requestAnimationFrame(()=>{
+  requestAnimationFrame(function(){ requestAnimationFrame(function(){
     strip.style.transition = "transform 4.5s cubic-bezier(.1,.7,.1,1)";
     strip.style.transform = "translateX(-"+target+"px)";
-  }));
-  setTimeout(()=>{
+  });});
+  setTimeout(function(){
     balance = Math.max(0, balance - c.price + (prize.item?0:prize.value));
     if(prize.item) inventory[prize.item] = (inventory[prize.item]||0)+1;
     opened++;
@@ -675,15 +663,15 @@ function closeRoulette(){
 let upgFrom = null;
 function renderUpgrader(){
   const inv = document.getElementById("upg-inventory");
-  const upgradable = UPGRADES.filter(u=>(inventory[u.from]||0) > 0);
+  const upgradable = UPGRADES.filter(function(u){ return (inventory[u.from]||0) > 0; });
   document.getElementById("upg-none").style.display = upgradable.length ? "none" : "block";
-  inv.innerHTML = upgradable.map(u=>{
+  inv.innerHTML = upgradable.map(function(u){
     const it = ITEMS[u.from];
-    return `<button class="inv-item ${upgFrom===u.from?"sel":""}" onclick="pickUpg('${u.from}')">${itemImg(u.from)}<small>${it.name} ×${inventory[u.from]}</small></button>`;
+    return '<button class="inv-item '+(upgFrom===u.from?"sel":"")+'" onclick="pickUpg(\''+u.from+'\')">'+itemImg(u.from)+'<small>'+it.name+' ×'+inventory[u.from]+'</small></button>';
   }).join("");
-  const to = upgFrom ? UPGRADES.find(u=>u.from===upgFrom) : null;
+  const to = upgFrom ? UPGRADES.find(function(u){ return u.from===upgFrom; }) : null;
   document.getElementById("upg-items").innerHTML = to
-    ? itemImg(upgFrom)+`<span class="u-arrow">➜</span>`+itemImg(to.to)
+    ? itemImg(upgFrom)+'<span class="u-arrow">➜</span>'+itemImg(to.to)
     : "";
   document.getElementById("upg-btn").style.display = to ? "block" : "none";
 }
@@ -692,13 +680,13 @@ function pickUpg(id){ upgFrom = id; renderUpgrader(); }
 
 function doUpgrade(){
   if(!upgFrom || (inventory[upgFrom]||0) < 1) return;
-  const u = UPGRADES.find(x=>x.from===upgFrom);
+  const u = UPGRADES.find(function(x){ return x.from===upgFrom; });
   const win = Math.random() < u.chance;
   const modal = document.getElementById("upgrader");
   const winzone = document.getElementById("u-winzone");
   const marker = document.getElementById("u-marker");
   document.getElementById("u-title").textContent = "⚙️ Апгрейд";
-  document.getElementById("u-from-to").innerHTML = itemImg(u.from)+`<span class="u-arrow">➜</span>`+itemImg(u.to);
+  document.getElementById("u-from-to").innerHTML = itemImg(u.from)+'<span class="u-arrow">➜</span>'+itemImg(u.to);
   const zonePct = Math.max(4, u.chance*100);
   const zoneStart = (100-zonePct)/2;
   winzone.style.width = zonePct+"%";
@@ -707,14 +695,14 @@ function doUpgrade(){
   modal.classList.add("show");
   marker.style.transition = "none";
   marker.style.left = "0%";
-  requestAnimationFrame(()=>requestAnimationFrame(()=>{
+  requestAnimationFrame(function(){ requestAnimationFrame(function(){
     marker.style.transition = "left 2.2s cubic-bezier(.2,.8,.3,1)";
     const land = win
       ? zoneStart + Math.random()*zonePct
       : (Math.random() < zoneStart ? Math.random()*zoneStart : zoneStart+zonePct + Math.random()*(100-zoneStart-zonePct));
     marker.style.left = land+"%";
-  }));
-  setTimeout(()=>{
+  });});
+  setTimeout(function(){
     inventory[u.from]--;
     if(inventory[u.from] <= 0) delete inventory[u.from];
     if(win) inventory[u.to] = (inventory[u.to]||0)+1;
@@ -722,7 +710,7 @@ function doUpgrade(){
     if(win){
       document.getElementById("u-result").innerHTML = "🎉 <b>УСПЕХ!</b> Получил "+itemImg(u.to)+" "+ITEMS[u.to].name;
       modal.classList.add("flash");
-      setTimeout(()=>modal.classList.remove("flash"),1000);
+      setTimeout(function(){ modal.classList.remove("flash"); },1000);
     } else {
       document.getElementById("u-result").innerHTML = "💀 Не повезло. "+itemImg(u.from)+" сгорел";
     }
@@ -736,7 +724,7 @@ function closeUpgrader(){
 }
 
 /* ===== СТРАНИЦЫ ИГР ===== */
-function backBtn(){ return `<button class="back-btn" onclick="goPage('games')">← Назад</button>`; }
+function backBtn(){ return '<button class="back-btn" onclick="goPage(\'games\')">← Назад</button>'; }
 
 function buildGamePages(){
   document.getElementById("page-g-crash").innerHTML = backBtn() + `
@@ -753,7 +741,7 @@ function buildGamePages(){
       <div class="crash-msg" id="crash-msg"></div>
       <div class="bets-list">
         <div class="bets-title">Ставки игроков</div>
-        <div id="crash-bets"><div class="b-sub" style="padding:6px;color:#6f8aa3;font-size:12px">Ставок пока нет</div></div>
+        <div id="crash-bets"><div style="padding:6px;color:#6f8aa3;font-size:12px">Ставок пока нет</div></div>
       </div>
     </div>`;
   document.getElementById("page-g-flip").innerHTML = backBtn() + `
@@ -814,14 +802,14 @@ function buildGamePages(){
 }
 
 function betRow(id){
-  return `<div class="bet-row">
-    ${[5,10,25,50].map((n,i)=>`<button class="bet-chip ${i===1?"sel":""}" data-game="${id}" onclick="setBet('${id}',${n},this)">${n}⭐</button>`).join("")}
-  </div>`;
+  return '<div class="bet-row">'+[5,10,25,50].map(function(n,i){
+    return '<button class="bet-chip '+(i===1?"sel":"")+'" data-game="'+id+'" onclick="setBet(\''+id+'\','+n+',this)">'+n+'⭐</button>';
+  }).join("")+'</div>';
 }
 
 function setBet(gameId, n, btn){
   bets[gameId] = n;
-  document.querySelectorAll(`.bet-chip[data-game="${gameId}"]`).forEach(b=>b.classList.remove("sel"));
+  document.querySelectorAll('.bet-chip[data-game="'+gameId+'"]').forEach(function(b){ b.classList.remove("sel"); });
   btn.classList.add("sel");
 }
 function getBet(id){ return bets[id] || 10; }
@@ -849,12 +837,14 @@ function chipCls(x){ return x < 1.2 ? "c-red" : (x < 2 ? "c-blue" : "c-green"); 
 function renderCrashHist(){
   const el = document.getElementById("crash-hist");
   if(!el) return;
-  el.innerHTML = crashG.hist.slice(-8).map(x=>`<span class="chip ${chipCls(x)}">${x.toFixed(2)}x</span>`).join("");
+  el.innerHTML = crashG.hist.slice(-8).map(function(x){
+    return '<span class="chip '+chipCls(x)+'">'+x.toFixed(2)+'x</span>';
+  }).join("");
 }
 function seedCrashStars(){
   const stage = document.getElementById("crash-stage");
   if(!stage) return;
-  stage.querySelectorAll(".crash-star").forEach(s=>s.remove());
+  stage.querySelectorAll(".crash-star").forEach(function(s){ s.remove(); });
   for(let i=0;i<26;i++){
     const s = document.createElement("div");
     s.className = "crash-star";
@@ -882,7 +872,7 @@ function startCrash(){
   crashG.cashed = false; crashG.win = 0;
   crashG.crashAt = rollCrashPoint();
   const n = 3 + Math.floor(Math.random()*4);
-  crashG.players = [{ me:true, name:myName, photo:myPhoto, bet, target:null, cashed:false, won:0, lost:false, color:"#2a9df4" }];
+  crashG.players = [{ me:true, name:myName, photo:myPhoto, bet:bet, target:null, cashed:false, won:0, lost:false, color:"#2a9df4" }];
   for(let i=0;i<n;i++){
     const never = Math.random() < 0.3;
     crashG.players.push({
@@ -956,7 +946,7 @@ function doCrash(){
   crashG.hist.push(x);
   if(crashG.hist.length > 10) crashG.hist.shift();
   renderCrashHist();
-  crashG.players.forEach(p=>{
+  crashG.players.forEach(function(p){
     if(p.me) return;
     if(p.target && p.target <= x){ p.cashed = true; p.won = Math.round(p.bet*p.target); }
     else p.lost = true;
@@ -965,7 +955,7 @@ function doCrash(){
     const msg = document.getElementById("crash-msg");
     msg.innerHTML = "💥 Краш на "+x.toFixed(2)+"x! −"+crashG.bet+"⭐";
     msg.classList.add("shake");
-    setTimeout(()=>msg.classList.remove("shake"), 500);
+    setTimeout(function(){ msg.classList.remove("shake"); }, 500);
   }
   const btn = document.getElementById("crash-btn");
   btn.disabled = false;
@@ -983,7 +973,7 @@ function renderCrashBets(){
     return;
   }
   const crashed = crashG.stage === "crashed";
-  el.innerHTML = crashG.players.map(p=>{
+  el.innerHTML = crashG.players.map(function(p){
     let sub, right;
     if(p.me){
       sub = p.bet+"⭐ ставка";
@@ -997,15 +987,11 @@ function renderCrashBets(){
       else right = '<span class="b-pot">'+(p.target ? (p.bet*Math.min(crashG.mult, p.target)).toFixed(2)+"⭐" : "—")+'</span>';
     }
     const ava = p.me && p.photo
-      ? `<span class="b-ava" style="background:${p.color}"><img src="${p.photo}" alt="" onerror="this.replaceWith(document.createTextNode('${p.name[0].toUpperCase()}'))"></span>`
-      : `<span class="b-ava" style="background:${p.color}">${p.name[0].toUpperCase()}</span>`;
-    return `<div class="bet-user ${p.me?"me":""}">
-      <span class="b-left">
-        ${ava}
-        <span><span class="b-name">${p.name}</span><br><span class="b-sub">${sub}</span></span>
-      </span>
-      <span class="b-right">${right}</span>
-    </div>`;
+      ? '<span class="b-ava" style="background:'+p.color+'"><img src="'+p.photo+'" alt="" onerror="this.replaceWith(document.createTextNode(\''+p.name[0].toUpperCase()+'\'))"></span>'
+      : '<span class="b-ava" style="background:'+p.color+'">'+p.name[0].toUpperCase()+'</span>';
+    return '<div class="bet-user '+(p.me?"me":"")+'"><span class="b-left">'+ava+
+      '<span><span class="b-name">'+p.name+'</span><br><span class="b-sub">'+sub+'</span></span></span>'+
+      '<span class="b-right">'+right+'</span></div>';
   }).join("");
 }
 
@@ -1014,7 +1000,7 @@ function playFlip(){
   const bet = tryBet("flip"); if(!bet) return;
   const r = document.getElementById("gr-flip");
   r.innerHTML = "<span class='pop'>🦆</span>";
-  setTimeout(()=>{
+  setTimeout(function(){
     if(Math.random() < 0.01){ const win = bet*50; balance += win; save(); r.innerHTML = "<span class='pop'>🎉 ДЖЕКПОТ! +"+win+"⭐</span>"; }
     else r.innerHTML = "🦆 Мимо! −"+bet+"⭐";
   }, 600);
@@ -1026,8 +1012,8 @@ function playDice(){
   const anim = document.getElementById("dice-anim");
   const faces = ["⚀","⚁","⚂","⚃","⚄","⚅"];
   let i = 0;
-  const t = setInterval(()=>{ anim.textContent = faces[i%6]; i++; }, 80);
-  setTimeout(()=>{
+  const t = setInterval(function(){ anim.textContent = faces[i%6]; i++; }, 80);
+  setTimeout(function(){
     clearInterval(t);
     anim.textContent = faces[Math.floor(Math.random()*6)];
     anim.classList.remove("pop"); void anim.offsetWidth; anim.classList.add("pop");
@@ -1042,8 +1028,8 @@ function playCoin(){
   const bet = tryBet("coin"); if(!bet) return;
   const anim = document.getElementById("coin-anim");
   let i = 0;
-  const t = setInterval(()=>{ anim.textContent = i%2 ? "🪙" : "🌕"; i++; }, 100);
-  setTimeout(()=>{
+  const t = setInterval(function(){ anim.textContent = i%2 ? "🪙" : "🌕"; i++; }, 100);
+  setTimeout(function(){
     clearInterval(t);
     anim.textContent = Math.random() < .5 ? "🪙" : "🌕";
     anim.classList.remove("pop"); void anim.offsetWidth; anim.classList.add("pop");
@@ -1064,7 +1050,7 @@ function startMines(){
   mines.bombs = [];
   while(mines.bombs.length < 3){
     const n = Math.floor(Math.random()*25);
-    if(!mines.bombs.includes(n)) mines.bombs.push(n);
+    if(mines.bombs.indexOf(n) === -1) mines.bombs.push(n);
   }
   document.getElementById("mines-grid").style.display = "grid";
   document.getElementById("mines-btn").textContent = "ЗАБРАТЬ";
@@ -1073,7 +1059,7 @@ function startMines(){
 }
 function renderMines(){
   document.getElementById("mines-grid").innerHTML =
-    Array.from({length:25},(_,i)=>`<button class="mine-cell" id="mc-${i}" onclick="pickMine(${i})">?</button>`).join("");
+    Array.from({length:25},function(_,i){ return '<button class="mine-cell" id="mc-'+i+'" onclick="pickMine('+i+')">?</button>'; }).join("");
 }
 function minesMult(){
   let mult = 1;
@@ -1084,14 +1070,14 @@ function pickMine(i){
   if(!mines.active) return;
   const cell = document.getElementById("mc-"+i);
   cell.disabled = true;
-  if(mines.bombs.includes(i)){
+  if(mines.bombs.indexOf(i) !== -1){
     cell.textContent = "💣"; cell.classList.add("boom");
     mines.active = false;
     document.getElementById("mines-btn").textContent = "СТАРТ";
     document.getElementById("gr-mines").innerHTML = "💥 БУМ! −"+mines.bet+"⭐";
     document.getElementById("gr-mines").classList.add("shake");
-    setTimeout(()=>document.getElementById("gr-mines").classList.remove("shake"),500);
-    mines.bombs.forEach(b=>{ const c=document.getElementById("mc-"+b); if(c){ c.textContent="💣"; c.disabled=true; c.classList.add("boom"); }});
+    setTimeout(function(){ document.getElementById("gr-mines").classList.remove("shake"); },500);
+    mines.bombs.forEach(function(b){ const c=document.getElementById("mc-"+b); if(c){ c.textContent="💣"; c.disabled=true; c.classList.add("boom"); }});
   } else {
     cell.textContent = "⭐"; cell.classList.add("safe","pop");
     mines.opened++;
@@ -1115,17 +1101,17 @@ function drawCard(){
   const r = Math.floor(Math.random()*13)+2;
   const v = r === 14 ? 11 : (r > 10 ? 10 : r);
   const f = ["","2","3","4","5","6","7","8","9","10","В","Д","К","Т"][r-1];
-  return { v, f: f + SUITS[Math.floor(Math.random()*4)] };
+  return { v:v, f: f + SUITS[Math.floor(Math.random()*4)] };
 }
 function sum(a){
   let s = 0, aces = 0;
-  for(const c of a){ s += c.v; if(c.v === 11) aces++; }
+  for(let i=0;i<a.length;i++){ s += a[i].v; if(a[i].v === 11) aces++; }
   while(s > 21 && aces > 0){ s -= 10; aces--; }
   return s;
 }
 function bjDeal(){
   const bet = tryBet("bj"); if(!bet) return;
-  bj = { p:[drawCard(),drawCard()], d:[drawCard()], bet, active:true };
+  bj = { p:[drawCard(),drawCard()], d:[drawCard()], bet:bet, active:true };
   renderBj();
   document.getElementById("bj-deal").style.display = "none";
   document.getElementById("bj-hit").style.display = "block";
@@ -1134,8 +1120,8 @@ function bjDeal(){
   if(sum(bj.p) === 21){ bjStand(); }
 }
 function renderBj(){
-  document.getElementById("bj-player").textContent = bj.p.map(c=>c.f).join(" ")+" = "+sum(bj.p);
-  document.getElementById("bj-dealer").textContent = bj.active ? "Дилер: "+bj.d[0].f+" ?" : "Дилер: "+bj.d.map(c=>c.f).join(" ")+" = "+sum(bj.d);
+  document.getElementById("bj-player").textContent = bj.p.map(function(c){ return c.f; }).join(" ")+" = "+sum(bj.p);
+  document.getElementById("bj-dealer").textContent = bj.active ? "Дилер: "+bj.d[0].f+" ?" : "Дилер: "+bj.d.map(function(c){ return c.f; }).join(" ")+" = "+sum(bj.d);
 }
 function bjHit(){
   bj.p.push(drawCard());
@@ -1166,7 +1152,7 @@ function bjEnd(win, msg){
 
 /* ===== ПОДАРКИ (магазин) ===== */
 function buyGift(kind){
-  const g = GIFTS.find(x=>x.id===kind);
+  const g = GIFTS.find(function(x){ return x.id===kind; });
   if(balance < g.price){ alert("Не хватает звёзд! Нужно ещё "+(g.price-balance)+"⭐"); return; }
   balance -= g.price;
   giftsCount++;
@@ -1179,18 +1165,16 @@ function buyGift(kind){
 /* ===== ВЫВОД ПОДАРКОВ ===== */
 function renderWithdraw(){
   const el = document.getElementById("withdraw-list");
-  const keys = Object.keys(inventory).filter(k=>inventory[k]>0);
+  const keys = Object.keys(inventory).filter(function(k){ return inventory[k]>0; });
   el.innerHTML = keys.length
-    ? keys.map(k=>{
+    ? keys.map(function(k){
         const it = ITEMS[k];
         const cnt = inventory[k]>1 ? " ×"+inventory[k] : "";
         const sub = k==="nft" ? "Случайный NFT" : (k==="snowman" ? "Зимний лимитированный ❄️" : "Стоимость: "+it.value+"⭐");
-        return `<div class="w-row">
-          <span class="w-item">${itemImg(k)} ${it.name}${cnt}<small>${sub}</small></span>
-          <button class="btn" onclick="withdrawGift('${k}')">Вывести</button>
-        </div>`;
+        return '<div class="w-row"><span class="w-item">'+itemImg(k)+' '+it.name+cnt+'<small>'+sub+'</small></span>'+
+          '<button class="btn" onclick="withdrawGift(\''+k+'\')">Вывести</button></div>';
       }).join("")
-    : `<span class="chances">Пусто. Купи подарок в магазине!</span>`;
+    : '<span class="chances">Пусто. Купи подарок в магазине!</span>';
 }
 
 function withdrawGift(kind){
@@ -1212,7 +1196,7 @@ function withdrawGift(kind){
 function renderAvatar(){
   const el = document.getElementById("avatar");
   if(myPhoto){
-    el.innerHTML = `<img src="${myPhoto}" alt="" onerror="this.remove();">`;
+    el.innerHTML = '<img src="'+myPhoto+'" alt="" onerror="this.remove();">';
   } else {
     el.textContent = myName[0].toUpperCase();
   }
@@ -1223,10 +1207,10 @@ function renderProfile(){
   const u = (tg.initDataUnsafe && tg.initDataUnsafe.user) ? tg.initDataUnsafe.user : null;
   document.getElementById("user-tag").textContent = (u && u.username) ? "@"+u.username : "";
   const inv = document.getElementById("profile-inventory");
-  const keys = Object.keys(inventory).filter(k=>inventory[k]>0);
+  const keys = Object.keys(inventory).filter(function(k){ return inventory[k]>0; });
   inv.innerHTML = keys.length
-    ? keys.map(k=>`<span class="inv-item" style="cursor:default">${itemImg(k)}<small>${ITEMS[k].name} ×${inventory[k]}</small></span>`).join("")
-    : `<span class="chances">Пусто</span>`;
+    ? keys.map(function(k){ return '<span class="inv-item" style="cursor:default">'+itemImg(k)+'<small>'+ITEMS[k].name+' ×'+inventory[k]+'</small></span>'; }).join("")
+    : '<span class="chances">Пусто</span>';
 }
 
 if(tg.initDataUnsafe && tg.initDataUnsafe.user){
@@ -1239,9 +1223,9 @@ opened = parseInt(localStorage.getItem("duck_opened") || "0");
 giftsCount = parseInt(localStorage.getItem("duck_gifts") || "0");
 inventory = JSON.parse(localStorage.getItem("duck_inv") || "{}");
 renderCases();
+renderGifts();
 renderGamesList();
 buildGamePages();
-renderGifts();
 renderUpgrader();
 renderProfile();
 renderWithdraw();
