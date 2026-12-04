@@ -33,6 +33,16 @@
   .hc-ice    { background:linear-gradient(135deg,#5fb8ff,#a6e2ff); }
   .h-card .h-cap { position:absolute; top:0; left:0; right:0; height:14px; background:rgba(255,255,255,.85); border-radius:0 0 60% 60%/0 0 14px 14px; z-index:3; }
 
+  /* ===== КАРТОЧКА МАГАЗИНА С КАРТИНКОЙ nft-bot-casw ===== */
+  .h-card.hc-img { padding:0; background:#141e33; }
+  .h-card.hc-img .h-bg { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; z-index:0; }
+  .h-card.hc-img .h-grad { position:absolute; inset:0; z-index:1;
+    background:linear-gradient(180deg, rgba(11,22,40,0) 40%, rgba(11,22,40,.85) 100%); }
+  .h-card.hc-img .h-title { position:absolute; bottom:12px; left:14px; font-size:17px; font-weight:900;
+    text-shadow:0 2px 10px rgba(0,0,0,.9); }
+  .h-card.hc-img .h-sub { position:absolute; bottom:0; left:14px; font-size:11px; opacity:.85;
+    text-shadow:0 2px 8px rgba(0,0,0,.9); margin-top:0; }
+
   .m-row { background:#1b2a45; border:1px solid #2c4066; border-radius:14px; padding:16px; margin-bottom:10px; display:flex; justify-content:space-between; align-items:center; cursor:pointer; }
   .m-row:active { background:#24365c; }
   .m-row .m-left { display:flex; align-items:center; gap:12px; font-size:16px; font-weight:600; }
@@ -84,7 +94,6 @@
   .nav-item.active { color:#fff; }
   .nav-item.active::before { content:""; position:absolute; top:-2px; left:20%; right:20%; height:3px; border-radius:0 0 3px 3px; background:#8ecbff; }
 
-  /* Кнопка "назад" на страницах игр */
   .back-btn { display:inline-flex; align-items:center; gap:6px; background:#1b2a45; border:1px solid #2c4066; color:#8ecbff;
     padding:8px 14px; border-radius:12px; font-size:14px; font-weight:600; cursor:pointer; margin-bottom:12px; }
   .back-btn:active { background:#24365c; }
@@ -171,7 +180,6 @@
   .b-win { color:#5fd4a0; }
   .b-pot { color:#8ecbff; }
   .b-lose { color:#ef8080; }
-  .b-inline { width:14px; height:14px; object-fit:contain; vertical-align:-2px; }
 
   #upgrader { display:none; position:fixed; inset:0; background:rgba(10,16,28,.97); z-index:100; padding-top:40px; }
   #upgrader.show { display:block; }
@@ -205,11 +213,16 @@
       <div class="h-title">Кейсы</div><div class="h-sub">7 кейсов · зима пришла</div>
       <div class="big-label">Cases</div><div class="h-emoji">📦</div>
     </div>
-    <div class="h-card hc-gold" onclick="goPage('gifts')">
-      <div class="h-cap"></div>
-      <div class="h-title">Магазин</div><div class="h-sub">Подарки и NFT</div>
-      <div class="big-label">Shop</div><div class="h-emoji">🎁</div>
+
+    <!-- МАГАЗИН: теперь с картинкой nft-bot-casw -->
+    <div class="h-card hc-img" onclick="goPage('gifts')">
+      <img class="h-bg" src="nft-bot-casw.jpg?v=46" alt="Магазин"
+        onerror="if(!this.dataset.f){this.dataset.f=1;this.src='nft-bot-casw.png?v=46';}else{this.remove();}">
+      <div class="h-grad"></div>
+      <div class="h-title">Магазин</div>
+      <div class="h-sub">Подарки и NFT</div>
     </div>
+
     <div class="h-card hc-green" onclick="goPage('games')">
       <div class="h-cap"></div>
       <div class="h-title">Игры</div><div class="h-sub">Краш · Мины · Блекджек</div>
@@ -244,7 +257,7 @@
 
 <div class="page" id="page-cases"></div>
 
-<!-- СПИСОК ИГР: клик открывает отдельную страницу -->
+<!-- СПИСОК ИГР -->
 <div class="page" id="page-games"></div>
 
 <!-- ОТДЕЛЬНЫЕ СТРАНИЦЫ ИГР -->
@@ -272,7 +285,8 @@
 </div>
 <div class="page" id="page-gifts">
   <div class="shop-banner" id="shop-banner">
-    <img class="case-bg" src="shop_tg_nft.jpg?v=45" alt="Магазин">
+    <img class="case-bg" src="nft-bot-casw.jpg?v=46" alt="Магазин"
+      onerror="if(!this.dataset.f){this.dataset.f=1;this.src='nft-bot-casw.png?v=46';}else{this.remove();}">
     <div class="case-overlay"></div>
     <div class="banner-inner">
       <h2>🎁 Магазин</h2>
@@ -360,7 +374,7 @@
 const tg = window.Telegram.WebApp;
 tg.expand();
 
-const IMG_V = "?v=45";
+const IMG_V = "?v=46";
 
 let balance = 0, opened = 0, giftsCount = 0, inventory = {};
 let spinning = false, lastCase = "lucky";
@@ -385,7 +399,6 @@ function itemImg(kind){
   return `<img src="${kind}.jpg${IMG_V}" alt="" onerror="${onError}">`;
 }
 
-/* Моя аватарка для списков ставок */
 function myAvaHtml(){
   if(myPhoto) return `<img src="${myPhoto}" alt="" onerror="this.replaceWith(document.createTextNode('${myName[0].toUpperCase()}'))">`;
   return myName[0].toUpperCase();
@@ -566,7 +579,7 @@ function renderCases(){
   `).join("");
 }
 
-/* ===== СПИСОК ИГР: каждая — отдельная страница ===== */
+/* ===== СПИСОК ИГР ===== */
 function renderGamesList(){
   const games = [
     { id:"crash", emoji:"🚀", name:"Краш",   sub:"Забери до взрыва" },
@@ -826,11 +839,10 @@ const CRASH_NAMES = ["Apostrof","H7","Kira","MoonDuck","Zed","Nikita","Sasha","F
 const AVA_COLORS = ["#7c5cff","#2ecc71","#e67e22","#e91e63","#3498db","#9b59b6","#1abc9c","#f39c12"];
 const crashG = {
   stage:"idle", bet:0, mult:1, crashAt:0, timer:null,
-  players:[], hist:[1.74,1.71,1.71,2.95,1.23,1.40],
+  players:[], hist:[1.57,2.51,4.56,5.41,1.13,3.31],
   cashed:false, win:0
 };
 
-/* Кривая краша: чаще всего 1.0–2.0x, выше 3x — редко */
 function rollCrashPoint(){
   const r = Math.random();
   return Math.max(1.01, Math.round((1 + Math.pow(r,2.4)*3.5)*100)/100);
@@ -922,7 +934,7 @@ function cashCrash(){
   const u = crashG.players[0];
   u.target = crashG.mult;
   u.cashed = true;
-  u.won = crashG.win; /* фикс: выигрыш теперь в профиле игрока — больше не undefined */
+  u.won = crashG.win;
   const btn = document.getElementById("crash-btn");
   btn.classList.remove("cash");
   btn.disabled = true;
