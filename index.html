@@ -51,7 +51,7 @@
   .btn.purple { background:#7c5cff; }
   .btn.ice { background:linear-gradient(135deg,#5fb8ff,#3a86d6); }
 
-  /* ===== КАРТОЧКИ С КАРТИНКОЙ-ФОНОМ (кейсы, магазин) ===== */
+  /* ===== КАРТОЧКИ С КАРТИНКОЙ-ФОНОМ ===== */
   .card.case-card { position:relative; overflow:hidden; padding:0; min-height:240px; background:#141e33; text-align:center; }
   .card.case-card .case-bg { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; z-index:0; }
   .card.case-card .case-overlay { position:absolute; inset:0; z-index:1;
@@ -128,14 +128,43 @@
   .bet-chip.sel { border-color:#8ecbff; color:#8ecbff; font-weight:bold; }
   .game-result { min-height:48px; font-size:16px; margin-top:10px; }
   .dice-anim { font-size:64px; min-height:80px; line-height:80px; }
-  .crash-num { font-size:44px; font-weight:bold; color:#2ecc71; min-height:60px; line-height:60px; }
-  .crash-num.dead { color:#e74c3c; }
   .mines-grid { display:grid; grid-template-columns:repeat(5,1fr); gap:8px; margin:12px 0; }
   .mine-cell { background:#2a3a5c; border:none; border-radius:10px; height:48px; font-size:20px; cursor:pointer; color:#fff; }
   .mine-cell.safe { background:#1e5c33; }
   .mine-cell.boom { background:#5c1c1c; }
   .mine-cell:disabled { cursor:default; }
   .bj-cards { font-size:36px; letter-spacing:6px; min-height:50px; }
+
+  /* ===== КРАШ (JetX-стиль) ===== */
+  .crash-stage { position:relative; height:210px; background:#0a0f14; border:1px solid #1c2a38; border-radius:12px; overflow:hidden; margin:12px 0; }
+  .crash-star { position:absolute; background:#cfd8dc; border-radius:50%; opacity:.5; }
+  .crash-mult { position:absolute; top:12px; left:0; right:0; text-align:center; font-size:34px; font-weight:800; color:#5fd4b0; text-shadow:0 0 18px rgba(95,212,176,.5); z-index:3; }
+  .crash-mult.dead { color:#ef5350; text-shadow:0 0 18px rgba(239,83,80,.5); }
+  .crash-rocket { position:absolute; font-size:36px; z-index:2; transform:rotate(-20deg); filter:drop-shadow(0 0 12px rgba(95,212,176,.9)); }
+  .crash-boom { position:absolute; font-size:44px; z-index:2; display:none; }
+  .crash-hist { display:flex; gap:6px; overflow-x:auto; padding:2px 0 8px; }
+  .crash-hist::-webkit-scrollbar { display:none; }
+  .chip { flex-shrink:0; padding:6px 12px; border-radius:10px; font-weight:bold; font-size:13px; }
+  .chip.c-blue { background:#1e3350; color:#8ecbff; border:1px solid #2c5080; }
+  .chip.c-green { background:#15301f; color:#5fd4a0; border:1px solid #2e6e4d; }
+  .chip.c-red { background:#33161e; color:#ef8080; border:1px solid #6e2e3a; }
+  .crash-btn-big { width:100%; border:none; padding:18px; border-radius:14px; font-size:17px; font-weight:800; letter-spacing:.5px; color:#fff; cursor:pointer;
+    background:linear-gradient(135deg,#2a9df4,#1565c0); transition:background .2s; }
+  .crash-btn-big.cash { background:linear-gradient(135deg,#2ecc71,#159a52); }
+  .crash-btn-big:disabled { background:#2a3a5c; opacity:.6; cursor:default; }
+  .crash-msg { min-height:24px; font-size:15px; margin:10px 0 6px; }
+  .bets-list { background:#101a24; border:1px solid #1c2a38; border-radius:12px; padding:10px; text-align:left; }
+  .bets-title { font-size:12px; color:#5f7a94; padding:2px 4px 8px; text-transform:uppercase; letter-spacing:1px; }
+  .bet-user { display:flex; justify-content:space-between; align-items:center; gap:10px; background:#16222e; border-radius:10px; padding:9px 10px; margin-bottom:7px; }
+  .bet-user.me { border:1px solid #2c5080; }
+  .b-left { display:flex; align-items:center; gap:10px; min-width:0; }
+  .b-ava { width:34px; height:34px; flex-shrink:0; border-radius:9px; display:flex; align-items:center; justify-content:center; font-weight:800; font-size:14px; color:#fff; }
+  .b-name { font-weight:700; font-size:13px; }
+  .b-sub { font-size:12px; color:#6f8aa3; }
+  .b-right { font-weight:bold; font-size:14px; flex-shrink:0; }
+  .b-win { color:#5fd4a0; }
+  .b-pot { color:#8ecbff; }
+  .b-lose { color:#ef8080; }
 
   #upgrader { display:none; position:fixed; inset:0; background:rgba(10,16,28,.97); z-index:100; padding-top:40px; }
   #upgrader.show { display:block; }
@@ -176,7 +205,7 @@
     </div>
     <div class="h-card hc-green" onclick="goPage('games')">
       <div class="h-cap"></div>
-      <div class="h-title">Игры</div><div class="h-sub">Мины · Краш · Блекджек</div>
+      <div class="h-title">Игры</div><div class="h-sub">Краш · Мины · Блекджек</div>
       <div class="big-label">Games</div><div class="h-emoji">🎮</div>
     </div>
     <div class="h-card hc-purple" onclick="goPage('upgrade')">
@@ -269,8 +298,8 @@
     <h2 style="margin-bottom:12px">Помощь</h2>
     <p>⭐ <b>Звёзды</b> — валюта Duck Case. Получай из кейсов и игр.</p>
     <p>📦 <b>Кейсы</b> — крути рулетку и выбивай призы. Зимой появился Снежный кейс ⛄</p>
+    <p>🚀 <b>Краш</b> — множитель растёт, забирай до взрыва. История раундов сверху, ставки живых игроков снизу.</p>
     <p>⚙️ <b>Апгрейдор</b> — улучшай предметы по цепочке. Не угадаешь — предмет сгорит.</p>
-    <p>🎮 <b>Игры</b> — Мины, Краш, Блекджек и другие.</p>
     <p>🎁 <b>Подарки</b> — купил? Открой вкладку <b>📤 Вывести</b>, нажми «Вывести» у подарка и отправь сообщение @tsartixc.</p>
     <p>💬 <b>Вопросы, предложения, проблемы</b> — пиши <b>@tsartixc</b></p>
   </div>
@@ -663,6 +692,22 @@ function closeUpgrader(){
 function renderGames(){
   document.getElementById("page-games").innerHTML = `
     <div class="card">
+      <h2>🚀 Краш</h2>
+      <div class="crash-hist" id="crash-hist"></div>
+      <div class="crash-stage" id="crash-stage">
+        <div class="crash-mult" id="crash-mult">1.00x</div>
+        <div class="crash-rocket" id="crash-rocket">🚀</div>
+        <div class="crash-boom" id="crash-boom">💥</div>
+      </div>
+      ${betRow("crash")}
+      <button class="crash-btn-big" id="crash-btn" onclick="crashBtn()">СДЕЛАТЬ СТАВКУ</button>
+      <div class="crash-msg" id="crash-msg"></div>
+      <div class="bets-list">
+        <div class="bets-title">Ставки игроков</div>
+        <div id="crash-bets"><div class="b-sub" style="padding:6px">Ставок пока нет</div></div>
+      </div>
+    </div>
+    <div class="card">
       <div class="big-emoji">🦆</div>
       <h2>Duck Flip</h2>
       <p class="chances">1% — джекпот x50</p>
@@ -698,16 +743,6 @@ function renderGames(){
       <div class="game-result" id="gr-mines"></div>
     </div>
     <div class="card">
-      <div class="big-emoji">📈</div>
-      <h2>Краш</h2>
-      <p class="chances">Множитель растёт — успей забрать до краша.</p>
-      ${betRow("crash")}
-      <div class="crash-num" id="crash-num">1.00x</div>
-      <button class="btn ice" id="crash-start" onclick="startCrash()">СТАРТ</button>
-      <button class="btn green" id="crash-cash" style="display:none" onclick="cashCrash()">ЗАБРАТЬ</button>
-      <div class="game-result" id="gr-crash"></div>
-    </div>
-    <div class="card">
       <div class="big-emoji">🃏</div>
       <h2>Блекджек</h2>
       <p class="chances">Набери ближе к 21, чем дилер. Перебор — проигрыш.</p>
@@ -719,6 +754,9 @@ function renderGames(){
       <button class="btn" id="bj-hit" style="display:none" onclick="bjHit()">ЕЩЁ</button>
       <button class="btn gray" id="bj-stand" style="display:none" onclick="bjStand()">ХВАТИТ</button>
     </div>`;
+  renderCrashHist();
+  seedCrashStars();
+  renderCrashBets();
 }
 
 function betRow(id){
@@ -737,6 +775,176 @@ function tryBet(id){
   const bet = getBet(id);
   if(balance < bet){ document.getElementById("gr-"+id).innerHTML = "Не хватает звёзд! Нужно ещё "+(bet-balance)+"⭐"; return 0; }
   balance -= bet; save(); return bet;
+}
+
+/* ===== КРАШ (JetX-стиль) ===== */
+const CRASH_NAMES = ["Apostrof","H7","Kira","MoonDuck","Zed","Nikita","Sasha","Fox","Gleb","Valera","Lena_92","Artem","Queen","Wolf","Barsik","Neo"];
+const AVA_COLORS = ["#7c5cff","#2ecc71","#e67e22","#e91e63","#3498db","#9b59b6","#1abc9c","#f39c12"];
+const crashG = {
+  stage:"idle", bet:0, mult:1, crashAt:0, timer:null,
+  players:[], hist:[1.74,2.77,2.20,2.21,1.40,1.00],
+  cashed:false, win:0
+};
+
+function chipCls(x){ return x < 1.2 ? "c-red" : (x < 2 ? "c-blue" : "c-green"); }
+function renderCrashHist(){
+  const el = document.getElementById("crash-hist");
+  if(!el) return;
+  el.innerHTML = crashG.hist.slice(-8).map(x=>`<span class="chip ${chipCls(x)}">${x.toFixed(2)}x</span>`).join("");
+}
+function seedCrashStars(){
+  const stage = document.getElementById("crash-stage");
+  if(!stage) return;
+  for(let i=0;i<26;i++){
+    const s = document.createElement("div");
+    s.className = "crash-star";
+    const d = 1 + Math.random()*3;
+    s.style.width = d+"px"; s.style.height = d+"px";
+    s.style.left = Math.random()*100+"%";
+    s.style.top = Math.random()*100+"%";
+    stage.insertBefore(s, stage.firstChild);
+  }
+}
+
+function crashBtn(){
+  if(crashG.stage === "idle") startCrash();
+  else if(crashG.stage === "flying" && !crashG.cashed) cashCrash();
+}
+
+function startCrash(){
+  const bet = getBet("crash");
+  if(balance < bet){
+    document.getElementById("crash-msg").textContent = "Не хватает звёзд! Нужно ещё "+(bet-balance)+"⭐";
+    return;
+  }
+  balance -= bet; save();
+  crashG.stage = "flying"; crashG.bet = bet; crashG.mult = 1;
+  crashG.cashed = false; crashG.win = 0;
+  crashG.crashAt = Math.max(1.01, Math.round((0.97/(1-Math.random()))*100)/100);
+  // боты: кто-то забирает рано, кто-то ждёт до упора
+  const n = 3 + Math.floor(Math.random()*4);
+  crashG.players = [{ me:true, name:"Вы", bet, target:null, cashed:false, won:0, lost:false, color:"#2a9df4" }];
+  for(let i=0;i<n;i++){
+    const never = Math.random() < 0.25;
+    crashG.players.push({
+      me:false,
+      name: CRASH_NAMES[Math.floor(Math.random()*CRASH_NAMES.length)],
+      bet: [1,2,3,5,10,15,25][Math.floor(Math.random()*7)],
+      target: never ? null : Math.round((1.1+Math.random()*2.5)*100)/100,
+      cashed:false, won:0, lost:false,
+      color: AVA_COLORS[Math.floor(Math.random()*AVA_COLORS.length)]
+    });
+  }
+  const btn = document.getElementById("crash-btn");
+  btn.disabled = false;
+  btn.classList.add("cash");
+  btn.textContent = "ЗАБРАТЬ "+bet+"⭐";
+  document.getElementById("crash-msg").textContent = "";
+  document.getElementById("crash-rocket").style.display = "block";
+  document.getElementById("crash-rocket").style.left = "6%";
+  document.getElementById("crash-rocket").style.bottom = "8%";
+  document.getElementById("crash-boom").style.display = "none";
+  document.getElementById("crash-mult").textContent = "1.00x";
+  document.getElementById("crash-mult").classList.remove("dead");
+  crashG.timer = setInterval(crashTick, 100);
+  renderCrashBets();
+}
+
+function crashTick(){
+  crashG.mult = Math.round((crashG.mult*1.05+0.005)*100)/100;
+  if(crashG.mult >= crashG.crashAt){ doCrash(); return; }
+  document.getElementById("crash-mult").textContent = crashG.mult.toFixed(2)+"x";
+  // ракета летит по диагонали
+  const p = Math.min(1, (crashG.mult-1)/2);
+  const r = document.getElementById("crash-rocket");
+  r.style.left = (6 + p*68)+"%";
+  r.style.bottom = (8 + p*58)+"%";
+  if(!crashG.cashed){
+    document.getElementById("crash-btn").textContent = "ЗАБРАТЬ "+Math.round(crashG.bet*crashG.mult)+"⭐";
+  }
+  renderCrashBets();
+}
+
+function cashCrash(){
+  if(crashG.stage !== "flying" || crashG.cashed) return;
+  crashG.cashed = true;
+  crashG.win = Math.round(crashG.bet*crashG.mult);
+  balance += crashG.win; save();
+  const u = crashG.players[0];
+  u.target = crashG.mult; u.cashed = true;
+  const btn = document.getElementById("crash-btn");
+  btn.classList.remove("cash");
+  btn.disabled = true;
+  btn.textContent = "ЖДЁМ КРАША…";
+  document.getElementById("crash-msg").innerHTML = "✅ Забрал на "+crashG.mult.toFixed(2)+"x — +"+crashG.win+"⭐";
+  renderCrashBets();
+}
+
+function doCrash(){
+  clearInterval(crashG.timer);
+  crashG.stage = "crashed";
+  const x = crashG.crashAt;
+  const m = document.getElementById("crash-mult");
+  m.textContent = x.toFixed(2)+"x 💥";
+  m.classList.add("dead");
+  const rocket = document.getElementById("crash-rocket");
+  const boom = document.getElementById("crash-boom");
+  boom.style.left = rocket.style.left || "70%";
+  boom.style.bottom = rocket.style.bottom || "60%";
+  boom.style.display = "block";
+  rocket.style.display = "none";
+  crashG.hist.push(x);
+  if(crashG.hist.length > 10) crashG.hist.shift();
+  renderCrashHist();
+  // разбираем ботов
+  crashG.players.forEach(p=>{
+    if(p.me) return;
+    if(p.target && p.target <= x){ p.cashed = true; p.won = Math.round(p.bet*p.target); }
+    else p.lost = true;
+  });
+  if(!crashG.cashed){
+    const msg = document.getElementById("crash-msg");
+    msg.innerHTML = "💥 Краш на "+x.toFixed(2)+"x! −"+crashG.bet+"⭐";
+    msg.classList.add("shake");
+    setTimeout(()=>msg.classList.remove("shake"), 500);
+  }
+  const btn = document.getElementById("crash-btn");
+  btn.disabled = false;
+  btn.classList.remove("cash");
+  btn.textContent = "СДЕЛАТЬ СТАВКУ";
+  crashG.stage = "idle";
+  renderCrashBets();
+}
+
+function renderCrashBets(){
+  const el = document.getElementById("crash-bets");
+  if(!el) return;
+  if(!crashG.players.length){
+    el.innerHTML = '<div class="b-sub" style="padding:6px;color:#6f8aa3;font-size:12px">Ставок пока нет</div>';
+    return;
+  }
+  const crashed = crashG.stage === "crashed";
+  el.innerHTML = crashG.players.map(p=>{
+    let sub, right;
+    if(p.me){
+      sub = p.bet+"⭐ ставка";
+      if(p.cashed) right = '<span class="b-win">+'+p.win+'⭐</span>';
+      else if(crashed) right = '<span class="b-lose">−'+p.bet+'⭐</span>';
+      else right = '<span class="b-win">'+Math.round(p.bet*crashG.mult)+'⭐</span>';
+    } else {
+      sub = p.bet+"⭐ "+(p.cashed ? "×"+p.target.toFixed(2) : "×—");
+      if(p.cashed) right = '<span class="b-win">+'+p.won+'⭐</span>';
+      else if(crashed) right = '<span class="b-lose">−'+p.bet+'⭐</span>';
+      else right = '<span class="b-pot">'+(p.target ? (p.bet*Math.min(crashG.mult, p.target)).toFixed(2)+"⭐" : "—")+'</span>';
+    }
+    return `<div class="bet-user ${p.me?"me":""}">
+      <span class="b-left">
+        <span class="b-ava" style="background:${p.color}">${p.name[0].toUpperCase()}</span>
+        <span><span class="b-name">${p.name}</span><br><span class="b-sub">${sub}</span></span>
+      </span>
+      <span class="b-right">${right}</span>
+    </div>`;
+  }).join("");
 }
 
 /* Duck Flip */
@@ -836,42 +1044,6 @@ function cashMines(){
   balance += win; save();
   document.getElementById("mines-btn").textContent = "СТАРТ";
   document.getElementById("gr-mines").innerHTML = "<span class='pop'>✅ Забрал "+win+"⭐</span>";
-}
-
-/* Краш */
-const crash = { active:false, mult:1, bet:0, timer:null };
-function startCrash(){
-  const bet = tryBet("crash"); if(!bet) return;
-  crash.active = true; crash.mult = 1; crash.bet = bet;
-  document.getElementById("crash-start").style.display = "none";
-  document.getElementById("crash-cash").style.display = "block";
-  document.getElementById("gr-crash").textContent = "";
-  const num = document.getElementById("crash-num");
-  num.classList.remove("dead");
-  crash.crashAt = Math.max(1.01, Math.round((0.99/(1-Math.random()))*100)/100);
-  crash.timer = setInterval(()=>{
-    crash.mult = Math.round((crash.mult*1.06+0.01)*100)/100;
-    num.textContent = crash.mult.toFixed(2)+"x";
-    if(crash.mult >= crash.crashAt){
-      clearInterval(crash.timer); crash.active = false;
-      num.textContent = crash.mult.toFixed(2)+"x 💥";
-      num.classList.add("dead");
-      document.getElementById("crash-start").style.display = "block";
-      document.getElementById("crash-cash").style.display = "none";
-      const r = document.getElementById("gr-crash");
-      r.innerHTML = "💥 Краш на "+crash.mult.toFixed(2)+"x! −"+crash.bet+"⭐";
-      r.classList.add("shake"); setTimeout(()=>r.classList.remove("shake"),500);
-    }
-  }, 100);
-}
-function cashCrash(){
-  if(!crash.active) return;
-  clearInterval(crash.timer); crash.active = false;
-  const win = Math.round(crash.bet*crash.mult);
-  balance += win; save();
-  document.getElementById("crash-start").style.display = "block";
-  document.getElementById("crash-cash").style.display = "none";
-  document.getElementById("gr-crash").innerHTML = "<span class='pop'>✅ Забрал на "+crash.mult.toFixed(2)+"x — +"+win+"⭐</span>";
 }
 
 /* Блекджек — туз 11, при переборе автоматически 1 */
