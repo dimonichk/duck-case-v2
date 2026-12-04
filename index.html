@@ -57,22 +57,34 @@
   .btn.purple { background:#7c5cff; }
   .btn.ice { background:linear-gradient(135deg,#5fb8ff,#3a86d6); }
 
-  /* ===== КОМПАКТНАЯ СЕТКА КЕЙСОВ И МАГАЗИНА (2 колонки всегда) ===== */
+  /* ===== ПЛИТКА В СТИЛЕ СЛОТА (кейсы и магазин) ===== */
   .cases-grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
-  .case-tile { position:relative; overflow:hidden; border-radius:16px; background:#141e33; border:1px solid #2c4066; cursor:pointer; transition:transform .15s; aspect-ratio:1/1.15; }
+  .case-tile {
+    position:relative; overflow:hidden; cursor:pointer;
+    border-radius:18px;
+    padding:6px;                                   /* толщина рамки */
+    background:linear-gradient(160deg,#a56bff 0%,#7c3fe0 45%,#5b2bb8 100%);
+    box-shadow:0 3px 10px rgba(0,0,0,.45), inset 0 1px 2px rgba(255,255,255,.45);
+    transition:transform .15s;
+    aspect-ratio:1/1.15;
+  }
   .case-tile:active { transform:scale(.96); }
+  .case-tile .tile-inner {                          /* тёмная внутренняя плашка */
+    position:absolute; inset:6px; border-radius:13px; overflow:hidden;
+    background:#221a3d; z-index:0;
+  }
   .case-tile .tile-bg { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; z-index:0; }
   .case-tile .tile-grad { position:absolute; inset:0; z-index:1;
-    background:linear-gradient(180deg, rgba(10,14,22,0) 45%, rgba(10,14,22,.92) 100%); }
+    background:linear-gradient(180deg, rgba(20,12,40,0) 45%, rgba(20,12,40,.92) 100%); }
   .case-tile .tile-bottom { position:absolute; left:0; right:0; bottom:0; z-index:2;
-    display:flex; align-items:center; justify-content:space-between; gap:6px; padding:10px; }
+    display:flex; align-items:center; justify-content:space-between; gap:6px; padding:8px 10px; }
   .case-tile .tile-name { font-size:13px; font-weight:800; text-shadow:0 1px 6px rgba(0,0,0,.9);
     white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
   .case-tile .tile-price { flex-shrink:0; background:#7c5cff; color:#fff; font-size:12px; font-weight:800;
     padding:5px 9px; border-radius:9px; box-shadow:0 2px 8px rgba(124,92,255,.5); }
-  .case-tile .tile-badge { position:absolute; top:8px; left:8px; z-index:2; font-size:20px;
+  .case-tile .tile-badge { position:absolute; top:10px; left:10px; z-index:2; font-size:20px;
     filter:drop-shadow(0 2px 6px rgba(0,0,0,.6)); }
-  .case-tile .tile-rare { position:absolute; top:8px; right:8px; z-index:2; background:rgba(164,92,255,.9);
+  .case-tile .tile-rare { position:absolute; top:10px; right:10px; z-index:2; background:rgba(164,92,255,.9);
     font-size:9px; font-weight:800; letter-spacing:1px; padding:3px 7px; border-radius:8px; }
 
   /* ===== БАННЕР МАГАЗИНА ===== */
@@ -203,7 +215,7 @@
 <div id="snow"></div>
 
 <div class="header">
-  <h1>Duck Case <span class="snowflake">❄️</span><span class="ver">v53</span></h1>
+  <h1>Duck Case <span class="snowflake">❄️</span><span class="ver">v54</span></h1>
   <div class="balance"><span>⭐</span><span id="balance">0</span></div>
 </div>
 
@@ -211,29 +223,29 @@
 <div class="page active" id="page-home">
   <div class="home-grid">
     <div class="h-card hc-img" onclick="goPage('cases')">
-      <img class="h-bg" src="case-bot-bot.jpg?v=53" alt="Кейсы"
-        onerror="if(!this.dataset.f){this.dataset.f=1;this.src='case-bot-bot.png?v=53';}else{this.remove();}">
+      <img class="h-bg" src="case-bot-bot.jpg?v=54" alt="Кейсы"
+        onerror="if(!this.dataset.f){this.dataset.f=1;this.src='case-bot-bot.png?v=54';}else{this.remove();}">
       <div class="h-grad"></div>
       <div class="h-title">Кейсы</div>
       <div class="h-sub">7 кейсов · зима пришла</div>
     </div>
     <div class="h-card hc-img" onclick="goPage('gifts')">
-      <img class="h-bg" src="nft-bot-casw.jpg?v=53" alt="Магазин"
-        onerror="if(!this.dataset.f){this.dataset.f=1;this.src='nft-bot-casw.png?v=53';}else{this.remove();}">
+      <img class="h-bg" src="nft-bot-casw.jpg?v=54" alt="Магазин"
+        onerror="if(!this.dataset.f){this.dataset.f=1;this.src='nft-bot-casw.png?v=54';}else{this.remove();}">
       <div class="h-grad"></div>
       <div class="h-title">Магазин</div>
       <div class="h-sub">Подарки и NFT</div>
     </div>
     <div class="h-card hc-img" onclick="goPage('games')">
-      <img class="h-bg" src="play-play-bot.jpg?v=53" alt="Игры"
-        onerror="if(!this.dataset.f){this.dataset.f=1;this.src='play-play-bot.png?v=53';}else{this.remove();}">
+      <img class="h-bg" src="play-play-bot.jpg?v=54" alt="Игры"
+        onerror="if(!this.dataset.f){this.dataset.f=1;this.src='play-play-bot.png?v=54';}else{this.remove();}">
       <div class="h-grad"></div>
       <div class="h-title">Игры</div>
       <div class="h-sub">Краш · Мины · Блекджек</div>
     </div>
     <div class="h-card hc-img" onclick="goPage('upgrade')">
-      <img class="h-bg" src="star-sigma-star.jpg?v=53" alt="Апгрейд"
-        onerror="if(!this.dataset.f){this.dataset.f=1;this.src='star-sigma-star.png?v=53';}else{this.remove();}">
+      <img class="h-bg" src="star-sigma-star.jpg?v=54" alt="Апгрейд"
+        onerror="if(!this.dataset.f){this.dataset.f=1;this.src='star-sigma-star.png?v=54';}else{this.remove();}">
       <div class="h-grad"></div>
       <div class="h-title">Апгрейд</div>
       <div class="h-sub">Улучшай предметы</div>
@@ -288,8 +300,8 @@
 </div>
 <div class="page" id="page-gifts">
   <div class="shop-banner" id="shop-banner">
-    <img class="case-bg" src="nft-bot-casw.jpg?v=53" alt="Магазин"
-      onerror="if(!this.dataset.f){this.dataset.f=1;this.src='nft-bot-casw.png?v=53';}else{this.remove();}">
+    <img class="case-bg" src="nft-bot-casw.jpg?v=54" alt="Магазин"
+      onerror="if(!this.dataset.f){this.dataset.f=1;this.src='nft-bot-casw.png?v=54';}else{this.remove();}">
     <div class="case-overlay"></div>
     <div class="banner-inner">
       <h2>🎁 Магазин</h2>
@@ -374,7 +386,7 @@
 const tg = window.Telegram.WebApp;
 tg.expand();
 
-const IMG_V = "?v=53";
+const IMG_V = "?v=54";
 
 /* Кастомные имена файлов картинок для предметов (item → файл) */
 const ITEM_FILE = {
@@ -480,7 +492,8 @@ function caseTile(c){
   const img = c.img
     ? '<img class="tile-bg" src="'+c.img+IMG_V+'" alt="'+c.name+'" onerror="if(!this.dataset.f){this.dataset.f=1;this.src=\'images/'+c.img+IMG_V+'\';}else{this.remove();}">'
     : '<div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:64px;z-index:0;background:linear-gradient(135deg,#1e2c4d,#3a2a5c)">'+c.emoji+'</div>';
-  return '<div class="case-tile" onclick="openCase(\''+c.id+'\')">'+img+
+  return '<div class="case-tile" onclick="openCase(\''+c.id+'\')">'+
+    '<div class="tile-inner">'+img+'</div>'+
     '<div class="tile-grad"></div>'+badge+rareBadge+
     '<div class="tile-bottom"><span class="tile-name">'+c.name+'</span><span class="tile-price">'+c.price+' ⭐</span></div></div>';
 }
@@ -497,7 +510,8 @@ function giftTile(g){
   const img = g.img
     ? '<img class="tile-bg" src="'+g.img+'.jpg'+IMG_V+'" alt="'+g.name+'" onerror="if(!this.dataset.f){this.dataset.f=1;this.src=\''+g.img+'.png'+IMG_V+'\';}else{this.remove();}">'
     : '<div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:64px;z-index:0;background:linear-gradient(135deg,#1e2c4d,#3a2a5c)">'+g.emoji+'</div>';
-  return '<div class="case-tile" onclick="buyGift(\''+g.id+'\')">'+img+
+  return '<div class="case-tile" onclick="buyGift(\''+g.id+'\')">'+
+    '<div class="tile-inner">'+img+'</div>'+
     '<div class="tile-grad"></div><span class="tile-badge">'+g.emoji+'</span>'+
     (g.rareTag ? '<span class="tile-rare">'+g.rareTag+'</span>' : "")+
     '<div class="tile-bottom"><span class="tile-name">'+g.name+'</span><span class="tile-price">'+g.price+' ⭐</span></div></div>';
@@ -578,7 +592,7 @@ document.querySelectorAll(".nav-item").forEach(function(item){
   item.addEventListener("click", function(){ goPage(item.dataset.page); });
 });
 
-/* ===== КЕЙСЫ (компактная сетка 2 колонки) ===== */
+/* ===== КЕЙСЫ (слот-сетка 2 колонки) ===== */
 function renderCases(){
   document.getElementById("page-cases").innerHTML =
     '<div class="cases-grid">' + CASES.map(function(c){ return caseTile(c); }).join("") + '</div>';
@@ -602,7 +616,7 @@ function renderGamesList(){
   }).join("");
 }
 
-/* ===== МАГАЗИН (компактная сетка 2 колонки) ===== */
+/* ===== МАГАЗИН (слот-сетка 2 колонки) ===== */
 function renderGifts(){
   document.getElementById("gifts-list").innerHTML =
     '<div class="cases-grid">' + GIFTS.map(function(g){ return giftTile(g); }).join("") + '</div>';
