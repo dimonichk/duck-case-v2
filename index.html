@@ -257,7 +257,7 @@
 <div id="snow"></div>
 
 <div class="header">
-  <h1>Duck Case <span class="snowflake">❄️</span><span class="ver">v61</span></h1>
+  <h1>Duck Case <span class="snowflake">❄️</span><span class="ver">v62</span></h1>
   <div class="balance"><span>⭐</span><span id="balance">0</span></div>
 </div>
 
@@ -265,42 +265,46 @@
 <div class="page active" id="page-home">
   <div class="home-grid">
     <div class="h-card hc-img" onclick="goPage('cases')">
-      <img class="h-bg" src="case-bot-bot.jpg?v=61" alt="Кейсы"
-        onerror="if(!this.dataset.f){this.dataset.f=1;this.src='case-bot-bot.png?v=61';}else{this.remove();}">
+      <img class="h-bg" src="case-bot-bot.jpg?v=62" alt="Кейсы"
+        onerror="if(!this.dataset.f){this.dataset.f=1;this.src='case-bot-bot.png?v=62';}else{this.remove();}">
       <div class="h-grad"></div>
       <div class="h-title">Кейсы</div>
       <div class="h-sub">7 кейсов · зима пришла</div>
     </div>
     <div class="h-card hc-img" onclick="goPage('gifts')">
-      <img class="h-bg" src="nft-bot-casw.jpg?v=61" alt="Магазин"
-        onerror="if(!this.dataset.f){this.dataset.f=1;this.src='nft-bot-casw.png?v=61';}else{this.remove();}">
+      <img class="h-bg" src="nft-bot-casw.jpg?v=62" alt="Магазин"
+        onerror="if(!this.dataset.f){this.dataset.f=1;this.src='nft-bot-casw.png?v=62';}else{this.remove();}">
       <div class="h-grad"></div>
       <div class="h-title">Магазин</div>
       <div class="h-sub">Подарки и NFT</div>
     </div>
     <div class="h-card hc-img" onclick="goPage('games')">
-      <img class="h-bg" src="play-play-bot.jpg?v=61" alt="Игры"
-        onerror="if(!this.dataset.f){this.dataset.f=1;this.src='play-play-bot.png?v=61';}else{this.remove();}">
+      <img class="h-bg" src="play-play-bot.jpg?v=62" alt="Игры"
+        onerror="if(!this.dataset.f){this.dataset.f=1;this.src='play-play-bot.png?v=62';}else{this.remove();}">
       <div class="h-grad"></div>
       <div class="h-title">Игры</div>
       <div class="h-sub">Краш · Мины · Блекджек</div>
     </div>
     <div class="h-card hc-img" onclick="goPage('upgrade')">
-      <img class="h-bg" src="star-sigma-star.jpg?v=61" alt="Апгрейд"
-        onerror="if(!this.dataset.f){this.dataset.f=1;this.src='star-sigma-star.png?v=61';}else{this.remove();}">
+      <img class="h-bg" src="star-sigma-star.jpg?v=62" alt="Апгрейд"
+        onerror="if(!this.dataset.f){this.dataset.f=1;this.src='star-sigma-star.png?v=62';}else{this.remove();}">
       <div class="h-grad"></div>
       <div class="h-title">Апгрейд</div>
       <div class="h-sub">Улучшай предметы</div>
     </div>
-    <div class="h-card hc-pink" onclick="goPage('withdraw')">
-      <div class="h-cap"></div>
-      <div class="h-title">Вывести</div><div class="h-sub">Забрать подарки</div>
-      <div class="big-label">Out</div><div class="h-emoji">📤</div>
+    <div class="h-card hc-img" onclick="goPage('withdraw')">
+      <img class="h-bg" src="vivod-asd-asd.jpg?v=62" alt="Вывести"
+        onerror="if(!this.dataset.f){this.dataset.f=1;this.src='vivod-asd-asd.png?v=62';}else{this.remove();}">
+      <div class="h-grad"></div>
+      <div class="h-title">Вывести</div>
+      <div class="h-sub">Забрать подарки</div>
     </div>
-    <div class="h-card hc-ice" onclick="goPage('profile')">
-      <div class="h-cap"></div>
-      <div class="h-title">Профиль</div><div class="h-sub">Статистика и инвентарь</div>
-      <div class="big-label">Me</div><div class="h-emoji">☃️</div>
+    <div class="h-card hc-img" onclick="goPage('profile')">
+      <img class="h-bg" src="dsfs-dsfsf-sdfsdfsf.jpg?v=62" alt="Профиль"
+        onerror="if(!this.dataset.f){this.dataset.f=1;this.src='dsfs-dsfsf-sdfsdfsf.png?v=62';}else{this.remove();}">
+      <div class="h-grad"></div>
+      <div class="h-title">Профиль</div>
+      <div class="h-sub">Статистика и инвентарь</div>
     </div>
   </div>
 </div>
@@ -329,8 +333,8 @@
 
 <div class="page" id="page-gifts">
   <div class="shop-banner" id="shop-banner">
-    <img class="case-bg" src="nft-bot-casw.jpg?v=61" alt="Магазин"
-      onerror="if(!this.dataset.f){this.dataset.f=1;this.src='nft-bot-casw.png?v=61';}else{this.remove();}">
+    <img class="case-bg" src="nft-bot-casw.jpg?v=62" alt="Магазин"
+      onerror="if(!this.dataset.f){this.dataset.f=1;this.src='nft-bot-casw.png?v=62';}else{this.remove();}">
     <div class="case-overlay"></div>
     <div class="banner-inner">
       <h2>🎁 Магазин</h2>
@@ -405,7 +409,7 @@
 const tg = window.Telegram.WebApp;
 tg.expand();
 
-const IMG_V = "?v=61";
+const IMG_V = "?v=62";
 
 /* Кастомные имена файлов картинок для предметов (item → файл) */
 const ITEM_FILE = {
@@ -693,7 +697,7 @@ function closeRoulette(){
    Тратится соответствующее число копий (x2 — две розы).
    Шанс = ставка ÷ цена цели × 100, потолок 90%.
    Цель всегда дороже ставки. 30/50/70% — фиксированный шанс.
-   Проигрыш — все поставленные копии сгорают. */
+   Ставка сгорает и при выигрыше (обмен на цель), и при проигрыше. */
 let upgFrom = null, upgTo = null, upgMult = null, upgFixed = null;
 let upgSpinning = false, upgResult = null;
 
@@ -865,7 +869,7 @@ function doUpgrade(){
   if(prog) prog.style.strokeDashoffset = 100 - chance;
 
   setTimeout(function(){
-    /* списываем столько копий, сколько поставил икс */
+    /* списываем столько копий, сколько поставил икс — ставка сгорает в любом случае */
     let used = 0;
     for(let i=0;i<copies;i++){
       if((inventory[upgFrom]||0) > 0){
