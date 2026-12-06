@@ -119,8 +119,6 @@
   .pop { animation:pop .5s ease; }
   @keyframes shake { 0%,100%{transform:translateX(0)} 25%{transform:translateX(-8px)} 75%{transform:translateX(8px)} }
   .shake { animation:shake .4s ease; }
-  @keyframes flash { 0%,100%{background:#1b2a45} 50%{background:#5c1c1c} }
-  .flash { animation:flash .3s ease 3; }
 
   #snow { position:fixed; inset:0; pointer-events:none; z-index:5; overflow:hidden; }
   .flake { position:absolute; top:-20px; color:#cfe8ff; opacity:.7; animation:fall linear infinite; text-shadow:0 0 6px rgba(140,200,255,.4); }
@@ -195,14 +193,58 @@
   .b-pot { color:#8ecbff; }
   .b-lose { color:#ef8080; }
 
-  #upgrader { display:none; position:fixed; inset:0; background:rgba(10,16,28,.97); z-index:100; padding-top:40px; }
-  #upgrader.show { display:block; }
-  .u-zone { position:relative; height:56px; background:#2a3a5c; border-radius:12px; margin:16px 12px; overflow:hidden; }
-  .u-winzone { position:absolute; top:0; bottom:0; background:rgba(59,130,246,.35); border-left:2px solid #8ecbff; border-right:2px solid #8ecbff; }
-  .u-marker { position:absolute; top:6px; bottom:6px; width:4px; background:#ffc93c; border-radius:2px; z-index:2; }
-  .u-items { display:flex; justify-content:center; align-items:center; gap:16px; font-size:44px; margin:10px 0; }
-  .u-items img { width:64px; height:64px; object-fit:contain; }
-  .u-arrow { font-size:26px; color:#8ecbff; }
+  /* ===== АПГРЕЙДОР V2 ===== */
+  .gauge-wrap { position:relative; width:290px; height:290px; margin:8px auto 16px; }
+  .gauge-wrap svg { width:100%; height:100%; }
+  .g-track { fill:none; stroke:#1d2a3f; stroke-width:12; stroke-linecap:round; }
+  .g-prog  { fill:none; stroke:#35d07f; stroke-width:12; stroke-linecap:round;
+    stroke-dasharray:110; stroke-dashoffset:110;
+    filter:drop-shadow(0 0 8px rgba(53,208,127,.6)); }
+  .g-label { position:absolute; font-size:12px; font-weight:800; color:#7d92b5; transform:translate(-50%,-50%); }
+  .center-box { position:absolute; inset:0; margin:auto; width:120px; height:120px;
+    background:#16223a; border:1px solid #2c4066; border-radius:22px;
+    display:flex; flex-direction:column; align-items:center; justify-content:center; gap:8px;
+    box-shadow:0 0 30px rgba(0,0,0,.5); }
+  .center-box .gift { font-size:32px; filter:drop-shadow(0 0 10px rgba(53,208,127,.5)); }
+  .center-box .hint { font-size:10.5px; color:#9fb3d1; text-align:center; line-height:1.35; padding:0 10px; }
+  .center-box .hint b { color:#fff; }
+  .pickers { display:flex; align-items:stretch; gap:10px; margin-top:4px; }
+  .pick-card { flex:1; background:#1b2a45; border:1px solid #2c4066; border-radius:18px;
+    padding:16px 10px 14px; display:flex; flex-direction:column; align-items:center; gap:6px;
+    cursor:pointer; transition:background .15s; }
+  .pick-card:active { background:#24365c; }
+  .pick-card .plus { width:44px; height:44px; border-radius:12px; background:#24365c;
+    border:1px solid #2c4066; display:flex; align-items:center; justify-content:center;
+    font-size:24px; color:#8ecbff; margin-bottom:4px; }
+  .pick-card.filled .plus { color:#35d07f; border-color:#35d07f; }
+  .pick-card .title { font-size:13.5px; font-weight:800; text-align:center; line-height:1.25; }
+  .pick-card .sub { font-size:10.5px; color:#7d92b5; text-align:center; }
+  .pick-btn { align-self:center; width:46px; height:46px; border-radius:50%; border:none;
+    background:linear-gradient(135deg,#35d07f,#1fa765); color:#fff; font-size:20px; font-weight:800;
+    box-shadow:0 4px 14px rgba(53,208,127,.35); flex-shrink:0; cursor:pointer; transition:transform .15s; }
+  .pick-btn:active { transform:scale(.9); }
+  .pick-btn:disabled { filter:grayscale(1); opacity:.4; }
+  .chips { display:flex; gap:8px; margin-top:14px; }
+  .up-chip { flex:1; padding:9px 0; border-radius:10px; text-align:center; background:#1b2a45;
+    border:1px solid #2c4066; color:#8fa192; font-size:12.5px; font-weight:700; cursor:pointer; }
+  .up-chip.active { background:#123324; border-color:#35d07f; color:#35d07f; box-shadow:0 0 12px rgba(53,208,127,.25); }
+  .actionbar { position:fixed; left:14px; right:14px; bottom:78px; z-index:9;
+    background:#1b2a45; border:1px solid #2c4066; border-radius:14px; padding:14px;
+    text-align:center; font-size:13px; color:#9fb3d1; cursor:pointer; }
+  .actionbar b { color:#fff; }
+  .actionbar.ready { border-color:#35d07f; box-shadow:0 0 16px rgba(53,208,127,.3); }
+  .modal-bg { position:fixed; inset:0; background:rgba(5,10,20,.8); z-index:50; display:none; align-items:flex-end; }
+  .modal-bg.open { display:flex; }
+  .modal { width:100%; background:#16223a; border-radius:22px 22px 0 0; border-top:1px solid #2c4066;
+    padding:18px 16px 30px; max-height:65vh; overflow-y:auto; }
+  .modal h3 { font-size:15px; margin-bottom:12px; }
+  .modal .mrow { display:flex; justify-content:space-between; align-items:center;
+    background:#1b2a45; border:2px solid #2c4066; border-radius:12px; padding:12px; margin-bottom:8px; cursor:pointer; }
+  .modal .mrow.sel { border-color:#35d07f; }
+  .modal .mrow .name { font-size:13.5px; font-weight:700; display:flex; align-items:center; gap:8px; }
+  .modal .mrow .name img { width:30px; height:30px; object-fit:contain; }
+  .modal .mrow .price { font-size:12px; color:#ffc93c; font-weight:700; }
+
   .inv-grid { display:flex; flex-wrap:wrap; gap:8px; justify-content:center; margin-top:10px; }
   .inv-item { background:#2a3a5c; border:2px solid transparent; color:#fff; border-radius:10px; padding:8px 12px; font-size:22px; cursor:pointer; text-align:center; }
   .inv-item img { width:40px; height:40px; object-fit:contain; display:block; margin:0 auto; }
@@ -215,7 +257,7 @@
 <div id="snow"></div>
 
 <div class="header">
-  <h1>Duck Case <span class="snowflake">❄️</span><span class="ver">v57</span></h1>
+  <h1>Duck Case <span class="snowflake">❄️</span><span class="ver">v58</span></h1>
   <div class="balance"><span>⭐</span><span id="balance">0</span></div>
 </div>
 
@@ -223,29 +265,29 @@
 <div class="page active" id="page-home">
   <div class="home-grid">
     <div class="h-card hc-img" onclick="goPage('cases')">
-      <img class="h-bg" src="case-bot-bot.jpg?v=57" alt="Кейсы"
-        onerror="if(!this.dataset.f){this.dataset.f=1;this.src='case-bot-bot.png?v=57';}else{this.remove();}">
+      <img class="h-bg" src="case-bot-bot.jpg?v=58" alt="Кейсы"
+        onerror="if(!this.dataset.f){this.dataset.f=1;this.src='case-bot-bot.png?v=58';}else{this.remove();}">
       <div class="h-grad"></div>
       <div class="h-title">Кейсы</div>
       <div class="h-sub">7 кейсов · зима пришла</div>
     </div>
     <div class="h-card hc-img" onclick="goPage('gifts')">
-      <img class="h-bg" src="nft-bot-casw.jpg?v=57" alt="Магазин"
-        onerror="if(!this.dataset.f){this.dataset.f=1;this.src='nft-bot-casw.png?v=57';}else{this.remove();}">
+      <img class="h-bg" src="nft-bot-casw.jpg?v=58" alt="Магазин"
+        onerror="if(!this.dataset.f){this.dataset.f=1;this.src='nft-bot-casw.png?v=58';}else{this.remove();}">
       <div class="h-grad"></div>
       <div class="h-title">Магазин</div>
       <div class="h-sub">Подарки и NFT</div>
     </div>
     <div class="h-card hc-img" onclick="goPage('games')">
-      <img class="h-bg" src="play-play-bot.jpg?v=57" alt="Игры"
-        onerror="if(!this.dataset.f){this.dataset.f=1;this.src='play-play-bot.png?v=57';}else{this.remove();}">
+      <img class="h-bg" src="play-play-bot.jpg?v=58" alt="Игры"
+        onerror="if(!this.dataset.f){this.dataset.f=1;this.src='play-play-bot.png?v=58';}else{this.remove();}">
       <div class="h-grad"></div>
       <div class="h-title">Игры</div>
       <div class="h-sub">Краш · Мины · Блекджек</div>
     </div>
     <div class="h-card hc-img" onclick="goPage('upgrade')">
-      <img class="h-bg" src="star-sigma-star.jpg?v=57" alt="Апгрейд"
-        onerror="if(!this.dataset.f){this.dataset.f=1;this.src='star-sigma-star.png?v=57';}else{this.remove();}">
+      <img class="h-bg" src="star-sigma-star.jpg?v=58" alt="Апгрейд"
+        onerror="if(!this.dataset.f){this.dataset.f=1;this.src='star-sigma-star.png?v=58';}else{this.remove();}">
       <div class="h-grad"></div>
       <div class="h-title">Апгрейд</div>
       <div class="h-sub">Улучшай предметы</div>
@@ -283,25 +325,12 @@
 <div class="page" id="page-g-mines"></div>
 <div class="page" id="page-g-bj"></div>
 
-<div class="page" id="page-upgrade">
-  <div class="card">
-    <div class="big-emoji">⚙️</div>
-    <h2>Апгрейдор</h2>
-    <p class="chances">Улучшай предметы по цепочке.<br>Проиграешь — предмет сгорает.</p>
-    <div class="inv-grid" id="upg-inventory"></div>
-    <div id="upg-none" class="chances">Нет предметов для апгрейда. Выбей или купи!</div>
-    <div class="u-items" id="upg-items"></div>
-    <button class="btn purple" id="upg-btn" style="display:none" onclick="doUpgrade()">УЛУЧШИТЬ</button>
-  </div>
-  <div class="card info">
-    <h2 style="margin-bottom:8px">Цепочка апгрейда</h2>
-    <p>🧸 → 🌹 → 🚀 → 💎 → ⭐150 → NFT<br>🏆 → 💎<br>⛄ → 💎</p>
-  </div>
-</div>
+<div class="page" id="page-upgrade"></div>
+
 <div class="page" id="page-gifts">
   <div class="shop-banner" id="shop-banner">
-    <img class="case-bg" src="nft-bot-casw.jpg?v=57" alt="Магазин"
-      onerror="if(!this.dataset.f){this.dataset.f=1;this.src='nft-bot-casw.png?v=57';}else{this.remove();}">
+    <img class="case-bg" src="nft-bot-casw.jpg?v=58" alt="Магазин"
+      onerror="if(!this.dataset.f){this.dataset.f=1;this.src='nft-bot-casw.png?v=58';}else{this.remove();}">
     <div class="case-overlay"></div>
     <div class="banner-inner">
       <h2>🎁 Магазин</h2>
@@ -344,6 +373,7 @@
     <p>🚀 <b>Краш</b> — множитель растёт, забирай до взрыва. Краш чаще всего случается на 1–2x.</p>
     <p>💣 <b>Мины</b> — множитель растёт с каждой клеткой: 1 клетка ≈ 1.14x, 10 клеток ≈ 5x, все 22 ≈ 2300x.</p>
     <p>💰 <b>Ставки</b> — выбирай чип или впиши любую свою сумму в поле «Своя» и нажми ОК.</p>
+    <p>⚙️ <b>Апгрейдор</b> — выбери подарки из инвентаря и цель, крути шанс. Чипы X2/X4/X8 умножают шанс, 35/55/75% ставят фиксированный. Проиграешь — подарки сгорают.</p>
     <p>🎮 <b>Игры</b> — каждая игра открывается отдельной страницей.</p>
     <p>🎁 <b>Подарки</b> — купил? Открой вкладку <b>📤 Вывести</b>, нажми «Вывести» у подарка и отправь сообщение @tsartixc.</p>
     <p>💬 <b>Вопросы, предложения, проблемы</b> — пиши <b>@tsartixc</b></p>
@@ -371,24 +401,11 @@
   </div>
 </div>
 
-<div id="upgrader">
-  <div class="r-title" id="u-title"></div>
-  <div class="u-items" id="u-from-to"></div>
-  <div class="u-zone">
-    <div class="u-winzone" id="u-winzone"></div>
-    <div class="u-marker" id="u-marker"></div>
-  </div>
-  <div class="r-result" id="u-result"></div>
-  <div class="r-buttons">
-    <button class="btn gray" onclick="closeUpgrader()">Закрыть</button>
-  </div>
-</div>
-
 <script>
 const tg = window.Telegram.WebApp;
 tg.expand();
 
-const IMG_V = "?v=57";
+const IMG_V = "?v=58";
 
 /* Кастомные имена файлов картинок для предметов (item → файл) */
 const ITEM_FILE = {
@@ -418,16 +435,6 @@ function itemImg(kind){
   const onError = "if(!this.dataset.f){this.dataset.f=1;this.src='"+file+".png"+IMG_V+"';}else{this.replaceWith(document.createTextNode('"+emoji+"'));}";
   return '<img src="'+file+'.jpg'+IMG_V+'" alt="" onerror="'+onError.replace(/"/g,"&quot;")+'">';
 }
-
-const UPGRADES = [
-  { from:"bear",    to:"rose",     chance:0.20 },
-  { from:"rose",    to:"rocket",   chance:0.18 },
-  { from:"rocket",  to:"diamond",  chance:0.15 },
-  { from:"trophy",  to:"diamond",  chance:0.15 },
-  { from:"snowman", to:"diamond",  chance:0.30 },
-  { from:"diamond", to:"stars150", chance:0.12 },
-  { from:"stars150",to:"nft",      chance:0.08 }
-];
 
 const CASES = [
   { id:"lucky", name:"Lucky", emoji:"🍀", img:"lucky.png", price:15,
@@ -681,68 +688,166 @@ function closeRoulette(){
   document.getElementById("roulette").classList.remove("show");
 }
 
-/* ===== АПГРЕЙДОР ===== */
-let upgFrom = null;
-function renderUpgrader(){
-  const inv = document.getElementById("upg-inventory");
-  const upgradable = UPGRADES.filter(function(u){ return (inventory[u.from]||0) > 0; });
-  document.getElementById("upg-none").style.display = upgradable.length ? "none" : "block";
-  inv.innerHTML = upgradable.map(function(u){
-    const it = ITEMS[u.from];
-    return '<button class="inv-item '+(upgFrom===u.from?"sel":"")+'" onclick="pickUpg(\''+u.from+'\')">'+itemImg(u.from)+'<small>'+it.name+' ×'+inventory[u.from]+'</small></button>';
-  }).join("");
-  const to = upgFrom ? UPGRADES.find(function(u){ return u.from===upgFrom; }) : null;
-  document.getElementById("upg-items").innerHTML = to
-    ? itemImg(upgFrom)+'<span class="u-arrow">➜</span>'+itemImg(to.to)
-    : "";
-  document.getElementById("upg-btn").style.display = to ? "block" : "none";
+/* ===== АПГРЕЙДОР V2 ===== */
+let upgSel = [];      // выбранные подарки (kind)
+let upgTo = null;     // цель (kind)
+let upgMult = null;   // X2/X4/X8
+let upgFixed = null;  // фикс-шанс 35/55/75
+let upgSpinning = false;
+let upgResult = null;
+
+function upgTotalFrom(){
+  let s = 0;
+  upgSel.forEach(function(k){ s += ITEMS[k].value; });
+  return s;
 }
 
-function pickUpg(id){ upgFrom = id; renderUpgrader(); }
+function upgChance(){
+  if(!upgSel.length || !upgTo) return 0;
+  let c = upgTotalFrom() / ITEMS[upgTo].value * 100;
+  if(upgMult) c = c * upgMult;
+  if(upgFixed) c = upgFixed;
+  return Math.min(110, Math.round(c));
+}
+
+function renderUpgrader(){
+  const chance = upgChance();
+  const ready = upgSel.length > 0 && upgTo && !upgSpinning;
+  const labels = { "0":[65,235], "35":[59,72], "55":[150,30], "75":[240,70], "110":[235,235] };
+
+  let barText;
+  if(upgSpinning) barText = '<b>Крутим…</b>';
+  else if(upgResult) barText = upgResult;
+  else if(ready) barText = 'Шанс: <b>'+chance+'%</b> — жми, чтобы крутить!';
+  else barText = '<b>Выберите подарки</b> для улучшения';
+
+  let hintText;
+  if(upgSpinning) hintText = '<b>⏳</b><br>крутим…';
+  else if(ready) hintText = '<b>'+chance+'%</b><br>шанс апгрейда';
+  else hintText = '<b>Выберите подарки</b><br>для улучшения';
+
+  document.getElementById("page-upgrade").innerHTML =
+    '<div class="gauge-wrap">'
+    + '<svg viewBox="0 0 300 300">'
+    +   '<path class="g-track" d="M 65 235 A 120 120 0 1 1 235 235"/>'
+    +   '<path class="g-prog" id="g-prog" d="M 65 235 A 120 120 0 1 1 235 235" pathLength="110"/>'
+    + '</svg>'
+    + Object.keys(labels).map(function(k){
+        return '<div class="g-label" style="left:'+labels[k][0]+'px;top:'+labels[k][1]+'px">'+k+'</div>';
+      }).join("")
+    + '<div class="center-box"><div class="gift">🎁</div><div class="hint" id="g-hint">'+hintText+'</div></div>'
+    + '</div>'
+    + '<div class="pickers">'
+    +   '<div class="pick-card" onclick="openUpgModal(\'from\')">'
+    +     '<div class="plus">+</div>'
+    +     '<div class="title">'+(upgSel.length ? '<b>'+upgSel.length+' шт.</b>' : 'Выберите<br>подарки')+'</div>'
+    +     '<div class="sub">Из вашего инвентаря</div>'
+    +   '</div>'
+    +   '<button class="pick-btn" onclick="doUpgrade()" '+(ready?'':'disabled')+'>→</button>'
+    +   '<div class="pick-card" onclick="openUpgModal(\'to\')">'
+    +     '<div class="plus">+</div>'
+    +     '<div class="title">'+(upgTo ? '<b>'+ITEMS[upgTo].name+'</b>' : 'Выберите цель')+'</div>'
+    +     '<div class="sub">'+(upgTo ? ITEMS[upgTo].value+'⭐' : 'Или презент ниже')+'</div>'
+    +   '</div>'
+    + '</div>'
+    + '<div class="chips">'
+    +   [2,4,8].map(function(m){
+        return '<div class="up-chip '+(upgMult===m?'active':'')+'" onclick="setUpgChip(\'mult\','+m+')">X'+m+'</div>';
+      }).join("")
+    +   [35,55,75].map(function(p){
+        return '<div class="up-chip '+(upgFixed===p?'active':'')+'" onclick="setUpgChip(\'fix\','+p+')">'+p+'%</div>';
+      }).join("")
+    + '</div>'
+    + '<div class="actionbar '+(ready?'ready':'')+'" id="upg-bar" onclick="doUpgrade()">'+barText+'</div>';
+
+  const prog = document.getElementById("g-prog");
+  requestAnimationFrame(function(){ prog.style.strokeDashoffset = 110 - Math.min(chance,110); });
+}
+
+function setUpgChip(type, v){
+  upgResult = null;
+  if(type === 'mult'){ upgMult = (upgMult === v) ? null : v; upgFixed = null; }
+  else { upgFixed = (upgFixed === v) ? null : v; upgMult = null; }
+  renderUpgrader();
+}
+
+function openUpgModal(which){
+  const bg = document.createElement('div');
+  bg.className = 'modal-bg open';
+  bg.id = 'upg-modal';
+  const list = (which === 'from')
+    ? Object.keys(inventory).filter(function(k){ return inventory[k] > 0; })
+    : Object.keys(ITEMS);
+  const title = (which === 'from') ? 'Выберите подарки' : 'Выберите цель';
+  let rows = list.map(function(k){
+    const sel = (which === 'from') ? (upgSel.indexOf(k) > -1) : (upgTo === k);
+    const cnt = (which === 'from' && inventory[k] > 1) ? ' ×'+inventory[k] : '';
+    return '<div class="mrow'+(sel?' sel':'')+'" onclick="pickUpg(\''+which+'\',\''+k+'\')">'
+      + '<span class="name">'+itemImg(k)+' '+ITEMS[k].name+'</span>'
+      + '<span class="price">'+ITEMS[k].value+'⭐'+cnt+'</span></div>';
+  }).join('');
+  if(!list.length) rows = '<p class="chances">Инвентарь пуст. Открой кейс или купи подарок!</p>';
+  bg.innerHTML = '<div class="modal"><h3>'+title+'</h3>'+rows+'</div>';
+  bg.addEventListener('click', function(e){
+    if(e.target === bg){ bg.remove(); renderUpgrader(); }
+  });
+  document.body.appendChild(bg);
+}
+
+function pickUpg(which, k){
+  upgResult = null;
+  if(which === 'from'){
+    const i = upgSel.indexOf(k);
+    if(i > -1) upgSel.splice(i,1); else upgSel.push(k);
+    const row = document.querySelector('#upg-modal .mrow[onclick*="\''+k+'\'"]');
+    if(row) row.classList.toggle('sel');
+    renderUpgrader();
+  } else {
+    upgTo = (upgTo === k) ? null : k;
+    const bg = document.getElementById('upg-modal');
+    if(bg) bg.remove();
+    renderUpgrader();
+  }
+}
 
 function doUpgrade(){
-  if(!upgFrom || (inventory[upgFrom]||0) < 1) return;
-  const u = UPGRADES.find(function(x){ return x.from===upgFrom; });
-  const win = Math.random() < u.chance;
-  const modal = document.getElementById("upgrader");
-  const winzone = document.getElementById("u-winzone");
-  const marker = document.getElementById("u-marker");
-  document.getElementById("u-title").textContent = "⚙️ Апгрейд";
-  document.getElementById("u-from-to").innerHTML = itemImg(u.from)+'<span class="u-arrow">➜</span>'+itemImg(u.to);
-  const zonePct = Math.max(4, u.chance*100);
-  const zoneStart = (100-zonePct)/2;
-  winzone.style.width = zonePct+"%";
-  winzone.style.left = zoneStart+"%";
-  document.getElementById("u-result").textContent = "";
-  modal.classList.add("show");
-  marker.style.transition = "none";
-  marker.style.left = "0%";
-  requestAnimationFrame(function(){ requestAnimationFrame(function(){
-    marker.style.transition = "left 2.2s cubic-bezier(.2,.8,.3,1)";
-    const land = win
-      ? zoneStart + Math.random()*zonePct
-      : (Math.random() < zoneStart ? Math.random()*zoneStart : zoneStart+zonePct + Math.random()*(100-zoneStart-zonePct));
-    marker.style.left = land+"%";
-  });});
-  setTimeout(function(){
-    inventory[u.from]--;
-    if(inventory[u.from] <= 0) delete inventory[u.from];
-    if(win) inventory[u.to] = (inventory[u.to]||0)+1;
-    save();
-    if(win){
-      document.getElementById("u-result").innerHTML = "🎉 <b>УСПЕХ!</b> Получил "+itemImg(u.to)+" "+ITEMS[u.to].name;
-      modal.classList.add("flash");
-      setTimeout(function(){ modal.classList.remove("flash"); },1000);
-    } else {
-      document.getElementById("u-result").innerHTML = "💀 Не повезло. "+itemImg(u.from)+" сгорел";
+  if(upgSpinning || !upgSel.length || !upgTo) return;
+  const chance = upgChance();
+  const win = Math.random() * 100 < chance;
+  upgSpinning = true;
+  renderUpgrader();
+  const prog = document.getElementById('g-prog');
+  let t = 0;
+  const ticks = 50;
+  const iv = setInterval(function(){
+    t++;
+    prog.style.transition = 'none';
+    prog.style.strokeDashoffset = 110 - Math.min(110, t/ticks*110);
+    if(t >= ticks){
+      clearInterval(iv);
+      prog.style.transition = 'stroke-dashoffset .4s';
+      prog.style.strokeDashoffset = 110 - (win ? chance : 0);
+      upgSel.forEach(function(k){
+        inventory[k]--;
+        if(inventory[k] <= 0) delete inventory[k];
+      });
+      if(win) inventory[upgTo] = (inventory[upgTo] || 0) + 1;
+      save();
+      const toName = ITEMS[upgTo].name;
+      if(win){
+        upgResult = '🎉 <b>УСПЕХ!</b> Получил: '+toName+' ('+ITEMS[upgTo].value+'⭐)';
+        document.getElementById('g-hint').innerHTML = '<b>🎉</b><br>'+toName;
+      } else {
+        upgResult = '💀 <b>Не повезло.</b> Подарки сгорели';
+        document.getElementById('g-hint').innerHTML = '<b>💀</b><br>предметы сгорели';
+      }
+      upgSel = []; upgTo = null; upgMult = null; upgFixed = null;
+      upgSpinning = false;
+      const bar = document.getElementById('upg-bar');
+      bar.classList.remove('ready');
+      bar.innerHTML = upgResult;
     }
-    upgFrom = null;
-    renderUpgrader(); renderProfile();
-  }, 2400);
-}
-
-function closeUpgrader(){
-  document.getElementById("upgrader").classList.remove("show");
+  }, 40);
 }
 
 /* ===== СТРАНИЦЫ ИГР ===== */
