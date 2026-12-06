@@ -56,7 +56,6 @@
   .btn.purple { background:#7c5cff; }
   .btn.ice { background:linear-gradient(135deg,#5fb8ff,#3a86d6); }
 
-  /* ===== ПЛИТКА В СТИЛЕ СЛОТА (кейсы и магазин) ===== */
   .cases-grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
   .case-tile {
     position:relative; overflow:hidden; cursor:pointer;
@@ -143,7 +142,6 @@
   .r-buttons { display:flex; gap:10px; padding:0 12px; }
   .r-buttons .btn { flex:1; }
 
-  /* ===== СТАВКИ: чипы + своя сумма ===== */
   .bet-row { display:flex; gap:8px; justify-content:center; margin:12px 0; flex-wrap:wrap; align-items:center; }
   .bet-chip { background:#2a3a5c; border:2px solid transparent; color:#fff; padding:8px 14px; border-radius:10px; font-size:14px; cursor:pointer; }
   .bet-chip.sel { border-color:#8ecbff; color:#8ecbff; font-weight:bold; }
@@ -161,7 +159,6 @@
   .mine-cell:disabled { cursor:default; }
   .bj-cards { font-size:36px; letter-spacing:6px; min-height:50px; }
 
-  /* ===== КРАШ (JetX-стиль) ===== */
   .crash-stage { position:relative; height:210px; background:#0a0f14; border:1px solid #1c2a38; border-radius:12px; overflow:hidden; margin:12px 0; }
   .crash-star { position:absolute; background:#cfd8dc; border-radius:50%; opacity:.5; }
   .crash-mult { position:absolute; top:12px; left:0; right:0; text-align:center; font-size:34px; font-weight:800; color:#5fd4b0; text-shadow:0 0 18px rgba(95,212,176,.5); z-index:3; }
@@ -193,7 +190,6 @@
   .b-pot { color:#8ecbff; }
   .b-lose { color:#ef8080; }
 
-  /* ===== АПГРЕЙДОР V5 ===== */
   .up-top { display:flex; align-items:center; gap:8px; margin-bottom:10px; }
   .up-side { flex:1; background:#1b2a45; border:1px solid #2c4066; border-radius:16px;
     padding:12px 8px; min-height:150px; display:flex; flex-direction:column; align-items:center;
@@ -201,7 +197,6 @@
   .up-side:active { background:#24365c; }
   .up-side .us-label { font-size:10px; color:#7d92b5; text-transform:uppercase; letter-spacing:.5px; line-height:1.4; }
   .up-side .us-item img { width:62px; height:62px; object-fit:contain; }
-  .up-side .us-item .em { font-size:46px; line-height:1.2; }
   .up-side .us-name { font-size:13px; font-weight:800; }
   .up-side .us-val { font-size:12px; color:#ffc93c; font-weight:700; }
   .up-side .us-mult { font-size:11px; color:#35d07f; font-weight:800; }
@@ -238,7 +233,6 @@
     text-align:center; cursor:pointer; transition:border-color .15s; }
   .up-cell:active { border-color:#5f7a94; }
   .up-cell img { width:38px; height:38px; object-fit:contain; }
-  .up-cell .em { font-size:28px; line-height:1.3; }
   .up-cell .n { font-size:10.5px; font-weight:700; margin-top:2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
   .up-cell .v { font-size:10px; color:#ffc93c; font-weight:700; }
   .up-cell .c { font-size:10px; color:#35d07f; font-weight:800; margin-top:2px; }
@@ -257,7 +251,7 @@
 <div id="snow"></div>
 
 <div class="header">
-  <h1>Duck Case <span class="snowflake">❄️</span><span class="ver">v62</span></h1>
+  <h1>Duck Case <span class="snowflake">❄️</span><span class="ver">v63</span></h1>
   <div class="balance"><span>⭐</span><span id="balance">0</span></div>
 </div>
 
@@ -265,43 +259,43 @@
 <div class="page active" id="page-home">
   <div class="home-grid">
     <div class="h-card hc-img" onclick="goPage('cases')">
-      <img class="h-bg" src="case-bot-bot.jpg?v=62" alt="Кейсы"
-        onerror="if(!this.dataset.f){this.dataset.f=1;this.src='case-bot-bot.png?v=62';}else{this.remove();}">
+      <img class="h-bg" src="case-bot-bot.jpg?v=63" alt="Кейсы"
+        onerror="if(!this.dataset.f){this.dataset.f=1;this.src='case-bot-bot.png?v=63';}else{this.remove();}">
       <div class="h-grad"></div>
       <div class="h-title">Кейсы</div>
       <div class="h-sub">7 кейсов · зима пришла</div>
     </div>
     <div class="h-card hc-img" onclick="goPage('gifts')">
-      <img class="h-bg" src="nft-bot-casw.jpg?v=62" alt="Магазин"
-        onerror="if(!this.dataset.f){this.dataset.f=1;this.src='nft-bot-casw.png?v=62';}else{this.remove();}">
+      <img class="h-bg" src="nft-bot-casw.jpg?v=63" alt="Магазин"
+        onerror="if(!this.dataset.f){this.dataset.f=1;this.src='nft-bot-casw.png?v=63';}else{this.remove();}">
       <div class="h-grad"></div>
       <div class="h-title">Магазин</div>
       <div class="h-sub">Подарки и NFT</div>
     </div>
     <div class="h-card hc-img" onclick="goPage('games')">
-      <img class="h-bg" src="play-play-bot.jpg?v=62" alt="Игры"
-        onerror="if(!this.dataset.f){this.dataset.f=1;this.src='play-play-bot.png?v=62';}else{this.remove();}">
+      <img class="h-bg" src="play-play-bot.jpg?v=63" alt="Игры"
+        onerror="if(!this.dataset.f){this.dataset.f=1;this.src='play-play-bot.png?v=63';}else{this.remove();}">
       <div class="h-grad"></div>
       <div class="h-title">Игры</div>
       <div class="h-sub">Краш · Мины · Блекджек</div>
     </div>
     <div class="h-card hc-img" onclick="goPage('upgrade')">
-      <img class="h-bg" src="star-sigma-star.jpg?v=62" alt="Апгрейд"
-        onerror="if(!this.dataset.f){this.dataset.f=1;this.src='star-sigma-star.png?v=62';}else{this.remove();}">
+      <img class="h-bg" src="star-sigma-star.jpg?v=63" alt="Апгрейд"
+        onerror="if(!this.dataset.f){this.dataset.f=1;this.src='star-sigma-star.png?v=63';}else{this.remove();}">
       <div class="h-grad"></div>
       <div class="h-title">Апгрейд</div>
       <div class="h-sub">Улучшай предметы</div>
     </div>
     <div class="h-card hc-img" onclick="goPage('withdraw')">
-      <img class="h-bg" src="vivod-asd-asd.jpg?v=62" alt="Вывести"
-        onerror="if(!this.dataset.f){this.dataset.f=1;this.src='vivod-asd-asd.png?v=62';}else{this.remove();}">
+      <img class="h-bg" src="vivod-asd-asd.jpg?v=63" alt="Вывести"
+        onerror="if(!this.dataset.f){this.dataset.f=1;this.src='vivod-asd-asd.png?v=63';}else{this.remove();}">
       <div class="h-grad"></div>
       <div class="h-title">Вывести</div>
       <div class="h-sub">Забрать подарки</div>
     </div>
     <div class="h-card hc-img" onclick="goPage('profile')">
-      <img class="h-bg" src="dsfs-dsfsf-sdfsdfsf.jpg?v=62" alt="Профиль"
-        onerror="if(!this.dataset.f){this.dataset.f=1;this.src='dsfs-dsfsf-sdfsdfsf.png?v=62';}else{this.remove();}">
+      <img class="h-bg" src="dsfs-dsfsf-sdfsdfsf.jpg?v=63" alt="Профиль"
+        onerror="if(!this.dataset.f){this.dataset.f=1;this.src='dsfs-dsfsf-sdfsdfsf.png?v=63';}else{this.remove();}">
       <div class="h-grad"></div>
       <div class="h-title">Профиль</div>
       <div class="h-sub">Статистика и инвентарь</div>
@@ -333,8 +327,8 @@
 
 <div class="page" id="page-gifts">
   <div class="shop-banner" id="shop-banner">
-    <img class="case-bg" src="nft-bot-casw.jpg?v=62" alt="Магазин"
-      onerror="if(!this.dataset.f){this.dataset.f=1;this.src='nft-bot-casw.png?v=62';}else{this.remove();}">
+    <img class="case-bg" src="nft-bot-casw.jpg?v=63" alt="Магазин"
+      onerror="if(!this.dataset.f){this.dataset.f=1;this.src='nft-bot-casw.png?v=63';}else{this.remove();}">
     <div class="case-overlay"></div>
     <div class="banner-inner">
       <h2>🎁 Магазин</h2>
@@ -379,7 +373,7 @@
     <p>💰 <b>Ставки</b> — выбирай чип или впиши любую свою сумму в поле «Своя» и нажми ОК.</p>
     <p>⚙️ <b>Апгрейдор</b> — выбери предмет и цель (цель дороже). Чипы x2/x5/x10 ставят несколько копий предмета: Роза + x2 = ставка 100⭐ и выше шанс. Нет копий — чип недоступен. 30/50/70% — фиксированный шанс. Проиграешь — ставку забирает апгрейдор.</p>
     <p>🎮 <b>Игры</b> — каждая игра открывается отдельной страницей.</p>
-    <p>🎁 <b>Подарки</b> — купил? Открой вкладку <b>📤 Вывести</b>, нажми «Вывести» у подарка и отправь сообщение @tsartixc.</p>
+    <p>🎁 <b>Подарки</b> — купил? Открой вкладку 📤 Вывести, нажми «Вывести» у подарка и отправь сообщение @tsartixc.</p>
     <p>💬 <b>Вопросы, предложения, проблемы</b> — пиши <b>@tsartixc</b></p>
   </div>
 </div>
@@ -409,11 +403,10 @@
 const tg = window.Telegram.WebApp;
 tg.expand();
 
-const IMG_V = "?v=62";
+const IMG_V = "?v=63";
 
-/* Кастомные имена файлов картинок для предметов (item → файл) */
 const ITEM_FILE = {
-  nft: "nft-gift-top-lol"
+  nft: "dsfsdfsdfsfd"
 };
 
 let balance = 0, opened = 0, giftsCount = 0, inventory = {};
@@ -512,11 +505,11 @@ function caseTile(c){
 }
 
 const GIFTS = [
-  { id:"bear",    name:"Мишка", emoji:"🧸", price:25,  img:"gift-bear" },
-  { id:"rose",    name:"Роза",  emoji:"🌹", price:50,  img:"gift-rose" },
-  { id:"snowman", name:"Снеговик", emoji:"⛄", price:300, img:"gift-snowman", rareTag:"ЗИМА" },
-  { id:"diamond", name:"Алмаз", emoji:"💎", price:150, img:"gift-diamond", rareTag:"RARE" },
-  { id:"nft",     name:"NFT",   emoji:"🎁", price:600, img:"nft-gift-top-lol", rareTag:"NFT" }
+  { id:"bear",    name:"Мишка", emoji:"🧸", price:25,  img:"bear" },
+  { id:"rose",    name:"Роза",  emoji:"🌹", price:50,  img:"rose" },
+  { id:"snowman", name:"Снеговик", emoji:"⛄", price:300, img:"snowman", rareTag:"ЗИМА" },
+  { id:"diamond", name:"Алмаз", emoji:"💎", price:150, img:"diamond", rareTag:"RARE" },
+  { id:"nft",     name:"NFT",   emoji:"🎁", price:600, img:"dsfsdfsdfsfd", rareTag:"NFT" }
 ];
 
 function giftTile(g){
@@ -605,7 +598,7 @@ document.querySelectorAll(".nav-item").forEach(function(item){
   item.addEventListener("click", function(){ goPage(item.dataset.page); });
 });
 
-/* ===== КЕЙСЫ (слот-сетка 2 колонки) ===== */
+/* ===== КЕЙСЫ ===== */
 function renderCases(){
   document.getElementById("page-cases").innerHTML =
     '<div class="cases-grid">' + CASES.map(function(c){ return caseTile(c); }).join("") + '</div>';
@@ -629,7 +622,7 @@ function renderGamesList(){
   }).join("");
 }
 
-/* ===== МАГАЗИН (слот-сетка 2 колонки) ===== */
+/* ===== МАГАЗИН ===== */
 function renderGifts(){
   document.getElementById("gifts-list").innerHTML =
     '<div class="cases-grid">' + GIFTS.map(function(g){ return giftTile(g); }).join("") + '</div>';
@@ -697,7 +690,7 @@ function closeRoulette(){
    Тратится соответствующее число копий (x2 — две розы).
    Шанс = ставка ÷ цена цели × 100, потолок 90%.
    Цель всегда дороже ставки. 30/50/70% — фиксированный шанс.
-   Ставка сгорает и при выигрыше (обмен на цель), и при проигрыше. */
+   Ставка сгорает и при выигрыше, и при проигрыше. */
 let upgFrom = null, upgTo = null, upgMult = null, upgFixed = null;
 let upgSpinning = false, upgResult = null;
 
@@ -805,7 +798,7 @@ function setUpgChip(type, v){
   if(upgSpinning) return;
   upgResult = null;
   if(type === 'mult'){
-    if(upgFrom && inventory[upgFrom] < v) return; /* нет копий — не жмётся */
+    if(upgFrom && inventory[upgFrom] < v) return;
     upgMult = (upgMult === v) ? null : v;
     upgFixed = null;
   } else {
@@ -821,9 +814,7 @@ function pickUpgCell(which, k){
   if(which === 'from'){
     const hadMult = upgMult;
     upgFrom = k;
-    /* если копий под прошлый икс не хватает — сбрасываем икс */
     if(hadMult && inventory[k] < hadMult) upgMult = null;
-    /* цель стала дешевле новой ставки — сбрасываем */
     if(upgTo && ITEMS[upgTo].value <= upgStake()) upgTo = null;
     upgResult = null;
     renderUpgrader();
@@ -869,7 +860,6 @@ function doUpgrade(){
   if(prog) prog.style.strokeDashoffset = 100 - chance;
 
   setTimeout(function(){
-    /* списываем столько копий, сколько поставил икс — ставка сгорает в любом случае */
     let used = 0;
     for(let i=0;i<copies;i++){
       if((inventory[upgFrom]||0) > 0){
@@ -969,7 +959,6 @@ function buildGamePages(){
   renderCrashBets();
 }
 
-/* ===== СТАВКИ: чипы + поле «Своя» ===== */
 function betRow(id){
   return '<div class="bet-row">'
     + [5,10,25,50].map(function(n,i){
@@ -1017,7 +1006,6 @@ function tryBet(id){
   balance -= bet; save(); return bet;
 }
 
-/* ===== КРАШ (JetX-стиль) ===== */
 const CRASH_NAMES = ["Apostrof","H7","Kira","MoonDuck","Zed","Nikita","Sasha","Fox","Gleb","Valera","Lena_92","Artem","Queen","Wolf","Barsik","Neo"];
 const AVA_COLORS = ["#7c5cff","#2ecc71","#e67e22","#e91e63","#3498db","#9b59b6","#1abc9c","#f39c12"];
 const crashG = {
@@ -1193,7 +1181,6 @@ function renderCrashBets(){
   }).join("");
 }
 
-/* Duck Flip */
 function playFlip(){
   const bet = tryBet("flip"); if(!bet) return;
   const r = document.getElementById("gr-flip");
@@ -1204,7 +1191,6 @@ function playFlip(){
   }, 600);
 }
 
-/* Кубик */
 function playDice(){
   const bet = tryBet("dice"); if(!bet) return;
   const anim = document.getElementById("dice-anim");
@@ -1221,7 +1207,6 @@ function playDice(){
   }, 1500);
 }
 
-/* Монетка */
 function playCoin(){
   const bet = tryBet("coin"); if(!bet) return;
   const anim = document.getElementById("coin-anim");
@@ -1237,7 +1222,6 @@ function playCoin(){
   }, 1500);
 }
 
-/* Мины */
 const mines = { active:false, bombs:[], opened:0, bet:0 };
 function minesAction(){
   if(mines.active){ cashMines(); } else { startMines(); }
@@ -1260,8 +1244,6 @@ function renderMines(){
     Array.from({length:25},function(_,i){ return '<button class="mine-cell" id="mc-'+i+'" onclick="pickMine('+i+')">?</button>'; }).join("");
 }
 
-/* Множитель мин: обратная вероятность выжить.
-   P(выжить после n клеток) = C(22,n)/C(25,n), множитель = 1/P */
 function minesMult(){
   let mult = 1;
   for(let k=0;k<mines.opened;k++) mult *= (25-k)/(22-k);
@@ -1296,7 +1278,6 @@ function cashMines(){
   document.getElementById("gr-mines").innerHTML = "<span class='pop'>✅ Забрал "+win+"⭐ (×"+minesMult().toFixed(2)+")</span>";
 }
 
-/* Блекджек — туз 11, при переборе автоматически 1 */
 let bj = { p:[], d:[], bet:0, active:false };
 const SUITS = ["♠️","♥️","♦️","♣️"];
 function drawCard(){
@@ -1352,7 +1333,7 @@ function bjEnd(win, msg){
   document.getElementById("bj-stand").style.display = "none";
 }
 
-/* ===== ПОДАРКИ (магазин) ===== */
+/* ===== ПОДАРКИ ===== */
 function buyGift(kind){
   const g = GIFTS.find(function(x){ return x.id===kind; });
   if(balance < g.price){ alert("Не хватает звёзд! Нужно ещё "+(g.price-balance)+"⭐"); return; }
