@@ -159,12 +159,12 @@
   .mine-cell:disabled { cursor:default; }
   .bj-cards { font-size:36px; letter-spacing:6px; min-height:50px; }
 
-  .crash-stage { position:relative; height:210px; background:#0a0f14; border:1px solid #1c2a38; border-radius:12px; overflow:hidden; margin:12px 0; }
-  .crash-star { position:absolute; background:#cfd8dc; border-radius:50%; opacity:.5; }
-  .crash-mult { position:absolute; top:12px; left:0; right:0; text-align:center; font-size:34px; font-weight:800; color:#5fd4b0; text-shadow:0 0 18px rgba(95,212,176,.5); z-index:3; }
-  .crash-mult.dead { color:#ef5350; text-shadow:0 0 18px rgba(239,83,80,.5); }
-  .crash-rocket { position:absolute; font-size:36px; z-index:2; transform:rotate(-20deg); filter:drop-shadow(0 0 12px rgba(95,212,176,.9)); }
-  .crash-boom { position:absolute; font-size:44px; z-index:2; display:none; }
+  /* ===== КРАШ (JetX-стиль, canvas) ===== */
+  .crash-stage { position:relative; height:230px; background:radial-gradient(120% 120% at 50% 100%, #12192a 0%, #0a0f18 70%); border:1px solid #1c2a38; border-radius:14px; overflow:hidden; margin:12px 0; }
+  .crash-star { position:absolute; background:#cfd8dc; border-radius:50%; opacity:.5; z-index:1; }
+  #crash-canvas { position:absolute; inset:0; width:100%; height:100%; z-index:2; }
+  .crash-mult { position:absolute; top:14px; left:0; right:0; text-align:center; font-size:36px; font-weight:800; color:#fff; text-shadow:0 0 22px rgba(120,200,255,.45); z-index:3; pointer-events:none; }
+  .crash-mult.dead { color:#ef5350; text-shadow:0 0 22px rgba(239,83,80,.5); }
   .crash-hist { display:flex; gap:6px; overflow-x:auto; padding:2px 0 8px; }
   .crash-hist::-webkit-scrollbar { display:none; }
   .chip { flex-shrink:0; padding:6px 12px; border-radius:10px; font-weight:bold; font-size:13px; }
@@ -190,6 +190,7 @@
   .b-pot { color:#8ecbff; }
   .b-lose { color:#ef8080; }
 
+  /* ===== АПГРЕЙДОР V5 ===== */
   .up-top { display:flex; align-items:center; gap:8px; margin-bottom:10px; }
   .up-side { flex:1; background:#1b2a45; border:1px solid #2c4066; border-radius:16px;
     padding:12px 8px; min-height:150px; display:flex; flex-direction:column; align-items:center;
@@ -251,7 +252,7 @@
 <div id="snow"></div>
 
 <div class="header">
-  <h1>Duck Case <span class="snowflake">❄️</span><span class="ver">v63</span></h1>
+  <h1>Duck Case <span class="snowflake">❄️</span><span class="ver">v64</span></h1>
   <div class="balance"><span>⭐</span><span id="balance">0</span></div>
 </div>
 
@@ -259,43 +260,43 @@
 <div class="page active" id="page-home">
   <div class="home-grid">
     <div class="h-card hc-img" onclick="goPage('cases')">
-      <img class="h-bg" src="case-bot-bot.jpg?v=63" alt="Кейсы"
-        onerror="if(!this.dataset.f){this.dataset.f=1;this.src='case-bot-bot.png?v=63';}else{this.remove();}">
+      <img class="h-bg" src="case-bot-bot.jpg?v=64" alt="Кейсы"
+        onerror="if(!this.dataset.f){this.dataset.f=1;this.src='case-bot-bot.png?v=64';}else{this.remove();}">
       <div class="h-grad"></div>
       <div class="h-title">Кейсы</div>
       <div class="h-sub">7 кейсов · зима пришла</div>
     </div>
     <div class="h-card hc-img" onclick="goPage('gifts')">
-      <img class="h-bg" src="nft-bot-casw.jpg?v=63" alt="Магазин"
-        onerror="if(!this.dataset.f){this.dataset.f=1;this.src='nft-bot-casw.png?v=63';}else{this.remove();}">
+      <img class="h-bg" src="nft-bot-casw.jpg?v=64" alt="Магазин"
+        onerror="if(!this.dataset.f){this.dataset.f=1;this.src='nft-bot-casw.png?v=64';}else{this.remove();}">
       <div class="h-grad"></div>
       <div class="h-title">Магазин</div>
       <div class="h-sub">Подарки и NFT</div>
     </div>
     <div class="h-card hc-img" onclick="goPage('games')">
-      <img class="h-bg" src="play-play-bot.jpg?v=63" alt="Игры"
-        onerror="if(!this.dataset.f){this.dataset.f=1;this.src='play-play-bot.png?v=63';}else{this.remove();}">
+      <img class="h-bg" src="play-play-bot.jpg?v=64" alt="Игры"
+        onerror="if(!this.dataset.f){this.dataset.f=1;this.src='play-play-bot.png?v=64';}else{this.remove();}">
       <div class="h-grad"></div>
       <div class="h-title">Игры</div>
       <div class="h-sub">Краш · Мины · Блекджек</div>
     </div>
     <div class="h-card hc-img" onclick="goPage('upgrade')">
-      <img class="h-bg" src="star-sigma-star.jpg?v=63" alt="Апгрейд"
-        onerror="if(!this.dataset.f){this.dataset.f=1;this.src='star-sigma-star.png?v=63';}else{this.remove();}">
+      <img class="h-bg" src="star-sigma-star.jpg?v=64" alt="Апгрейд"
+        onerror="if(!this.dataset.f){this.dataset.f=1;this.src='star-sigma-star.png?v=64';}else{this.remove();}">
       <div class="h-grad"></div>
       <div class="h-title">Апгрейд</div>
       <div class="h-sub">Улучшай предметы</div>
     </div>
     <div class="h-card hc-img" onclick="goPage('withdraw')">
-      <img class="h-bg" src="vivod-asd-asd.jpg?v=63" alt="Вывести"
-        onerror="if(!this.dataset.f){this.dataset.f=1;this.src='vivod-asd-asd.png?v=63';}else{this.remove();}">
+      <img class="h-bg" src="vivod-asd-asd.jpg?v=64" alt="Вывести"
+        onerror="if(!this.dataset.f){this.dataset.f=1;this.src='vivod-asd-asd.png?v=64';}else{this.remove();}">
       <div class="h-grad"></div>
       <div class="h-title">Вывести</div>
       <div class="h-sub">Забрать подарки</div>
     </div>
     <div class="h-card hc-img" onclick="goPage('profile')">
-      <img class="h-bg" src="dsfs-dsfsf-sdfsdfsf.jpg?v=63" alt="Профиль"
-        onerror="if(!this.dataset.f){this.dataset.f=1;this.src='dsfs-dsfsf-sdfsdfsf.png?v=63';}else{this.remove();}">
+      <img class="h-bg" src="dsfs-dsfsf-sdfsdfsf.jpg?v=64" alt="Профиль"
+        onerror="if(!this.dataset.f){this.dataset.f=1;this.src='dsfs-dsfsf-sdfsdfsf.png?v=64';}else{this.remove();}">
       <div class="h-grad"></div>
       <div class="h-title">Профиль</div>
       <div class="h-sub">Статистика и инвентарь</div>
@@ -327,8 +328,8 @@
 
 <div class="page" id="page-gifts">
   <div class="shop-banner" id="shop-banner">
-    <img class="case-bg" src="nft-bot-casw.jpg?v=63" alt="Магазин"
-      onerror="if(!this.dataset.f){this.dataset.f=1;this.src='nft-bot-casw.png?v=63';}else{this.remove();}">
+    <img class="case-bg" src="nft-bot-casw.jpg?v=64" alt="Магазин"
+      onerror="if(!this.dataset.f){this.dataset.f=1;this.src='nft-bot-casw.png?v=64';}else{this.remove();}">
     <div class="case-overlay"></div>
     <div class="banner-inner">
       <h2>🎁 Магазин</h2>
@@ -368,7 +369,7 @@
     <h2 style="margin-bottom:12px">Помощь</h2>
     <p>⭐ <b>Звёзды</b> — валюта Duck Case. Получай из кейсов и игр.</p>
     <p>📦 <b>Кейсы</b> — крути рулетку и выбивай призы. Зимой появился Снежный кейс ⛄</p>
-    <p>🚀 <b>Краш</b> — множитель растёт, забирай до взрыва. Краш чаще всего случается на 1–2x.</p>
+    <p>🚀 <b>Краш</b> — ракета летит по кривой со светящимся хвостом, забирай до взрыва. Краш чаще всего случается на 1–2x.</p>
     <p>💣 <b>Мины</b> — множитель растёт с каждой клеткой: 1 клетка ≈ 1.14x, 10 клеток ≈ 5x, все 22 ≈ 2300x.</p>
     <p>💰 <b>Ставки</b> — выбирай чип или впиши любую свою сумму в поле «Своя» и нажми ОК.</p>
     <p>⚙️ <b>Апгрейдор</b> — выбери предмет и цель (цель дороже). Чипы x2/x5/x10 ставят несколько копий предмета: Роза + x2 = ставка 100⭐ и выше шанс. Нет копий — чип недоступен. 30/50/70% — фиксированный шанс. Проиграешь — ставку забирает апгрейдор.</p>
@@ -403,7 +404,7 @@
 const tg = window.Telegram.WebApp;
 tg.expand();
 
-const IMG_V = "?v=63";
+const IMG_V = "?v=64";
 
 const ITEM_FILE = {
   nft: "dsfsdfsdfsfd"
@@ -685,12 +686,7 @@ function closeRoulette(){
   document.getElementById("roulette").classList.remove("show");
 }
 
-/* ===== АПГРЕЙДОР V5 =====
-   Икс множит ЦЕНУ предмета: Роза (50) + x2 = ставка 100⭐.
-   Тратится соответствующее число копий (x2 — две розы).
-   Шанс = ставка ÷ цена цели × 100, потолок 90%.
-   Цель всегда дороже ставки. 30/50/70% — фиксированный шанс.
-   Ставка сгорает и при выигрыше, и при проигрыше. */
+/* ===== АПГРЕЙДОР V5 ===== */
 let upgFrom = null, upgTo = null, upgMult = null, upgFixed = null;
 let upgSpinning = false, upgResult = null;
 
@@ -891,8 +887,7 @@ function buildGamePages(){
       <div class="crash-hist" id="crash-hist"></div>
       <div class="crash-stage" id="crash-stage">
         <div class="crash-mult" id="crash-mult">1.00x</div>
-        <div class="crash-rocket" id="crash-rocket">🚀</div>
-        <div class="crash-boom" id="crash-boom">💥</div>
+        <canvas id="crash-canvas"></canvas>
       </div>
       ${betRow("crash")}
       <button class="crash-btn-big" id="crash-btn" onclick="crashBtn()">СДЕЛАТЬ СТАВКУ</button>
@@ -957,6 +952,7 @@ function buildGamePages(){
   renderCrashHist();
   seedCrashStars();
   renderCrashBets();
+  drawCrash();
 }
 
 function betRow(id){
@@ -1006,10 +1002,11 @@ function tryBet(id){
   balance -= bet; save(); return bet;
 }
 
+/* ===== КРАШ: ракета летит по кривой со светящимся хвостом (canvas) ===== */
 const CRASH_NAMES = ["Apostrof","H7","Kira","MoonDuck","Zed","Nikita","Sasha","Fox","Gleb","Valera","Lena_92","Artem","Queen","Wolf","Barsik","Neo"];
 const AVA_COLORS = ["#7c5cff","#2ecc71","#e67e22","#e91e63","#3498db","#9b59b6","#1abc9c","#f39c12"];
 const crashG = {
-  stage:"idle", bet:0, mult:1, crashAt:0, timer:null,
+  stage:"idle", bet:0, mult:1, crashAt:0, raf:null, lastTs:0,
   players:[], hist:[1.57,2.51,4.56,5.41,1.13,3.31],
   cashed:false, win:0
 };
@@ -1019,14 +1016,6 @@ function rollCrashPoint(){
   return Math.max(1.01, Math.round((1 + Math.pow(r,2.4)*3.5)*100)/100);
 }
 
-function chipCls(x){ return x < 1.2 ? "c-red" : (x < 2 ? "c-blue" : "c-green"); }
-function renderCrashHist(){
-  const el = document.getElementById("crash-hist");
-  if(!el) return;
-  el.innerHTML = crashG.hist.slice(-8).map(function(x){
-    return '<span class="chip '+chipCls(x)+'">'+x.toFixed(2)+'x</span>';
-  }).join("");
-}
 function seedCrashStars(){
   const stage = document.getElementById("crash-stage");
   if(!stage) return;
@@ -1042,6 +1031,130 @@ function seedCrashStars(){
   }
 }
 
+/* Канвас: подгоняем размер под контейнер с учётом плотности пикселей */
+function crashCanvas(){
+  const cv = document.getElementById("crash-canvas");
+  if(!cv) return null;
+  const stage = cv.parentElement;
+  const dpr = window.devicePixelRatio || 1;
+  const w = stage.clientWidth, h = stage.clientHeight;
+  if(cv.width !== Math.round(w*dpr) || cv.height !== Math.round(h*dpr)){
+    cv.width = Math.round(w*dpr);
+    cv.height = Math.round(h*dpr);
+  }
+  const ctx = cv.getContext("2d");
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+  return { ctx:ctx, w:w, h:h };
+}
+
+/* Точка на кривой полёта: из левого низа, плавно вверх в правый верх.
+   p = 0 — старт, p = 1 — почти правый верхний угол */
+function crashPos(p){
+  const P0x = 0.07, P0y = 0.88;
+  const P1x = 0.48, P1y = 0.80;
+  const P2x = 0.90, P2y = 0.16;
+  const q = 1 - p;
+  return {
+    x: q*q*P0x + 2*q*p*P1x + p*p*P2x,
+    y: q*q*P0y + 2*q*p*P1y + p*p*P2y
+  };
+}
+
+/* Прогресс полёта из множителя: 1.00x — старт, ~6x — почти верх */
+function crashP(){
+  const m = Math.max(1, crashG.mult || 1);
+  return Math.min(1, Math.log(m) / Math.log(6));
+}
+
+function drawCrash(){
+  const cc = crashCanvas();
+  if(!cc) return;
+  const ctx = cc.ctx, w = cc.w, h = cc.h;
+  ctx.clearRect(0,0,w,h);
+
+  const dead = crashG.stage === "crashed";
+  const p = crashP();
+
+  if(p > 0.002){
+    /* Хвост: весь пройденный путь — фиолетовое свечение снаружи, зелёное ядро внутри */
+    const N = Math.max(2, Math.round(40 + p*130));
+    const pts = [];
+    for(let i=0;i<=N;i++){
+      const pt = crashPos(p * (i/N));
+      pts.push([pt.x*w, pt.y*h]);
+    }
+    ctx.lineCap = "round";
+    ctx.lineJoin = "round";
+
+    ctx.beginPath();
+    pts.forEach(function(pt,i){ i ? ctx.lineTo(pt[0],pt[1]) : ctx.moveTo(pt[0],pt[1]); });
+    ctx.strokeStyle = "rgba(99,60,255,0.35)";
+    ctx.lineWidth = 13;
+    ctx.shadowColor = "rgba(99,60,255,0.9)";
+    ctx.shadowBlur = 24;
+    ctx.stroke();
+
+    ctx.beginPath();
+    pts.forEach(function(pt,i){ i ? ctx.lineTo(pt[0],pt[1]) : ctx.moveTo(pt[0],pt[1]); });
+    ctx.strokeStyle = "rgba(92,240,150,0.95)";
+    ctx.lineWidth = 5;
+    ctx.shadowColor = "rgba(92,240,150,1)";
+    ctx.shadowBlur = 14;
+    ctx.stroke();
+    ctx.shadowBlur = 0;
+
+    /* Белая точка на конце хвоста */
+    const hd = pts[pts.length-1];
+    ctx.beginPath();
+    ctx.arc(hd[0], hd[1], 5, 0, Math.PI*2);
+    ctx.fillStyle = "#ffffff";
+    ctx.shadowColor = "rgba(255,255,255,0.9)";
+    ctx.shadowBlur = 14;
+    ctx.fill();
+    ctx.shadowBlur = 0;
+  }
+
+  if(dead){
+    const pt = crashPos(crashP());
+    ctx.font = "48px serif";
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.shadowColor = "rgba(255,120,60,0.8)";
+    ctx.shadowBlur = 24;
+    ctx.fillText("💥", pt.x*w, pt.y*h);
+    ctx.shadowBlur = 0;
+  } else if(crashG.stage === "flying"){
+    const pt = crashPos(p);
+    ctx.save();
+    ctx.translate(pt.x*w, pt.y*h);
+    ctx.rotate(-0.15);
+    ctx.font = "56px serif";
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.shadowColor = "rgba(140,220,255,0.7)";
+    ctx.shadowBlur = 20;
+    ctx.fillText("🚀", 0, 0);
+    ctx.restore();
+    ctx.shadowBlur = 0;
+  }
+}
+
+function renderCrashMult(){
+  const m = document.getElementById("crash-mult");
+  if(!m) return;
+  m.textContent = crashG.mult.toFixed(2)+"x" + (crashG.stage==="crashed" ? " 💥" : "");
+  m.classList.toggle("dead", crashG.stage==="crashed");
+}
+
+function chipCls(x){ return x < 1.2 ? "c-red" : (x < 2 ? "c-blue" : "c-green"); }
+function renderCrashHist(){
+  const el = document.getElementById("crash-hist");
+  if(!el) return;
+  el.innerHTML = crashG.hist.slice(-8).map(function(x){
+    return '<span class="chip '+chipCls(x)+'">'+x.toFixed(2)+'x</span>';
+  }).join("");
+}
+
 function crashBtn(){
   if(crashG.stage === "idle") startCrash();
   else if(crashG.stage === "flying" && !crashG.cashed) cashCrash();
@@ -1054,8 +1167,12 @@ function startCrash(){
     return;
   }
   balance -= bet; save();
-  crashG.stage = "flying"; crashG.bet = bet; crashG.mult = 1;
-  crashG.cashed = false; crashG.win = 0;
+  crashG.stage = "flying";
+  crashG.bet = bet;
+  crashG.mult = 1;
+  crashG.cashed = false;
+  crashG.win = 0;
+  crashG.lastTs = 0;
   crashG.crashAt = rollCrashPoint();
   const n = 3 + Math.floor(Math.random()*4);
   crashG.players = [{ me:true, name:myName, photo:myPhoto, bet:bet, target:null, cashed:false, won:0, lost:false, color:"#2a9df4" }];
@@ -1075,28 +1192,30 @@ function startCrash(){
   btn.classList.add("cash");
   btn.textContent = "ЗАБРАТЬ "+bet+"⭐";
   document.getElementById("crash-msg").textContent = "";
-  document.getElementById("crash-rocket").style.display = "block";
-  document.getElementById("crash-rocket").style.left = "6%";
-  document.getElementById("crash-rocket").style.bottom = "8%";
-  document.getElementById("crash-boom").style.display = "none";
-  document.getElementById("crash-mult").textContent = "1.00x";
-  document.getElementById("crash-mult").classList.remove("dead");
-  crashG.timer = setInterval(crashTick, 100);
+  renderCrashMult();
+  drawCrash();
   renderCrashBets();
+  crashG.raf = requestAnimationFrame(crashFrame);
 }
 
-function crashTick(){
-  crashG.mult = Math.round((crashG.mult*1.05+0.005)*100)/100;
-  if(crashG.mult >= crashG.crashAt){ doCrash(); return; }
-  document.getElementById("crash-mult").textContent = crashG.mult.toFixed(2)+"x";
-  const p = Math.min(1, (crashG.mult-1)/2);
-  const r = document.getElementById("crash-rocket");
-  r.style.left = (6 + p*68)+"%";
-  r.style.bottom = (8 + p*58)+"%";
-  if(!crashG.cashed){
-    document.getElementById("crash-btn").textContent = "ЗАБРАТЬ "+Math.round(crashG.bet*crashG.mult)+"⭐";
+/* Кадры через requestAnimationFrame: рост множителя ~5% за 100 мс, как раньше */
+function crashFrame(ts){
+  if(crashG.stage !== "flying") return;
+  if(!crashG.lastTs) crashG.lastTs = ts;
+  const dt = Math.min(120, ts - crashG.lastTs);
+  crashG.lastTs = ts;
+  crashG.mult = crashG.mult * Math.pow(1.05, dt/100);
+  if(crashG.mult >= crashG.crashAt){
+    crashG.mult = crashG.crashAt;
+    doCrash();
+    return;
   }
+  drawCrash();
+  renderCrashMult();
+  const btn = document.getElementById("crash-btn");
+  if(btn && !crashG.cashed) btn.textContent = "ЗАБРАТЬ "+Math.round(crashG.bet*crashG.mult)+"⭐";
   renderCrashBets();
+  crashG.raf = requestAnimationFrame(crashFrame);
 }
 
 function cashCrash(){
@@ -1117,18 +1236,11 @@ function cashCrash(){
 }
 
 function doCrash(){
-  clearInterval(crashG.timer);
+  if(crashG.raf) cancelAnimationFrame(crashG.raf);
   crashG.stage = "crashed";
   const x = crashG.crashAt;
-  const m = document.getElementById("crash-mult");
-  m.textContent = x.toFixed(2)+"x 💥";
-  m.classList.add("dead");
-  const rocket = document.getElementById("crash-rocket");
-  const boom = document.getElementById("crash-boom");
-  boom.style.left = rocket.style.left || "70%";
-  boom.style.bottom = rocket.style.bottom || "60%";
-  boom.style.display = "block";
-  rocket.style.display = "none";
+  renderCrashMult();
+  drawCrash();
   crashG.hist.push(x);
   if(crashG.hist.length > 10) crashG.hist.shift();
   renderCrashHist();
@@ -1148,6 +1260,7 @@ function doCrash(){
   btn.classList.remove("cash");
   btn.textContent = "СДЕЛАТЬ СТАВКУ";
   crashG.stage = "idle";
+  drawCrash();
   renderCrashBets();
 }
 
