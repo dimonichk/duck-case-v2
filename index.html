@@ -193,7 +193,7 @@
   .b-pot { color:#8ecbff; }
   .b-lose { color:#ef8080; }
 
-  /* ===== АПГРЕЙДОР V4 (CS:GO-стиль) ===== */
+  /* ===== АПГРЕЙДОР V5 ===== */
   .up-top { display:flex; align-items:center; gap:8px; margin-bottom:10px; }
   .up-side { flex:1; background:#1b2a45; border:1px solid #2c4066; border-radius:16px;
     padding:12px 8px; min-height:150px; display:flex; flex-direction:column; align-items:center;
@@ -204,6 +204,7 @@
   .up-side .us-item .em { font-size:46px; line-height:1.2; }
   .up-side .us-name { font-size:13px; font-weight:800; }
   .up-side .us-val { font-size:12px; color:#ffc93c; font-weight:700; }
+  .up-side .us-mult { font-size:11px; color:#35d07f; font-weight:800; }
   .up-side .us-empty { font-size:30px; color:#5f7a94; }
   .up-mid { width:168px; height:168px; flex-shrink:0; position:relative; }
   .up-mid svg { width:100%; height:100%; }
@@ -228,6 +229,7 @@
   .up-chip { padding:8px 9px; border-radius:10px; background:#1b2a45; border:1px solid #2c4066;
     color:#8fa192; font-size:11px; font-weight:800; cursor:pointer; }
   .up-chip.active { border-color:#ffd54d; color:#ffd54d; background:#3a3010; }
+  .up-chip.off { opacity:.35; pointer-events:none; }
   .up-cols { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:12px; }
   .up-col { background:#1b2a45; border:1px solid #2c4066; border-radius:16px; padding:10px; }
   .up-col h4 { font-size:12px; margin-bottom:8px; display:flex; align-items:center; gap:6px; }
@@ -240,6 +242,7 @@
   .up-cell .n { font-size:10.5px; font-weight:700; margin-top:2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
   .up-cell .v { font-size:10px; color:#ffc93c; font-weight:700; }
   .up-cell .c { font-size:10px; color:#35d07f; font-weight:800; margin-top:2px; }
+  .up-cell .x { font-size:10px; color:#8ecbff; font-weight:800; margin-top:2px; }
   .up-cell.sel { border-color:#ffd54d; box-shadow:0 0 10px rgba(255,213,77,.25); }
 
   .inv-grid { display:flex; flex-wrap:wrap; gap:8px; justify-content:center; margin-top:10px; }
@@ -254,7 +257,7 @@
 <div id="snow"></div>
 
 <div class="header">
-  <h1>Duck Case <span class="snowflake">❄️</span><span class="ver">v60</span></h1>
+  <h1>Duck Case <span class="snowflake">❄️</span><span class="ver">v61</span></h1>
   <div class="balance"><span>⭐</span><span id="balance">0</span></div>
 </div>
 
@@ -262,29 +265,29 @@
 <div class="page active" id="page-home">
   <div class="home-grid">
     <div class="h-card hc-img" onclick="goPage('cases')">
-      <img class="h-bg" src="case-bot-bot.jpg?v=60" alt="Кейсы"
-        onerror="if(!this.dataset.f){this.dataset.f=1;this.src='case-bot-bot.png?v=60';}else{this.remove();}">
+      <img class="h-bg" src="case-bot-bot.jpg?v=61" alt="Кейсы"
+        onerror="if(!this.dataset.f){this.dataset.f=1;this.src='case-bot-bot.png?v=61';}else{this.remove();}">
       <div class="h-grad"></div>
       <div class="h-title">Кейсы</div>
       <div class="h-sub">7 кейсов · зима пришла</div>
     </div>
     <div class="h-card hc-img" onclick="goPage('gifts')">
-      <img class="h-bg" src="nft-bot-casw.jpg?v=60" alt="Магазин"
-        onerror="if(!this.dataset.f){this.dataset.f=1;this.src='nft-bot-casw.png?v=60';}else{this.remove();}">
+      <img class="h-bg" src="nft-bot-casw.jpg?v=61" alt="Магазин"
+        onerror="if(!this.dataset.f){this.dataset.f=1;this.src='nft-bot-casw.png?v=61';}else{this.remove();}">
       <div class="h-grad"></div>
       <div class="h-title">Магазин</div>
       <div class="h-sub">Подарки и NFT</div>
     </div>
     <div class="h-card hc-img" onclick="goPage('games')">
-      <img class="h-bg" src="play-play-bot.jpg?v=60" alt="Игры"
-        onerror="if(!this.dataset.f){this.dataset.f=1;this.src='play-play-bot.png?v=60';}else{this.remove();}">
+      <img class="h-bg" src="play-play-bot.jpg?v=61" alt="Игры"
+        onerror="if(!this.dataset.f){this.dataset.f=1;this.src='play-play-bot.png?v=61';}else{this.remove();}">
       <div class="h-grad"></div>
       <div class="h-title">Игры</div>
       <div class="h-sub">Краш · Мины · Блекджек</div>
     </div>
     <div class="h-card hc-img" onclick="goPage('upgrade')">
-      <img class="h-bg" src="star-sigma-star.jpg?v=60" alt="Апгрейд"
-        onerror="if(!this.dataset.f){this.dataset.f=1;this.src='star-sigma-star.png?v=60';}else{this.remove();}">
+      <img class="h-bg" src="star-sigma-star.jpg?v=61" alt="Апгрейд"
+        onerror="if(!this.dataset.f){this.dataset.f=1;this.src='star-sigma-star.png?v=61';}else{this.remove();}">
       <div class="h-grad"></div>
       <div class="h-title">Апгрейд</div>
       <div class="h-sub">Улучшай предметы</div>
@@ -326,8 +329,8 @@
 
 <div class="page" id="page-gifts">
   <div class="shop-banner" id="shop-banner">
-    <img class="case-bg" src="nft-bot-casw.jpg?v=60" alt="Магазин"
-      onerror="if(!this.dataset.f){this.dataset.f=1;this.src='nft-bot-casw.png?v=60';}else{this.remove();}">
+    <img class="case-bg" src="nft-bot-casw.jpg?v=61" alt="Магазин"
+      onerror="if(!this.dataset.f){this.dataset.f=1;this.src='nft-bot-casw.png?v=61';}else{this.remove();}">
     <div class="case-overlay"></div>
     <div class="banner-inner">
       <h2>🎁 Магазин</h2>
@@ -370,7 +373,7 @@
     <p>🚀 <b>Краш</b> — множитель растёт, забирай до взрыва. Краш чаще всего случается на 1–2x.</p>
     <p>💣 <b>Мины</b> — множитель растёт с каждой клеткой: 1 клетка ≈ 1.14x, 10 клеток ≈ 5x, все 22 ≈ 2300x.</p>
     <p>💰 <b>Ставки</b> — выбирай чип или впиши любую свою сумму в поле «Своя» и нажми ОК.</p>
-    <p>⚙️ <b>Апгрейдор</b> — выбери свой предмет слева и цель справа (цель всегда дороже). Шанс = цена предмета ÷ цена цели. Чипы x2/x5/x10 повышают шанс, 30/50/70% ставят фикс. Стрелка крутится — попала в жёлтую зону, получил цель; мимо — предмет сгорает.</p>
+    <p>⚙️ <b>Апгрейдор</b> — выбери предмет и цель (цель дороже). Чипы x2/x5/x10 ставят несколько копий предмета: Роза + x2 = ставка 100⭐ и выше шанс. Нет копий — чип недоступен. 30/50/70% — фиксированный шанс. Проиграешь — ставку забирает апгрейдор.</p>
     <p>🎮 <b>Игры</b> — каждая игра открывается отдельной страницей.</p>
     <p>🎁 <b>Подарки</b> — купил? Открой вкладку <b>📤 Вывести</b>, нажми «Вывести» у подарка и отправь сообщение @tsartixc.</p>
     <p>💬 <b>Вопросы, предложения, проблемы</b> — пиши <b>@tsartixc</b></p>
@@ -402,7 +405,7 @@
 const tg = window.Telegram.WebApp;
 tg.expand();
 
-const IMG_V = "?v=60";
+const IMG_V = "?v=61";
 
 /* Кастомные имена файлов картинок для предметов (item → файл) */
 const ITEM_FILE = {
@@ -685,31 +688,40 @@ function closeRoulette(){
   document.getElementById("roulette").classList.remove("show");
 }
 
-/* ===== АПГРЕЙДОР V4 (CS:GO-стиль) =====
-   Слева — твой предмет, в центре — датчик с шансом и крутящейся стрелкой,
-   справа — цель. Цель ВСЕГДА дороже твоего предмета, так что дешёвку из
-   дорогого предмета получить невозможно. Шанс = цена предмета ÷ цена цели,
-   потолок 90%. Чипы: x2/x5/x10 повышают шанс, 30/50/70% — фикс.
-   Стрелка крутится: попала в жёлтую зону — победа, мимо — предмет сгорает. */
+/* ===== АПГРЕЙДОР V5 =====
+   Икс множит ЦЕНУ предмета: Роза (50) + x2 = ставка 100⭐.
+   Тратится соответствующее число копий (x2 — две розы).
+   Шанс = ставка ÷ цена цели × 100, потолок 90%.
+   Цель всегда дороже ставки. 30/50/70% — фиксированный шанс.
+   Проигрыш — все поставленные копии сгорают. */
 let upgFrom = null, upgTo = null, upgMult = null, upgFixed = null;
 let upgSpinning = false, upgResult = null;
+
+function upgCopies(){ return upgFixed ? 1 : (upgMult || 1); }
+function upgStake(){
+  if(!upgFrom) return 0;
+  return ITEMS[upgFrom].value * upgCopies();
+}
 
 function upgChance(){
   if(!upgFrom || !upgTo) return 0;
   if(upgFixed) return upgFixed;
-  let c = ITEMS[upgFrom].value / ITEMS[upgTo].value * 100;
-  if(upgMult) c *= upgMult;
+  const c = upgStake() / ITEMS[upgTo].value * 100;
   return Math.min(90, Math.max(1, c));
 }
 
 function renderUpgrader(){
   const chance = upgChance();
+  const copies = upgCopies();
+  const stake = upgStake();
   const ready = upgFrom && upgTo && !upgSpinning;
 
   const fromSide = upgFrom
-    ? '<div class="us-item">'+itemImg(upgFrom)+'</div>'
+    ? '<div class="us-item">'+itemImg(upgFrom)+(copies>1?'<span style="font-size:20px;font-weight:800;color:#8ecbff"> ×'+copies+'</span>':'')+'</div>'
       + '<div class="us-name">'+ITEMS[upgFrom].name+'</div>'
-      + '<div class="us-val">'+ITEMS[upgFrom].value+' ⭐</div>'
+      + '<div class="us-val">'+(copies>1 ? stake+' ⭐ ('+copies+' шт.)' : ITEMS[upgFrom].value+' ⭐')+'</div>'
+      + (upgMult ? '<div class="us-mult">ставка ×'+upgMult+'</div>' : '')
+      + (upgFixed ? '<div class="us-mult">фикс. шанс '+upgFixed+'%</div>' : '')
     : '<div class="us-empty">＋</div>'
       + '<div class="us-label">Выбери свой предмет</div>';
 
@@ -723,8 +735,8 @@ function renderUpgrader(){
   let barText;
   if(upgSpinning) barText = '<b>Крутим…</b>';
   else if(upgResult) barText = upgResult;
-  else if(ready) barText = 'Шанс: <b>'+chance.toFixed(2)+'%</b> — жми Upgrade!';
-  else if(upgFrom) barText = '<b>Выбери цель</b> — она должна быть дороже';
+  else if(ready) barText = 'Шанс: <b>'+chance.toFixed(2)+'%</b> — ставим '+copies+' шт. ('+stake+'⭐). Жми Upgrade!';
+  else if(upgFrom) barText = '<b>Выбери цель</b> — она должна быть дороже ('+stake+'⭐)';
   else barText = '<b>Выбери свой предмет</b> слева внизу';
 
   const invKeys = Object.keys(inventory).filter(function(k){ return inventory[k] > 0; });
@@ -752,7 +764,8 @@ function renderUpgrader(){
     +   '<button class="up-btn" id="upg-btn" onclick="doUpgrade()" '+(ready?'':'disabled')+'>⚡ UPGRADE</button>'
     +   '<div class="up-chips">'
     +     [2,5,10].map(function(m){
-          return '<span class="up-chip '+(upgMult===m?'active':'')+'" onclick="setUpgChip(\'mult\','+m+')">x'+m+'</span>';
+          const ok = upgFrom && inventory[upgFrom] >= m;
+          return '<span class="up-chip '+(upgMult===m?'active':'')+(ok?'':' off')+'" onclick="setUpgChip(\'mult\','+m+')">x'+m+'</span>';
         }).join("")
     +     [30,50,70].map(function(p){
           return '<span class="up-chip '+(upgFixed===p?'active':'')+'" onclick="setUpgChip(\'fix\','+p+')">'+p+'%</span>';
@@ -763,17 +776,19 @@ function renderUpgrader(){
     +   '<div class="up-col"><h4>🎒 Мои предметы</h4><div class="up-grid">'
     +     (invKeys.length ? invKeys.map(function(k){
             return '<div class="up-cell '+(upgFrom===k?'sel':'')+'" onclick="pickUpgCell(\'from\',\''+k+'\')">'
-              + itemImg(k) + '<div class="n">'+ITEMS[k].name+'</div><div class="v">'+ITEMS[k].value+'⭐</div></div>';
+              + itemImg(k) + '<div class="n">'+ITEMS[k].name+' ×'+inventory[k]+'</div><div class="v">'+ITEMS[k].value+'⭐</div></div>';
           }).join("") : '<span class="chances" style="grid-column:1/3">Пусто — открой кейс!</span>')
     +   '</div></div>'
     +   '<div class="up-col"><h4>🎯 Выбери цель</h4><div class="up-grid">'
-    +     targetKeys.filter(function(k){ return !upgFrom || ITEMS[k].value > ITEMS[upgFrom].value; }).map(function(k){
-            const c = upgFrom ? Math.min(90, Math.max(1, ITEMS[upgFrom].value/ITEMS[k].value*100)) : null;
+    +     (upgFrom ? targetKeys.filter(function(k){ return ITEMS[k].value > stake; }).map(function(k){
+            const c = Math.min(90, Math.max(1, stake/ITEMS[k].value*100));
             return '<div class="up-cell '+(upgTo===k?'sel':'')+'" onclick="pickUpgCell(\'to\',\''+k+'\')">'
               + itemImg(k) + '<div class="n">'+ITEMS[k].name+'</div>'
-              + (c !== null ? '<div class="c">'+c.toFixed(0)+'%</div>' : '<div class="v">'+ITEMS[k].value+'⭐</div>')
+              + '<div class="c">'+c.toFixed(0)+'%</div>'
+              + (upgMult ? '<div class="x">за '+copies+' шт.</div>' : '')
               + '</div>';
           }).join("")
+          : '<span class="chances" style="grid-column:1/3">Сначала выбери предмет слева</span>')
     +   '</div></div>'
     + '</div>'
     + '<div class="card" style="margin-top:12px"><div class="chances" id="upg-bar">'+barText+'</div></div>';
@@ -785,24 +800,34 @@ function renderUpgrader(){
 function setUpgChip(type, v){
   if(upgSpinning) return;
   upgResult = null;
-  if(type === 'mult'){ upgMult = (upgMult === v) ? null : v; upgFixed = null; }
-  else { upgFixed = (upgFixed === v) ? null : v; upgMult = null; }
+  if(type === 'mult'){
+    if(upgFrom && inventory[upgFrom] < v) return; /* нет копий — не жмётся */
+    upgMult = (upgMult === v) ? null : v;
+    upgFixed = null;
+  } else {
+    upgFixed = (upgFixed === v) ? null : v;
+    upgMult = null;
+  }
   renderUpgrader();
 }
 
 function pickUpgCell(which, k){
   if(upgSpinning) return;
-  if(which === 'from' && !k){ upgFrom = null; renderUpgrader(); return; }
-  if(which === 'to' && !k){ upgTo = null; renderUpgrader(); return; }
 
   if(which === 'from'){
-    if(upgTo && ITEMS[upgTo].value <= ITEMS[k].value) upgTo = null;
+    const hadMult = upgMult;
     upgFrom = k;
+    /* если копий под прошлый икс не хватает — сбрасываем икс */
+    if(hadMult && inventory[k] < hadMult) upgMult = null;
+    /* цель стала дешевле новой ставки — сбрасываем */
+    if(upgTo && ITEMS[upgTo].value <= upgStake()) upgTo = null;
     upgResult = null;
     renderUpgrader();
   } else {
-    if(upgFrom && ITEMS[k].value <= ITEMS[upgFrom].value){
-      alert("Цель должна быть ДОРОЖЕ твоего предмета!\nИначе апгрейд бессмысленный — выбери предмет получше 🎯");
+    if(!upgFrom){ alert("Сначала выбери свой предмет слева!"); return; }
+    const stake = upgStake();
+    if(ITEMS[k].value <= stake){
+      alert("Цель должна быть ДОРОЖЕ твоей ставки ("+stake+"⭐)!\nВыбери цель получше 🎯");
       return;
     }
     upgTo = k;
@@ -815,13 +840,13 @@ function doUpgrade(){
   if(upgSpinning || !upgFrom || !upgTo) return;
   const chance = upgChance();
   const win = Math.random() * 100 < chance;
+  const copies = upgCopies();
   upgSpinning = true;
   upgResult = null;
 
   const btn = document.getElementById('upg-btn');
   if(btn) btn.disabled = true;
 
-  // жёлтая зона = шанс; стрелка крутится 4 оборота и падает в зону или мимо
   const zone = Math.max(3, chance * 3.6);
   const final = win
     ? 2 + Math.random() * (zone - 4)
@@ -840,14 +865,22 @@ function doUpgrade(){
   if(prog) prog.style.strokeDashoffset = 100 - chance;
 
   setTimeout(function(){
-    inventory[upgFrom]--;
-    if(inventory[upgFrom] <= 0) delete inventory[upgFrom];
+    /* списываем столько копий, сколько поставил икс */
+    let used = 0;
+    for(let i=0;i<copies;i++){
+      if((inventory[upgFrom]||0) > 0){
+        inventory[upgFrom]--;
+        used++;
+        if(inventory[upgFrom] <= 0) delete inventory[upgFrom];
+      }
+    }
     if(win) inventory[upgTo] = (inventory[upgTo] || 0) + 1;
     save();
 
+    const stake = ITEMS[upgFrom].value * used;
     upgResult = win
-      ? '🎉 <b>УСПЕХ!</b> Получил: '+ITEMS[upgTo].name+' ('+ITEMS[upgTo].value+'⭐)'
-      : '💀 <b>Мимо.</b> '+ITEMS[upgFrom].name+' сгорел';
+      ? '🎉 <b>УСПЕХ!</b> Поставил '+used+' шт. ('+stake+'⭐) → получил '+ITEMS[upgTo].name+' ('+ITEMS[upgTo].value+'⭐)'
+      : '💀 <b>Мимо.</b> Сгорело '+used+' шт. ('+stake+'⭐)';
     upgFrom = null; upgTo = null; upgMult = null; upgFixed = null;
     upgSpinning = false;
     renderUpgrader();
