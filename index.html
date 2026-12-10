@@ -59,12 +59,10 @@
   .cases-grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
   .case-tile {
     position:relative; overflow:hidden; cursor:pointer;
-    border-radius:18px;
-    padding:6px;
+    border-radius:18px; padding:6px;
     background:linear-gradient(160deg,#a56bff 0%,#7c3fe0 45%,#5b2bb8 100%);
     box-shadow:0 3px 10px rgba(0,0,0,.45), inset 0 1px 2px rgba(255,255,255,.45);
-    transition:transform .15s;
-    aspect-ratio:1/1.15;
+    transition:transform .15s; aspect-ratio:1/1.15;
   }
   .case-tile:active { transform:scale(.96); }
   .case-tile .tile-inner { position:absolute; inset:6px; border-radius:13px; overflow:hidden; background:#221a3d; z-index:0; }
@@ -119,6 +117,46 @@
   @keyframes shake { 0%,100%{transform:translateX(0)} 25%{transform:translateX(-8px)} 75%{transform:translateX(8px)} }
   .shake { animation:shake .4s ease; }
 
+  /* ===== ИГРОВЫЕ АНИМАЦИИ ===== */
+  @keyframes diceSpin {
+    0% { transform: rotate(0deg) scale(1); }
+    30% { transform: rotate(400deg) scale(1.2); }
+    60% { transform: rotate(760deg) scale(.9); }
+    100% { transform: rotate(1080deg) scale(1); }
+  }
+  .dice-anim.rolling { animation: diceSpin 1.3s cubic-bezier(.3,.1,.3,1); display:inline-block; }
+
+  @keyframes coinFlip {
+    0% { transform: rotateY(0deg) scale(1); }
+    50% { transform: rotateY(1440deg) scale(1.4); }
+    100% { transform: rotateY(2880deg) scale(1); }
+  }
+  .dice-anim.flipping { animation: coinFlip 1.4s cubic-bezier(.4,.1,.4,1); display:inline-block; }
+
+  @keyframes duckFlip {
+    0% { transform: translateY(0) rotate(0) scale(1); }
+    40% { transform: translateY(-50px) rotate(360deg) scale(1.3); }
+    70% { transform: translateY(0) rotate(720deg) scale(.9); }
+    100% { transform: translateY(0) rotate(720deg) scale(1); }
+  }
+  .duck-flip { animation: duckFlip 1.2s cubic-bezier(.4,.1,.4,1); display:inline-block; }
+
+  @keyframes dealCard {
+    from { transform: translateY(-70px) rotate(-25deg); opacity: 0; }
+    60% { opacity: 1; }
+    to { transform: translateY(0) rotate(0); opacity: 1; }
+  }
+  .card-in { display:inline-block; animation: dealCard .45s cubic-bezier(.2,.8,.3,1) both; }
+
+  .bj-card { display:inline-block; margin:0 3px; }
+  .bj-card.back { opacity:.65; filter:grayscale(.4); }
+  .bj-sum { color:#8ecbff; margin-left:6px; font-size:22px; font-weight:700; }
+
+  @keyframes confettiFall {
+    0% { transform: translateY(-10vh) rotate(0); opacity: 1; }
+    100% { transform: translateY(110vh) rotate(720deg); opacity: 0; }
+  }
+
   #snow { position:fixed; inset:0; pointer-events:none; z-index:5; overflow:hidden; }
   .flake { position:absolute; top:-20px; color:#cfe8ff; opacity:.7; animation:fall linear infinite; text-shadow:0 0 6px rgba(140,200,255,.4); }
   @keyframes fall { to { transform:translateY(110vh) rotate(360deg); } }
@@ -159,8 +197,9 @@
   .mine-cell:disabled { cursor:default; }
   .bj-cards { font-size:36px; letter-spacing:6px; min-height:50px; }
 
-  /* ===== КРАШ (JetX-стиль, canvas) ===== */
+  /* ===== КРАШ ===== */
   .crash-stage { position:relative; height:230px; background:radial-gradient(120% 120% at 50% 100%, #12192a 0%, #0a0f18 70%); border:1px solid #1c2a38; border-radius:14px; overflow:hidden; margin:12px 0; }
+  .crash-stage.shake { animation: shake .5s ease; }
   .crash-star { position:absolute; background:#cfd8dc; border-radius:50%; opacity:.5; z-index:1; }
   #crash-canvas { position:absolute; inset:0; width:100%; height:100%; z-index:2; }
   .crash-mult { position:absolute; top:14px; left:0; right:0; text-align:center; font-size:36px; font-weight:800; color:#fff; text-shadow:0 0 22px rgba(120,200,255,.45); z-index:3; pointer-events:none; }
@@ -190,42 +229,110 @@
   .b-pot { color:#8ecbff; }
   .b-lose { color:#ef8080; }
 
-  /* ===== АПГРЕЙДОР V5 ===== */
-  .up-top { display:flex; align-items:center; gap:8px; margin-bottom:10px; }
+  /* ===== АПГРЕЙДОР V6 ===== */
+  .up-top { display:flex; align-items:center; gap:8px; margin-bottom:8px; }
   .up-side { flex:1; background:#1b2a45; border:1px solid #2c4066; border-radius:16px;
-    padding:12px 8px; min-height:150px; display:flex; flex-direction:column; align-items:center;
-    justify-content:center; gap:6px; text-align:center; cursor:pointer; }
+    padding:12px 8px; min-height:140px; display:flex; flex-direction:column; align-items:center;
+    justify-content:center; gap:6px; text-align:center; cursor:pointer; transition:background .15s; }
   .up-side:active { background:#24365c; }
   .up-side .us-label { font-size:10px; color:#7d92b5; text-transform:uppercase; letter-spacing:.5px; line-height:1.4; }
-  .up-side .us-item img { width:62px; height:62px; object-fit:contain; }
+  .up-side .us-item img { width:58px; height:58px; object-fit:contain; }
   .up-side .us-name { font-size:13px; font-weight:800; }
   .up-side .us-val { font-size:12px; color:#ffc93c; font-weight:700; }
   .up-side .us-mult { font-size:11px; color:#35d07f; font-weight:800; }
   .up-side .us-empty { font-size:30px; color:#5f7a94; }
-  .up-mid { width:168px; height:168px; flex-shrink:0; position:relative; }
-  .up-mid svg { width:100%; height:100%; }
-  .g-track { fill:none; stroke:#22304d; stroke-width:13; }
-  .g-prog { fill:none; stroke:url(#ggrad); stroke-width:13; stroke-linecap:round;
-    stroke-dasharray:100; stroke-dashoffset:100; transition:stroke-dashoffset .5s; }
-  .g-pct { position:absolute; left:0; right:0; top:36%; text-align:center;
-    font-size:23px; font-weight:900; color:#ffd54d; }
-  .g-sub { position:absolute; left:0; right:0; top:51%; text-align:center; font-size:8px;
-    color:#7d92b5; letter-spacing:1px; }
-  .g-needle { position:absolute; left:50%; top:50%; width:3px; height:64px; margin-left:-1.5px;
-    margin-top:-64px; background:linear-gradient(180deg,#fff,#ffd54d); border-radius:2px;
-    transform-origin:50% 100%; }
-  .g-hub { position:absolute; left:50%; top:50%; width:10px; height:10px; margin:-5px 0 0 -5px;
-    background:#ffd54d; border-radius:50%; z-index:2; }
-  .up-controls { display:flex; align-items:center; gap:8px; margin:6px 0 2px; }
+
+  .up-arrow-mid {
+    width: 68px; height: 68px; flex-shrink: 0; display: flex;
+    align-items: center; justify-content: center;
+    background: linear-gradient(135deg, #2a3a5c, #1b2a45);
+    border-radius: 50%; border: 2px solid #3d5480;
+    position: relative;
+  }
+  .up-arrow-mid::before {
+    content: "⚡"; font-size: 26px; line-height: 1;
+    filter: drop-shadow(0 0 10px rgba(255,213,77,.7));
+  }
+  .up-arrow-mid .up-chance-badge {
+    position: absolute; bottom: -10px; left: 50%;
+    transform: translateX(-50%);
+    background: linear-gradient(135deg, #ffd54d, #f0a020);
+    color: #1a1a05; font-size: 12px; font-weight: 900;
+    padding: 3px 10px; border-radius: 10px; white-space: nowrap;
+    box-shadow: 0 2px 10px rgba(240,160,32,.55);
+  }
+
+  .up-bar-wrap {
+    background: linear-gradient(180deg, #0e1621, #0a1218);
+    border: 1px solid #1c2a38;
+    border-radius: 16px;
+    padding: 26px 18px 12px;
+    margin: 18px 0 10px;
+    position: relative;
+    box-shadow: inset 0 0 30px rgba(0,0,0,.45);
+    transition: box-shadow .3s;
+  }
+  .up-bar-wrap.win { box-shadow: inset 0 0 30px rgba(0,0,0,.45), 0 0 30px rgba(46,204,113,.5); }
+  .up-bar-wrap.lose { box-shadow: inset 0 0 30px rgba(0,0,0,.45), 0 0 30px rgba(239,83,80,.5); }
+  .up-bar-wrap.shake { animation: shake .5s ease; }
+  .up-bar {
+    position: relative; height: 44px;
+    background: linear-gradient(180deg, #2a1a1a, #1a1010);
+    border-radius: 10px; overflow: visible;
+    box-shadow: inset 0 2px 10px rgba(0,0,0,.6), 0 0 0 1px rgba(255,255,255,.05);
+  }
+  .up-bar-zone {
+    position: absolute; top: 0; bottom: 0; right: 0;
+    background: linear-gradient(90deg, #1a6b3a, #2ecc71, #5fd4a0);
+    border-radius: 0 10px 10px 0;
+    box-shadow: inset 0 0 20px rgba(46,204,113,.45);
+    transition: width .35s ease;
+  }
+  .up-bar-zone::before {
+    content: ""; position: absolute; left: 0; top: -3px; bottom: -3px;
+    width: 3px; background: #fff; border-radius: 2px;
+    box-shadow: 0 0 10px #fff, 0 0 20px rgba(255,255,255,.5);
+  }
+  .up-bar-marker {
+    position: absolute; top: -8px; bottom: -8px;
+    width: 6px; margin-left: -3px; left: 0;
+    background: linear-gradient(180deg, #fff, #ffd54d);
+    border-radius: 3px;
+    box-shadow: 0 0 12px #ffd54d, 0 0 30px rgba(255,213,77,.6);
+    z-index: 3;
+  }
+  .up-bar-marker.animating { transition: left 3.8s cubic-bezier(.15,.85,.25,1); }
+  .up-bar-marker::before, .up-bar-marker::after {
+    content: ""; position: absolute; left: 50%; transform: translateX(-50%);
+    border-left: 7px solid transparent; border-right: 7px solid transparent;
+  }
+  .up-bar-marker::before { top: -8px; border-top: 8px solid #ffd54d; }
+  .up-bar-marker::after { bottom: -8px; border-bottom: 8px solid #ffd54d; }
+  .up-bar-marker.win-marker { background: linear-gradient(180deg, #fff, #5fd4a0); box-shadow: 0 0 14px #5fd4a0, 0 0 30px rgba(46,204,113,.7); }
+  .up-bar-marker.win-marker::before { border-top-color: #5fd4a0; }
+  .up-bar-marker.win-marker::after { border-bottom-color: #5fd4a0; }
+  .up-bar-marker.lose-marker { background: linear-gradient(180deg, #fff, #ef5350); box-shadow: 0 0 14px #ef5350, 0 0 30px rgba(239,83,80,.7); }
+  .up-bar-marker.lose-marker::before { border-top-color: #ef5350; }
+  .up-bar-marker.lose-marker::after { border-bottom-color: #ef5350; }
+
+  .up-bar-labels {
+    display: flex; justify-content: space-between; margin-top: 10px;
+    font-size: 10px; color: #5f7a94; font-weight: 700; letter-spacing: 1px;
+  }
+
+  .up-controls { display:flex; align-items:center; gap:8px; margin: 8px 0 2px; }
   .up-btn { flex:1; background:linear-gradient(135deg,#ffd54d,#f0a020); color:#221a05; border:none;
-    padding:14px; border-radius:12px; font-size:15px; font-weight:900; cursor:pointer; letter-spacing:.5px; }
-  .up-btn:active { opacity:.85; }
-  .up-btn:disabled { filter:grayscale(1); opacity:.35; cursor:default; }
-  .up-chips { display:flex; gap:6px; flex-shrink:0; }
-  .up-chip { padding:8px 9px; border-radius:10px; background:#1b2a45; border:1px solid #2c4066;
-    color:#8fa192; font-size:11px; font-weight:800; cursor:pointer; }
+    padding:15px; border-radius:12px; font-size:16px; font-weight:900; cursor:pointer; letter-spacing:.5px;
+    box-shadow: 0 4px 12px rgba(240,160,32,.35); transition: transform .1s, box-shadow .15s; }
+  .up-btn:active { opacity:.9; transform: translateY(1px); box-shadow: 0 2px 6px rgba(240,160,32,.3); }
+  .up-btn:disabled { filter:grayscale(1); opacity:.35; cursor:default; box-shadow: none; }
+
+  .up-chips { display:flex; gap:5px; flex-shrink:0; flex-wrap: wrap; max-width: 170px; justify-content: flex-end; }
+  .up-chip { padding:7px 8px; border-radius:9px; background:#1b2a45; border:1px solid #2c4066;
+    color:#8fa192; font-size:10.5px; font-weight:800; cursor:pointer; transition: all .15s; }
   .up-chip.active { border-color:#ffd54d; color:#ffd54d; background:#3a3010; }
   .up-chip.off { opacity:.35; pointer-events:none; }
+
   .up-cols { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:12px; }
   .up-col { background:#1b2a45; border:1px solid #2c4066; border-radius:16px; padding:10px; }
   .up-col h4 { font-size:12px; margin-bottom:8px; display:flex; align-items:center; gap:6px; }
@@ -252,7 +359,7 @@
 <div id="snow"></div>
 
 <div class="header">
-  <h1>Duck Case <span class="snowflake">❄️</span><span class="ver">v64</span></h1>
+  <h1>Duck Case <span class="snowflake">❄️</span><span class="ver">v65</span></h1>
   <div class="balance"><span>⭐</span><span id="balance">0</span></div>
 </div>
 
@@ -314,16 +421,13 @@
 </div>
 
 <div class="page" id="page-cases"></div>
-
 <div class="page" id="page-games"></div>
-
 <div class="page" id="page-g-crash"></div>
 <div class="page" id="page-g-flip"></div>
 <div class="page" id="page-g-dice"></div>
 <div class="page" id="page-g-coin"></div>
 <div class="page" id="page-g-mines"></div>
 <div class="page" id="page-g-bj"></div>
-
 <div class="page" id="page-upgrade"></div>
 
 <div class="page" id="page-gifts">
@@ -369,11 +473,9 @@
     <h2 style="margin-bottom:12px">Помощь</h2>
     <p>⭐ <b>Звёзды</b> — валюта Duck Case. Получай из кейсов и игр.</p>
     <p>📦 <b>Кейсы</b> — крути рулетку и выбивай призы. Зимой появился Снежный кейс ⛄</p>
-    <p>🚀 <b>Краш</b> — ракета летит по кривой со светящимся хвостом, забирай до взрыва. Краш чаще всего случается на 1–2x.</p>
+    <p>🚀 <b>Краш</b> — ракета летит по кривой со светящимся хвостом, забирай до взрыва.</p>
     <p>💣 <b>Мины</b> — множитель растёт с каждой клеткой: 1 клетка ≈ 1.14x, 10 клеток ≈ 5x, все 22 ≈ 2300x.</p>
-    <p>💰 <b>Ставки</b> — выбирай чип или впиши любую свою сумму в поле «Своя» и нажми ОК.</p>
-    <p>⚙️ <b>Апгрейдор</b> — выбери предмет и цель (цель дороже). Чипы x2/x5/x10 ставят несколько копий предмета: Роза + x2 = ставка 100⭐ и выше шанс. Нет копий — чип недоступен. 30/50/70% — фиксированный шанс. Проиграешь — ставку забирает апгрейдор.</p>
-    <p>🎮 <b>Игры</b> — каждая игра открывается отдельной страницей.</p>
+    <p>⚙️ <b>Апгрейдор</b> — выбери предмет и цель (цель дороже). Чипы x2/x5/x10 ставят несколько копий. 30/50/70% — фикс. шанс.</p>
     <p>🎁 <b>Подарки</b> — купил? Открой вкладку 📤 Вывести, нажми «Вывести» у подарка и отправь сообщение @tsartixc.</p>
     <p>💬 <b>Вопросы, предложения, проблемы</b> — пиши <b>@tsartixc</b></p>
   </div>
@@ -405,10 +507,7 @@ const tg = window.Telegram.WebApp;
 tg.expand();
 
 const IMG_V = "?v=64";
-
-const ITEM_FILE = {
-  nft: "dsfsdfsdfsfd"
-};
+const ITEM_FILE = { nft: "dsfsdfsdfsfd" };
 
 let balance = 0, opened = 0, giftsCount = 0, inventory = {};
 let spinning = false, lastCase = "lucky";
@@ -541,6 +640,20 @@ function save(){
   updateUI();
 }
 
+function spawnConfetti(count){
+  count = count || 50;
+  const colors = ["#ffd54d","#5fd4a0","#8ecbff","#ff5c8a","#a56bff","#fff","#ffc93c"];
+  for(let i=0;i<count;i++){
+    const c = document.createElement("div");
+    c.style.cssText = "position:fixed;top:-10px;left:"+(Math.random()*100)+"vw;width:8px;height:12px;"+
+      "background:"+colors[Math.floor(Math.random()*colors.length)]+";z-index:9999;pointer-events:none;"+
+      "border-radius:2px;animation:confettiFall "+(1.5+Math.random()*1.5)+"s linear forwards;"+
+      "animation-delay:"+(Math.random()*.3)+"s;";
+    document.body.appendChild(c);
+    setTimeout(function(){c.remove();},3200);
+  }
+}
+
 function handleGive(){
   try{
     const p = new URLSearchParams(location.search);
@@ -579,7 +692,6 @@ function startSnow(){
   }
 }
 
-/* ===== НАВИГАЦИЯ ===== */
 function goPage(name){
   const target = document.getElementById("page-"+name);
   if(!target) return;
@@ -599,13 +711,11 @@ document.querySelectorAll(".nav-item").forEach(function(item){
   item.addEventListener("click", function(){ goPage(item.dataset.page); });
 });
 
-/* ===== КЕЙСЫ ===== */
 function renderCases(){
   document.getElementById("page-cases").innerHTML =
     '<div class="cases-grid">' + CASES.map(function(c){ return caseTile(c); }).join("") + '</div>';
 }
 
-/* ===== СПИСОК ИГР ===== */
 function renderGamesList(){
   const games = [
     { id:"crash", emoji:"🚀", name:"Краш",   sub:"Забери до взрыва" },
@@ -623,7 +733,6 @@ function renderGamesList(){
   }).join("");
 }
 
-/* ===== МАГАЗИН ===== */
 function renderGifts(){
   document.getElementById("gifts-list").innerHTML =
     '<div class="cases-grid">' + GIFTS.map(function(g){ return giftTile(g); }).join("") + '</div>';
@@ -678,6 +787,7 @@ function showRoulette(c, prize){
     document.getElementById("r-result").innerHTML = (prize.rare?"🎉 ":"")+"Выпало: <b>"+visual+" "+prize.name+"</b> — "+got;
     document.getElementById("r-again").style.display = "inline-block";
     spinning = false;
+    if(prize.rare) spawnConfetti(60);
   }, 4700);
 }
 
@@ -686,7 +796,7 @@ function closeRoulette(){
   document.getElementById("roulette").classList.remove("show");
 }
 
-/* ===== АПГРЕЙДОР V5 ===== */
+/* ===== АПГРЕЙДОР V6 ===== */
 let upgFrom = null, upgTo = null, upgMult = null, upgFixed = null;
 let upgSpinning = false, upgResult = null;
 
@@ -695,7 +805,6 @@ function upgStake(){
   if(!upgFrom) return 0;
   return ITEMS[upgFrom].value * upgCopies();
 }
-
 function upgChance(){
   if(!upgFrom || !upgTo) return 0;
   if(upgFixed) return upgFixed;
@@ -715,20 +824,18 @@ function renderUpgrader(){
       + '<div class="us-val">'+(copies>1 ? stake+' ⭐ ('+copies+' шт.)' : ITEMS[upgFrom].value+' ⭐')+'</div>'
       + (upgMult ? '<div class="us-mult">ставка ×'+upgMult+'</div>' : '')
       + (upgFixed ? '<div class="us-mult">фикс. шанс '+upgFixed+'%</div>' : '')
-    : '<div class="us-empty">＋</div>'
-      + '<div class="us-label">Выбери свой предмет</div>';
+    : '<div class="us-empty">＋</div><div class="us-label">Выбери свой предмет</div>';
 
   const toSide = upgTo
     ? '<div class="us-item">'+itemImg(upgTo)+'</div>'
       + '<div class="us-name">'+ITEMS[upgTo].name+'</div>'
       + '<div class="us-val">'+ITEMS[upgTo].value+' ⭐</div>'
-    : '<div class="us-empty">＋</div>'
-      + '<div class="us-label">Выбери предмет<br>для апгрейда</div>';
+    : '<div class="us-empty">＋</div><div class="us-label">Выбери предмет<br>для апгрейда</div>';
 
   let barText;
   if(upgSpinning) barText = '<b>Крутим…</b>';
   else if(upgResult) barText = upgResult;
-  else if(ready) barText = 'Шанс: <b>'+chance.toFixed(2)+'%</b> — ставим '+copies+' шт. ('+stake+'⭐). Жми Upgrade!';
+  else if(ready) barText = 'Шанс: <b>'+chance.toFixed(2)+'%</b> — ставим '+copies+' шт. ('+stake+'⭐). Жми UPGRADE!';
   else if(upgFrom) barText = '<b>Выбери цель</b> — она должна быть дороже ('+stake+'⭐)';
   else barText = '<b>Выбери свой предмет</b> слева внизу';
 
@@ -738,20 +845,15 @@ function renderUpgrader(){
   document.getElementById("page-upgrade").innerHTML =
     '<div class="up-top">'
     + '<div class="up-side" onclick="if(!upgSpinning) pickUpgCell(\'from\')">'+fromSide+'</div>'
-    + '<div class="up-mid">'
-    +   '<svg viewBox="0 0 200 200">'
-    +     '<defs><linearGradient id="ggrad" x1="0" y1="1" x2="1" y2="0">'
-    +       '<stop offset="0%" stop-color="#e8443a"/><stop offset="55%" stop-color="#f0a020"/><stop offset="100%" stop-color="#ffd54d"/>'
-    +     '</linearGradient></defs>'
-    +     '<circle class="g-track" cx="100" cy="100" r="85"/>'
-    +     '<circle class="g-prog" id="g-prog" cx="100" cy="100" r="85" pathLength="100" transform="rotate(-90 100 100)"/>'
-    +   '</svg>'
-    +   '<div class="g-pct" id="g-pct">'+(ready ? chance.toFixed(2)+'%' : (upgSpinning ? '…' : '0.00%'))+'</div>'
-    +   '<div class="g-sub">ШАНС ВЫИГРЫША</div>'
-    +   '<div class="g-needle" id="g-needle"></div>'
-    +   '<div class="g-hub"></div>'
-    + '</div>'
+    + '<div class="up-arrow-mid"><div class="up-chance-badge">'+(ready ? chance.toFixed(2)+'%' : '⚡')+'</div></div>'
     + '<div class="up-side" onclick="if(!upgSpinning) pickUpgCell(\'to\')">'+toSide+'</div>'
+    + '</div>'
+    + '<div class="up-bar-wrap" id="upg-bar-wrap">'
+    +   '<div class="up-bar">'
+    +     '<div class="up-bar-zone" style="width:'+chance+'%"></div>'
+    +     '<div class="up-bar-marker" id="upg-marker"></div>'
+    +   '</div>'
+    +   '<div class="up-bar-labels"><span>0%</span><span>ЗОНА ПОБЕДЫ '+(100-chance).toFixed(0)+'%→100%</span></div>'
     + '</div>'
     + '<div class="up-controls">'
     +   '<button class="up-btn" id="upg-btn" onclick="doUpgrade()" '+(ready?'':'disabled')+'>⚡ UPGRADE</button>'
@@ -780,14 +882,10 @@ function renderUpgrader(){
               + '<div class="c">'+c.toFixed(0)+'%</div>'
               + (upgMult ? '<div class="x">за '+copies+' шт.</div>' : '')
               + '</div>';
-          }).join("")
-          : '<span class="chances" style="grid-column:1/3">Сначала выбери предмет слева</span>')
+          }).join("") : '<span class="chances" style="grid-column:1/3">Сначала выбери предмет слева</span>')
     +   '</div></div>'
     + '</div>'
-    + '<div class="card" style="margin-top:12px"><div class="chances" id="upg-bar">'+barText+'</div></div>';
-
-  const prog = document.getElementById("g-prog");
-  if(prog) prog.style.strokeDashoffset = 100 - Math.min(chance, 100);
+    + '<div class="card" style="margin-top:12px"><div class="chances" id="upg-bar-msg">'+barText+'</div></div>';
 }
 
 function setUpgChip(type, v){
@@ -806,7 +904,6 @@ function setUpgChip(type, v){
 
 function pickUpgCell(which, k){
   if(upgSpinning) return;
-
   if(which === 'from'){
     const hadMult = upgMult;
     upgFrom = k;
@@ -832,49 +929,72 @@ function doUpgrade(){
   const chance = upgChance();
   const win = Math.random() * 100 < chance;
   const copies = upgCopies();
-  upgSpinning = true;
-  upgResult = null;
+  const from = upgFrom, to = upgTo;
+  const stake = ITEMS[from].value * copies;
 
-  const btn = document.getElementById('upg-btn');
-  if(btn) btn.disabled = true;
-
-  const zone = Math.max(3, chance * 3.6);
-  const final = win
-    ? 2 + Math.random() * (zone - 4)
-    : zone + 2 + Math.random() * (360 - zone - 4);
-
-  const nd = document.getElementById('g-needle');
-  if(nd){
-    nd.style.transition = 'none';
-    nd.style.transform = 'rotate(0deg)';
-    void nd.offsetWidth;
-    nd.style.transition = 'transform 4s cubic-bezier(.15,.85,.25,1)';
-    nd.style.transform = 'rotate(' + (1440 + final) + 'deg)';
+  // Вычисляем целевую позицию маркера
+  let targetPos;
+  if(win){
+    // Падает в зелёную зону: от (100-chance) до 100
+    const greenStart = 100 - chance;
+    targetPos = greenStart + 2 + Math.random() * Math.max(1, chance - 4);
+  } else {
+    // Падает в красную зону: от 0 до (100-chance)
+    targetPos = 2 + Math.random() * Math.max(1, 100 - chance - 4);
   }
 
-  const prog = document.getElementById('g-prog');
-  if(prog) prog.style.strokeDashoffset = 100 - chance;
+  upgSpinning = true;
+  upgResult = null;
+  renderUpgrader();
 
+  // Запускаем анимацию через два тика, чтобы transition сработал
+  const marker = document.getElementById("upg-marker");
+  if(marker){
+    marker.style.left = "0%";
+    requestAnimationFrame(function(){
+      requestAnimationFrame(function(){
+        marker.classList.add("animating");
+        marker.style.left = targetPos + "%";
+      });
+    });
+  }
+
+  // Через 3.9с (конец анимации) — результат
   setTimeout(function(){
+    // Списываем предметы
     let used = 0;
     for(let i=0;i<copies;i++){
-      if((inventory[upgFrom]||0) > 0){
-        inventory[upgFrom]--;
+      if((inventory[from]||0) > 0){
+        inventory[from]--;
         used++;
-        if(inventory[upgFrom] <= 0) delete inventory[upgFrom];
+        if(inventory[from] <= 0) delete inventory[from];
       }
     }
-    if(win) inventory[upgTo] = (inventory[upgTo] || 0) + 1;
+    if(win) inventory[to] = (inventory[to] || 0) + 1;
     save();
 
-    const stake = ITEMS[upgFrom].value * used;
+    // Визуальный фидбек
+    const barWrap = document.getElementById("upg-bar-wrap");
+    if(barWrap){
+      barWrap.classList.add(win ? "win" : "lose");
+      if(!win) barWrap.classList.add("shake");
+    }
+    const m2 = document.getElementById("upg-marker");
+    if(m2) m2.classList.add(win ? "win-marker" : "lose-marker");
+    if(win) spawnConfetti(70);
+
     upgResult = win
-      ? '🎉 <b>УСПЕХ!</b> Поставил '+used+' шт. ('+stake+'⭐) → получил '+ITEMS[upgTo].name+' ('+ITEMS[upgTo].value+'⭐)'
+      ? '🎉 <b>УСПЕХ!</b> Поставил '+used+' шт. ('+stake+'⭐) → получил '+ITEMS[to].name+' ('+ITEMS[to].value+'⭐)'
       : '💀 <b>Мимо.</b> Сгорело '+used+' шт. ('+stake+'⭐)';
-    upgFrom = null; upgTo = null; upgMult = null; upgFixed = null;
-    upgSpinning = false;
-    renderUpgrader();
-  }, 4100);
+    const barMsg = document.getElementById("upg-bar-msg");
+    if(barMsg) barMsg.innerHTML = upgResult;
+
+    setTimeout(function(){
+      upgFrom = null; upgTo = null; upgMult = null; upgFixed = null;
+      upgSpinning = false;
+      renderUpgrader();
+    }, 1600);
+  }, 3900);
 }
 
 /* ===== СТРАНИЦЫ ИГР ===== */
@@ -899,7 +1019,7 @@ function buildGamePages(){
     </div>`;
   document.getElementById("page-g-flip").innerHTML = backBtn() + `
     <div class="card">
-      <div class="big-emoji">🦆</div>
+      <div class="big-emoji" id="flip-visual">🦆</div>
       <h2>Duck Flip</h2>
       <p class="chances">1% — джекпот x50</p>
       ${betRow("flip")}
@@ -913,7 +1033,7 @@ function buildGamePages(){
       <p class="chances">1% — джекпот x50</p>
       ${betRow("dice")}
       <button class="btn ice" onclick="playDice()">БРОСИТЬ</button>
-      <div class="dice-anim" id="dice-anim"></div>
+      <div class="dice-anim" id="dice-anim">⚀</div>
       <div class="game-result" id="gr-dice"></div>
     </div>`;
   document.getElementById("page-g-coin").innerHTML = backBtn() + `
@@ -923,7 +1043,7 @@ function buildGamePages(){
       <p class="chances">1% — джекпот x50</p>
       ${betRow("coin")}
       <button class="btn ice" onclick="playCoin()">БРОСИТЬ</button>
-      <div class="dice-anim" id="coin-anim"></div>
+      <div class="dice-anim" id="coin-anim">🪙</div>
       <div class="game-result" id="gr-coin"></div>
     </div>`;
   document.getElementById("page-g-mines").innerHTML = backBtn() + `
@@ -1002,7 +1122,7 @@ function tryBet(id){
   balance -= bet; save(); return bet;
 }
 
-/* ===== КРАШ: ракета летит по кривой со светящимся хвостом (canvas) ===== */
+/* ===== КРАШ ===== */
 const CRASH_NAMES = ["Apostrof","H7","Kira","MoonDuck","Zed","Nikita","Sasha","Fox","Gleb","Valera","Lena_92","Artem","Queen","Wolf","Barsik","Neo"];
 const AVA_COLORS = ["#7c5cff","#2ecc71","#e67e22","#e91e63","#3498db","#9b59b6","#1abc9c","#f39c12"];
 const crashG = {
@@ -1031,7 +1151,6 @@ function seedCrashStars(){
   }
 }
 
-/* Канвас: подгоняем размер под контейнер с учётом плотности пикселей */
 function crashCanvas(){
   const cv = document.getElementById("crash-canvas");
   if(!cv) return null;
@@ -1047,8 +1166,6 @@ function crashCanvas(){
   return { ctx:ctx, w:w, h:h };
 }
 
-/* Точка на кривой полёта: из левого низа, плавно вверх в правый верх.
-   p = 0 — старт, p = 1 — почти правый верхний угол */
 function crashPos(p){
   const P0x = 0.07, P0y = 0.88;
   const P1x = 0.48, P1y = 0.80;
@@ -1060,7 +1177,6 @@ function crashPos(p){
   };
 }
 
-/* Прогресс полёта из множителя: 1.00x — старт, ~6x — почти верх */
 function crashP(){
   const m = Math.max(1, crashG.mult || 1);
   return Math.min(1, Math.log(m) / Math.log(6));
@@ -1071,12 +1187,10 @@ function drawCrash(){
   if(!cc) return;
   const ctx = cc.ctx, w = cc.w, h = cc.h;
   ctx.clearRect(0,0,w,h);
-
   const dead = crashG.stage === "crashed";
   const p = crashP();
 
   if(p > 0.002){
-    /* Хвост: весь пройденный путь — фиолетовое свечение снаружи, зелёное ядро внутри */
     const N = Math.max(2, Math.round(40 + p*130));
     const pts = [];
     for(let i=0;i<=N;i++){
@@ -1103,7 +1217,6 @@ function drawCrash(){
     ctx.stroke();
     ctx.shadowBlur = 0;
 
-    /* Белая точка на конце хвоста */
     const hd = pts[pts.length-1];
     ctx.beginPath();
     ctx.arc(hd[0], hd[1], 5, 0, Math.PI*2);
@@ -1198,7 +1311,6 @@ function startCrash(){
   crashG.raf = requestAnimationFrame(crashFrame);
 }
 
-/* Кадры через requestAnimationFrame: рост множителя ~5% за 100 мс, как раньше */
 function crashFrame(ts){
   if(crashG.stage !== "flying") return;
   if(!crashG.lastTs) crashG.lastTs = ts;
@@ -1241,6 +1353,12 @@ function doCrash(){
   const x = crashG.crashAt;
   renderCrashMult();
   drawCrash();
+  // Тряска сцены
+  const stage = document.getElementById("crash-stage");
+  if(stage){
+    stage.classList.add("shake");
+    setTimeout(function(){ stage.classList.remove("shake"); }, 500);
+  }
   crashG.hist.push(x);
   if(crashG.hist.length > 10) crashG.hist.shift();
   renderCrashHist();
@@ -1259,8 +1377,7 @@ function doCrash(){
   btn.disabled = false;
   btn.classList.remove("cash");
   btn.textContent = "СДЕЛАТЬ СТАВКУ";
-  crashG.stage = "idle";
-  drawCrash();
+  setTimeout(function(){ crashG.stage = "idle"; drawCrash(); }, 800);
   renderCrashBets();
 }
 
@@ -1294,47 +1411,81 @@ function renderCrashBets(){
   }).join("");
 }
 
+/* ===== DUCK FLIP (анимация) ===== */
 function playFlip(){
   const bet = tryBet("flip"); if(!bet) return;
+  const visual = document.getElementById("flip-visual");
   const r = document.getElementById("gr-flip");
-  r.innerHTML = "<span class='pop'>🦆</span>";
+  r.innerHTML = "";
+  visual.classList.remove("duck-flip");
+  void visual.offsetWidth;
+  visual.classList.add("duck-flip");
   setTimeout(function(){
-    if(Math.random() < 0.01){ const win = bet*50; balance += win; save(); r.innerHTML = "<span class='pop'>🎉 ДЖЕКПОТ! +"+win+"⭐</span>"; }
-    else r.innerHTML = "🦆 Мимо! −"+bet+"⭐";
-  }, 600);
+    visual.classList.remove("duck-flip");
+    if(Math.random() < 0.01){
+      const win = bet*50; balance += win; save();
+      r.innerHTML = "<span class='pop'>🎉 ДЖЕКПОТ! +"+win+"⭐</span>";
+      spawnConfetti(80);
+    } else {
+      r.innerHTML = "🦆 Мимо! −"+bet+"⭐";
+    }
+  }, 1250);
 }
 
+/* ===== КУБИК ===== */
 function playDice(){
   const bet = tryBet("dice"); if(!bet) return;
   const anim = document.getElementById("dice-anim");
   const faces = ["⚀","⚁","⚂","⚃","⚄","⚅"];
+  anim.classList.remove("rolling");
+  void anim.offsetWidth;
+  anim.classList.add("rolling");
   let i = 0;
-  const t = setInterval(function(){ anim.textContent = faces[i%6]; i++; }, 80);
+  const t = setInterval(function(){ anim.textContent = faces[i%6]; i++; }, 100);
   setTimeout(function(){
     clearInterval(t);
+    anim.classList.remove("rolling");
     anim.textContent = faces[Math.floor(Math.random()*6)];
-    anim.classList.remove("pop"); void anim.offsetWidth; anim.classList.add("pop");
+    anim.classList.add("pop");
+    setTimeout(function(){ anim.classList.remove("pop"); }, 500);
     const r = document.getElementById("gr-dice");
-    if(Math.random() < 0.01){ const win = bet*50; balance += win; save(); r.innerHTML = "<span class='pop'>🎉 ДЖЕКПОТ! +"+win+"⭐</span>"; }
-    else r.innerHTML = "Мимо! −"+bet+"⭐";
-  }, 1500);
+    if(Math.random() < 0.01){
+      const win = bet*50; balance += win; save();
+      r.innerHTML = "<span class='pop'>🎉 ДЖЕКПОТ! +"+win+"⭐</span>";
+      spawnConfetti(80);
+    } else {
+      r.innerHTML = "Мимо! −"+bet+"⭐";
+    }
+  }, 1350);
 }
 
+/* ===== МОНЕТКА ===== */
 function playCoin(){
   const bet = tryBet("coin"); if(!bet) return;
   const anim = document.getElementById("coin-anim");
+  anim.classList.remove("flipping");
+  void anim.offsetWidth;
+  anim.classList.add("flipping");
   let i = 0;
   const t = setInterval(function(){ anim.textContent = i%2 ? "🪙" : "🌕"; i++; }, 100);
   setTimeout(function(){
     clearInterval(t);
+    anim.classList.remove("flipping");
     anim.textContent = Math.random() < .5 ? "🪙" : "🌕";
-    anim.classList.remove("pop"); void anim.offsetWidth; anim.classList.add("pop");
+    anim.classList.add("pop");
+    setTimeout(function(){ anim.classList.remove("pop"); }, 500);
     const r = document.getElementById("gr-coin");
-    if(Math.random() < 0.01){ const win = bet*50; balance += win; save(); r.innerHTML = "<span class='pop'>🎉 ДЖЕКПОТ! +"+win+"⭐</span>"; }
-    else r.innerHTML = "Мимо! −"+bet+"⭐";
-  }, 1500);
+    if(Math.random() < 0.01){
+      const win = bet*50; balance += win; save();
+      r.innerHTML = "<span class='pop'>🎉 ДЖЕКПОТ! +"+win+"⭐</span>";
+      spawnConfetti(80);
+    } else {
+      r.innerHTML = "Мимо! −"+bet+"⭐";
+    }
+  }, 1450);
 }
 
+/* ===== МИНЫ ===== */
 const mines = { active:false, bombs:[], opened:0, bet:0 };
 function minesAction(){
   if(mines.active){ cashMines(); } else { startMines(); }
@@ -1389,8 +1540,10 @@ function cashMines(){
   balance += win; save();
   document.getElementById("mines-btn").textContent = "СТАРТ";
   document.getElementById("gr-mines").innerHTML = "<span class='pop'>✅ Забрал "+win+"⭐ (×"+minesMult().toFixed(2)+")</span>";
+  spawnConfetti(50);
 }
 
+/* ===== БЛЕКДЖЕК ===== */
 let bj = { p:[], d:[], bet:0, active:false };
 const SUITS = ["♠️","♥️","♦️","♣️"];
 function drawCard(){
@@ -1405,31 +1558,50 @@ function sum(a){
   while(s > 21 && aces > 0){ s -= 10; aces--; }
   return s;
 }
+
+function renderBj(newCards){
+  const pEl = document.getElementById("bj-player");
+  const dEl = document.getElementById("bj-dealer");
+  if(!pEl || !dEl) return;
+
+  function cards(cards, newCount){
+    return cards.map(function(c,i){
+      const isNew = newCount && i >= cards.length - newCount;
+      return '<span class="bj-card'+(isNew?' card-in':'')+'">'+c.f+'</span>';
+    }).join(" ");
+  }
+
+  pEl.innerHTML = cards(bj.p, newCards && newCards.p) + '<span class="bj-sum">= '+sum(bj.p)+'</span>';
+  if(bj.active){
+    dEl.innerHTML = 'Дилер: <span class="bj-card card-in">'+bj.d[0].f+'</span> <span class="bj-card back">?</span>';
+  } else {
+    dEl.innerHTML = 'Дилер: ' + cards(bj.d, newCards && newCards.d) + '<span class="bj-sum">= '+sum(bj.d)+'</span>';
+  }
+}
+
 function bjDeal(){
   const bet = tryBet("bj"); if(!bet) return;
   bj = { p:[drawCard(),drawCard()], d:[drawCard()], bet:bet, active:true };
-  renderBj();
+  renderBj({p:2, d:1});
   document.getElementById("bj-deal").style.display = "none";
   document.getElementById("bj-hit").style.display = "block";
   document.getElementById("bj-stand").style.display = "block";
   document.getElementById("gr-bj").textContent = "";
-  if(sum(bj.p) === 21){ bjStand(); }
-}
-function renderBj(){
-  document.getElementById("bj-player").textContent = bj.p.map(function(c){ return c.f; }).join(" ")+" = "+sum(bj.p);
-  document.getElementById("bj-dealer").textContent = bj.active ? "Дилер: "+bj.d[0].f+" ?" : "Дилер: "+bj.d.map(function(c){ return c.f; }).join(" ")+" = "+sum(bj.d);
+  if(sum(bj.p) === 21){ setTimeout(bjStand, 400); }
 }
 function bjHit(){
   bj.p.push(drawCard());
-  renderBj();
-  if(sum(bj.p) > 21){ bjEnd(false, "Перебор! 💀 −"+bj.bet+"⭐"); }
+  renderBj({p:1});
+  if(sum(bj.p) > 21){ setTimeout(function(){ bjEnd(false, "Перебор! 💀 −"+bj.bet+"⭐"); }, 500); }
 }
 function bjStand(){
   while(sum(bj.d) < 17) bj.d.push(drawCard());
   const p = sum(bj.p), d = sum(bj.d);
+  renderBj();
   if(d > 21 || p > d){
     balance += bj.bet*2; save();
     bjEnd(true, "<span class='pop'>🎉 Ты выиграл! +"+(bj.bet*2)+"⭐</span>");
+    spawnConfetti(40);
   } else if(p === d){
     balance += bj.bet; save();
     bjEnd(true, "🤝 Ничья. Ставка возвращена");
@@ -1455,80 +1627,4 @@ function buyGift(kind){
   inventory[kind] = (inventory[kind]||0)+1;
   save();
   alert("✅ Куплено: "+g.emoji+" "+g.name+"!\n\nЗабери подарок во вкладке 📤 Вывести — там откроется чат с @tsartixc с готовым сообщением.");
-  renderUpgrader(); renderProfile(); renderWithdraw();
-}
-
-/* ===== ВЫВОД ПОДАРКОВ ===== */
-function renderWithdraw(){
-  const el = document.getElementById("withdraw-list");
-  const keys = Object.keys(inventory).filter(function(k){ return inventory[k]>0; });
-  el.innerHTML = keys.length
-    ? keys.map(function(k){
-        const it = ITEMS[k];
-        const cnt = inventory[k]>1 ? " ×"+inventory[k] : "";
-        const sub = k==="nft" ? "Случайный NFT" : (k==="snowman" ? "Зимний лимитированный ❄️" : "Стоимость: "+it.value+"⭐");
-        return '<div class="w-row"><span class="w-item">'+itemImg(k)+' '+it.name+cnt+'<small>'+sub+'</small></span>'+
-          '<button class="btn" onclick="withdrawGift(\''+k+'\')">Вывести</button></div>';
-      }).join("")
-    : '<span class="chances">Пусто. Купи подарок в магазине!</span>';
-}
-
-function withdrawGift(kind){
-  const it = ITEMS[kind];
-  const title = it.name;
-  const user = (tg.initDataUnsafe && tg.initDataUnsafe.user && tg.initDataUnsafe.user.username)
-    ? "@"+tg.initDataUnsafe.user.username
-    : ("мой id: "+(myId||"неизвестен"));
-  const text = "Хочу вывести подарок: " + title + ". Мой юз: " + user;
-  if(!confirm("Вывести "+title+"?\n\nПодарок исчезнет из инвентаря, а чат с @tsartixc откроется с готовым сообщением. Отправь его, чтобы получить подарок.")) return;
-  inventory[kind]--;
-  if(inventory[kind] <= 0) delete inventory[kind];
-  save();
-  renderWithdraw(); renderProfile(); renderUpgrader();
-  tg.openTelegramLink("https://t.me/tsartixc?text=" + encodeURIComponent(text));
-}
-
-/* ===== ПРОФИЛЬ ===== */
-function renderAvatar(){
-  const el = document.getElementById("avatar");
-  if(myPhoto){
-    el.innerHTML = '<img src="'+myPhoto+'" alt="" onerror="this.remove();">';
-  } else {
-    el.textContent = myName[0].toUpperCase();
-  }
-}
-
-function renderProfile(){
-  renderAvatar();
-  const u = (tg.initDataUnsafe && tg.initDataUnsafe.user) ? tg.initDataUnsafe.user : null;
-  document.getElementById("user-tag").textContent = (u && u.username) ? "@"+u.username : "";
-  const inv = document.getElementById("profile-inventory");
-  const keys = Object.keys(inventory).filter(function(k){ return inventory[k]>0; });
-  inv.innerHTML = keys.length
-    ? keys.map(function(k){ return '<span class="inv-item" style="cursor:default">'+itemImg(k)+'<small>'+ITEMS[k].name+' ×'+inventory[k]+'</small></span>'; }).join("")
-    : '<span class="chances">Пусто</span>';
-}
-
-if(tg.initDataUnsafe && tg.initDataUnsafe.user){
-  document.getElementById("username").textContent = tg.initDataUnsafe.user.first_name;
-}
-
-/* ===== СТАРТ ===== */
-balance = parseInt(localStorage.getItem("duck_balance") || "0");
-opened = parseInt(localStorage.getItem("duck_opened") || "0");
-giftsCount = parseInt(localStorage.getItem("duck_gifts") || "0");
-inventory = JSON.parse(localStorage.getItem("duck_inv") || "{}");
-renderCases();
-renderGifts();
-renderGamesList();
-buildGamePages();
-wireCustomBets();
-renderUpgrader();
-renderProfile();
-renderWithdraw();
-updateUI();
-handleGive();
-startSnow();
-</script>
-</body>
-</html>
+  renderUpgrader(); renderProfile();
