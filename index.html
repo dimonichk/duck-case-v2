@@ -159,7 +159,6 @@
   .mine-cell:disabled { cursor:default; }
   .bj-cards { font-size:36px; letter-spacing:6px; min-height:50px; }
 
-  /* ===== КРАШ (JetX-стиль, canvas) ===== */
   .crash-stage { position:relative; height:230px; background:radial-gradient(120% 120% at 50% 100%, #12192a 0%, #0a0f18 70%); border:1px solid #1c2a38; border-radius:14px; overflow:hidden; margin:12px 0; }
   .crash-star { position:absolute; background:#cfd8dc; border-radius:50%; opacity:.5; z-index:1; }
   #crash-canvas { position:absolute; inset:0; width:100%; height:100%; z-index:2; }
@@ -190,7 +189,6 @@
   .b-pot { color:#8ecbff; }
   .b-lose { color:#ef8080; }
 
-  /* ===== АПГРЕЙДОР V5 ===== */
   .up-top { display:flex; align-items:center; gap:8px; margin-bottom:10px; }
   .up-side { flex:1; background:#1b2a45; border:1px solid #2c4066; border-radius:16px;
     padding:12px 8px; min-height:150px; display:flex; flex-direction:column; align-items:center;
@@ -252,7 +250,7 @@
 <div id="snow"></div>
 
 <div class="header">
-  <h1>Duck Case <span class="snowflake">❄️</span><span class="ver">v64</span></h1>
+  <h1>Duck Case <span class="snowflake">❄️</span><span class="ver">v65</span></h1>
   <div class="balance"><span>⭐</span><span id="balance">0</span></div>
 </div>
 
@@ -260,43 +258,43 @@
 <div class="page active" id="page-home">
   <div class="home-grid">
     <div class="h-card hc-img" onclick="goPage('cases')">
-      <img class="h-bg" src="case-bot-bot.jpg?v=64" alt="Кейсы"
-        onerror="if(!this.dataset.f){this.dataset.f=1;this.src='case-bot-bot.png?v=64';}else{this.remove();}">
+      <img class="h-bg" src="case-bot-bot.jpg?v=65" alt="Кейсы"
+        onerror="if(!this.dataset.f){this.dataset.f=1;this.src='case-bot-bot.png?v=65';}else{this.remove();}">
       <div class="h-grad"></div>
       <div class="h-title">Кейсы</div>
       <div class="h-sub">7 кейсов · зима пришла</div>
     </div>
     <div class="h-card hc-img" onclick="goPage('gifts')">
-      <img class="h-bg" src="nft-bot-casw.jpg?v=64" alt="Магазин"
-        onerror="if(!this.dataset.f){this.dataset.f=1;this.src='nft-bot-casw.png?v=64';}else{this.remove();}">
+      <img class="h-bg" src="nft-bot-casw.jpg?v=65" alt="Магазин"
+        onerror="if(!this.dataset.f){this.dataset.f=1;this.src='nft-bot-casw.png?v=65';}else{this.remove();}">
       <div class="h-grad"></div>
       <div class="h-title">Магазин</div>
       <div class="h-sub">Подарки и NFT</div>
     </div>
     <div class="h-card hc-img" onclick="goPage('games')">
-      <img class="h-bg" src="play-play-bot.jpg?v=64" alt="Игры"
-        onerror="if(!this.dataset.f){this.dataset.f=1;this.src='play-play-bot.png?v=64';}else{this.remove();}">
+      <img class="h-bg" src="play-play-bot.jpg?v=65" alt="Игры"
+        onerror="if(!this.dataset.f){this.dataset.f=1;this.src='play-play-bot.png?v=65';}else{this.remove();}">
       <div class="h-grad"></div>
       <div class="h-title">Игры</div>
       <div class="h-sub">Краш · Мины · Блекджек</div>
     </div>
     <div class="h-card hc-img" onclick="goPage('upgrade')">
-      <img class="h-bg" src="star-sigma-star.jpg?v=64" alt="Апгрейд"
-        onerror="if(!this.dataset.f){this.dataset.f=1;this.src='star-sigma-star.png?v=64';}else{this.remove();}">
+      <img class="h-bg" src="star-sigma-star.jpg?v=65" alt="Апгрейд"
+        onerror="if(!this.dataset.f){this.dataset.f=1;this.src='star-sigma-star.png?v=65';}else{this.remove();}">
       <div class="h-grad"></div>
       <div class="h-title">Апгрейд</div>
       <div class="h-sub">Улучшай предметы</div>
     </div>
     <div class="h-card hc-img" onclick="goPage('withdraw')">
-      <img class="h-bg" src="vivod-asd-asd.jpg?v=64" alt="Вывести"
-        onerror="if(!this.dataset.f){this.dataset.f=1;this.src='vivod-asd-asd.png?v=64';}else{this.remove();}">
+      <img class="h-bg" src="vivod-asd-asd.jpg?v=65" alt="Вывести"
+        onerror="if(!this.dataset.f){this.dataset.f=1;this.src='vivod-asd-asd.png?v=65';}else{this.remove();}">
       <div class="h-grad"></div>
       <div class="h-title">Вывести</div>
       <div class="h-sub">Забрать подарки</div>
     </div>
     <div class="h-card hc-img" onclick="goPage('profile')">
-      <img class="h-bg" src="dsfs-dsfsf-sdfsdfsf.jpg?v=64" alt="Профиль"
-        onerror="if(!this.dataset.f){this.dataset.f=1;this.src='dsfs-dsfsf-sdfsdfsf.png?v=64';}else{this.remove();}">
+      <img class="h-bg" src="dsfs-dsfsf-sdfsdfsf.jpg?v=65" alt="Профиль"
+        onerror="if(!this.dataset.f){this.dataset.f=1;this.src='dsfs-dsfsf-sdfsdfsf.png?v=65';}else{this.remove();}">
       <div class="h-grad"></div>
       <div class="h-title">Профиль</div>
       <div class="h-sub">Статистика и инвентарь</div>
@@ -328,8 +326,8 @@
 
 <div class="page" id="page-gifts">
   <div class="shop-banner" id="shop-banner">
-    <img class="case-bg" src="nft-bot-casw.jpg?v=64" alt="Магазин"
-      onerror="if(!this.dataset.f){this.dataset.f=1;this.src='nft-bot-casw.png?v=64';}else{this.remove();}">
+    <img class="case-bg" src="nft-bot-casw.jpg?v=65" alt="Магазин"
+      onerror="if(!this.dataset.f){this.dataset.f=1;this.src='nft-bot-casw.png?v=65';}else{this.remove();}">
     <div class="case-overlay"></div>
     <div class="banner-inner">
       <h2>🎁 Магазин</h2>
@@ -404,7 +402,7 @@
 const tg = window.Telegram.WebApp;
 tg.expand();
 
-const IMG_V = "?v=64";
+const IMG_V = "?v=65";
 
 const ITEM_FILE = {
   nft: "dsfsdfsdfsfd"
@@ -435,7 +433,7 @@ function itemImg(kind){
 }
 
 const CASES = [
-  { id:"lucky", name:"Lucky", emoji:"🍀", img:"lucky.png", price:15,
+  { id:"lucky", name:"Lucky", emoji:"🍀", img:"lucky", price:15,
     prizes:[
       {name:"1 звезда", value:1, weight:49, html:"⭐<span class='star-num'>1</span>"},
       {name:"5 звёзд", value:5, weight:30, html:"⭐<span class='star-num'>5</span>"},
@@ -443,7 +441,7 @@ const CASES = [
       {name:"Мишка", weight:5, rare:true, item:"bear", html:"🧸"},
       {name:"Роза", weight:1, rare:true, item:"rose", html:"🌹"}
     ]},
-  { id:"duck", name:"Duck", emoji:"🦆", img:"duck.png", price:25,
+  { id:"duck", name:"Duck", emoji:"🦆", img:"duck", price:25,
     prizes:[
       {name:"2 звезды", value:2, weight:50, html:"⭐<span class='star-num'>2</span>"},
       {name:"8 звёзд", value:8, weight:30, html:"⭐<span class='star-num'>8</span>"},
@@ -451,7 +449,7 @@ const CASES = [
       {name:"Роза", weight:5, rare:true, item:"rose", html:"🌹"},
       {name:"Ракета", weight:1, rare:true, item:"rocket", html:"🚀"}
     ]},
-  { id:"golden", name:"Golden", emoji:"🥇", img:"golden.png", price:50,
+  { id:"golden", name:"Golden", emoji:"🥇", img:"golden", price:50,
     prizes:[
       {name:"5 звёзд", value:5, weight:50, html:"⭐<span class='star-num'>5</span>"},
       {name:"15 звёзд", value:15, weight:30, html:"⭐<span class='star-num'>15</span>"},
@@ -459,7 +457,7 @@ const CASES = [
       {name:"Ракета", weight:5, rare:true, item:"rocket", html:"🚀"},
       {name:"Кубок", weight:1, rare:true, item:"trophy", html:"🏆"}
     ]},
-  { id:"ruby", name:"Ruby", emoji:"💎", img:"ruby.png", price:100,
+  { id:"ruby", name:"Ruby", emoji:"💎", img:"ruby", price:100,
     prizes:[
       {name:"10 звёзд", value:10, weight:50, html:"⭐<span class='star-num'>10</span>"},
       {name:"35 звёзд", value:35, weight:30, html:"⭐<span class='star-num'>35</span>"},
@@ -467,7 +465,7 @@ const CASES = [
       {name:"Алмаз", weight:5, rare:true, item:"diamond", html:"💎"},
       {name:"150 звёзд", value:150, weight:1, rare:true, html:"⭐<span class='star-num'>150</span>"}
     ]},
-  { id:"snow", name:"Снежный", emoji:"⛄", img:"snow.png", price:150, snow:true,
+  { id:"snow", name:"Снежный", emoji:"⛄", img:"sadasdads", price:150, snow:true,
     prizes:[
       {name:"25 звёзд", value:25, weight:50, html:"⭐<span class='star-num'>25</span>"},
       {name:"75 звёзд", value:75, weight:30, html:"⭐<span class='star-num'>75</span>"},
@@ -475,7 +473,7 @@ const CASES = [
       {name:"Снеговик", weight:5, rare:true, item:"snowman", ice:true, html:"⛄"},
       {name:"200 звёзд", value:200, weight:1, rare:true, ice:true, html:"⭐<span class='star-num'>200</span>"}
     ]},
-  { id:"ghost", name:"Ghost", emoji:"👻", img:"ghost.png", price:150,
+  { id:"ghost", name:"Ghost", emoji:"👻", img:"ghost", price:150,
     prizes:[
       {name:"20 звёзд", value:20, weight:50, html:"⭐<span class='star-num'>20</span>"},
       {name:"60 звёзд", value:60, weight:30, html:"⭐<span class='star-num'>60</span>"},
@@ -483,7 +481,7 @@ const CASES = [
       {name:"150 звёзд", value:150, weight:5, rare:true, html:"⭐<span class='star-num'>150</span>"},
       {name:"200 звёзд", value:200, weight:1, rare:true, html:"⭐<span class='star-num'>200</span>"}
     ]},
-  { id:"cosmic", name:"Cosmic", emoji:"🌌", img:null, price:300,
+  { id:"cosmic", name:"Cosmic", emoji:"🌌", img:"qowjeqwdj", price:300,
     prizes:[
       {name:"40 звёзд", value:40, weight:50, html:"⭐<span class='star-num'>40</span>"},
       {name:"120 звёзд", value:120, weight:30, html:"⭐<span class='star-num'>120</span>"},
@@ -497,7 +495,7 @@ function caseTile(c){
   const badge = '<span class="tile-badge">'+c.emoji+'</span>';
   const rareBadge = c.rareTag ? '<span class="tile-rare">'+c.rareTag+'</span>' : "";
   const img = c.img
-    ? '<img class="tile-bg" src="'+c.img+IMG_V+'" alt="'+c.name+'" onerror="if(!this.dataset.f){this.dataset.f=1;this.src=\'images/'+c.img+IMG_V+'\';}else{this.remove();}">'
+    ? '<img class="tile-bg" src="'+c.img+'.jpg'+IMG_V+'" alt="'+c.name+'" onerror="if(!this.dataset.f){this.dataset.f=1;this.src=\''+c.img+'.png'+IMG_V+'\';}else if(this.dataset.f==1){this.dataset.f=2;this.src=\'images/'+c.img+'.png\';}else{this.remove();}">'
     : '<div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:64px;z-index:0;background:linear-gradient(135deg,#1e2c4d,#3a2a5c)">'+c.emoji+'</div>';
   return '<div class="case-tile" onclick="openCase(\''+c.id+'\')">'+
     '<div class="tile-inner">'+img+'</div>'+
@@ -1002,7 +1000,7 @@ function tryBet(id){
   balance -= bet; save(); return bet;
 }
 
-/* ===== КРАШ: ракета летит по кривой со светящимся хвостом (canvas) ===== */
+/* ===== КРАШ: ракета по кривой со светящимся хвостом ===== */
 const CRASH_NAMES = ["Apostrof","H7","Kira","MoonDuck","Zed","Nikita","Sasha","Fox","Gleb","Valera","Lena_92","Artem","Queen","Wolf","Barsik","Neo"];
 const AVA_COLORS = ["#7c5cff","#2ecc71","#e67e22","#e91e63","#3498db","#9b59b6","#1abc9c","#f39c12"];
 const crashG = {
@@ -1031,7 +1029,6 @@ function seedCrashStars(){
   }
 }
 
-/* Канвас: подгоняем размер под контейнер с учётом плотности пикселей */
 function crashCanvas(){
   const cv = document.getElementById("crash-canvas");
   if(!cv) return null;
@@ -1047,8 +1044,6 @@ function crashCanvas(){
   return { ctx:ctx, w:w, h:h };
 }
 
-/* Точка на кривой полёта: из левого низа, плавно вверх в правый верх.
-   p = 0 — старт, p = 1 — почти правый верхний угол */
 function crashPos(p){
   const P0x = 0.07, P0y = 0.88;
   const P1x = 0.48, P1y = 0.80;
@@ -1060,7 +1055,6 @@ function crashPos(p){
   };
 }
 
-/* Прогресс полёта из множителя: 1.00x — старт, ~6x — почти верх */
 function crashP(){
   const m = Math.max(1, crashG.mult || 1);
   return Math.min(1, Math.log(m) / Math.log(6));
@@ -1076,7 +1070,6 @@ function drawCrash(){
   const p = crashP();
 
   if(p > 0.002){
-    /* Хвост: весь пройденный путь — фиолетовое свечение снаружи, зелёное ядро внутри */
     const N = Math.max(2, Math.round(40 + p*130));
     const pts = [];
     for(let i=0;i<=N;i++){
@@ -1103,7 +1096,6 @@ function drawCrash(){
     ctx.stroke();
     ctx.shadowBlur = 0;
 
-    /* Белая точка на конце хвоста */
     const hd = pts[pts.length-1];
     ctx.beginPath();
     ctx.arc(hd[0], hd[1], 5, 0, Math.PI*2);
@@ -1198,13 +1190,12 @@ function startCrash(){
   crashG.raf = requestAnimationFrame(crashFrame);
 }
 
-/* Кадры через requestAnimationFrame: рост множителя ~5% за 100 мс, как раньше */
 function crashFrame(ts){
   if(crashG.stage !== "flying") return;
   if(!crashG.lastTs) crashG.lastTs = ts;
   const dt = Math.min(120, ts - crashG.lastTs);
   crashG.lastTs = ts;
-  crashG.mult = crashG.mult * Math.pow(1.05, dt/100);
+  crashG.mult = crashG.mult * Math.pow(1.025, dt/100);
   if(crashG.mult >= crashG.crashAt){
     crashG.mult = crashG.crashAt;
     doCrash();
