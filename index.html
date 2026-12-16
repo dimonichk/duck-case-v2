@@ -57,6 +57,7 @@
     aspect-ratio:1/1.15;
   }
   .case-tile:active { transform:scale(.96); }
+  .case-tile.free-tile { background:linear-gradient(160deg,#4dd08a 0%,#2a9d5c 50%,#1c6b3f 100%); }
   .case-tile .tile-inner { position:absolute; inset:6px; border-radius:13px; overflow:hidden; background:#221a3d; z-index:0; }
   .case-tile .tile-bg { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; z-index:0; }
   .case-tile .tile-grad { position:absolute; inset:0; z-index:1;
@@ -67,6 +68,7 @@
     white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
   .case-tile .tile-price { flex-shrink:0; background:#7c5cff; color:#fff; font-size:12px; font-weight:800;
     padding:5px 9px; border-radius:9px; box-shadow:0 2px 8px rgba(124,92,255,.5); }
+  .case-tile .tile-price.free { background:#2ecc71; box-shadow:0 2px 8px rgba(46,204,113,.5); }
   .case-tile .tile-badge { position:absolute; top:10px; left:10px; z-index:2; font-size:20px;
     filter:drop-shadow(0 2px 6px rgba(0,0,0,.6)); }
 
@@ -88,6 +90,7 @@
   .cd-price { position:relative; z-index:1; display:inline-block; background:#7c5cff; padding:7px 18px;
     border-radius:12px; font-size:15px; font-weight:800; margin-top:8px;
     box-shadow:0 4px 14px rgba(124,92,255,.5); }
+  .cd-price.free { background:#2ecc71; box-shadow:0 4px 14px rgba(46,204,113,.5); }
 
   /* ===== ЧТО МОЖНО ВЫБИТЬ: СЕТКА В 2 РЯДА ===== */
   .cd-list { background:#1b2a45; border:1px solid #2c4066; border-radius:16px; padding:14px; margin-bottom:14px; }
@@ -268,6 +271,36 @@
   .inv-item img { width:40px; height:40px; object-fit:contain; display:block; margin:0 auto; }
   .inv-item.sel { border-color:#8ecbff; }
   .inv-item small { display:block; font-size:10px; color:#9fb3d1; }
+
+  /* ===== МОДАЛЬНОЕ ОКНО ДЛЯ ФРИ-КЕЙСА ===== */
+  .modal-overlay { display:none; position:fixed; inset:0; background:rgba(0,0,0,.85); z-index:200;
+    justify-content:center; align-items:center; padding:20px; }
+  .modal-overlay.show { display:flex; }
+  .modal-content { background:#1b2a45; border:1px solid #2c4066; border-radius:20px; padding:24px;
+    width:100%; max-width:400px; text-align:center; position:relative; max-height:85vh; overflow-y:auto; }
+  .modal-close { position:absolute; top:16px; right:16px; font-size:24px; cursor:pointer; color:#7d92b5; }
+  .modal-close:active { color:#fff; }
+  .modal-title { font-size:20px; font-weight:900; margin-bottom:16px; color:#8ecbff; }
+  .modal-list { text-align:left; margin:16px 0; background:#141e33; padding:12px; border-radius:12px; list-style:none; }
+  .modal-list li { margin-bottom:10px; color:#b9c8e0; font-size:14px; display:flex; align-items:center; justify-content:space-between; gap:8px; }
+  .modal-list a { color:#7c5cff; text-decoration:underline; }
+  .ok-btn { background:#2a3a5c; border:1px solid #2c4066; color:#8ecbff; padding:6px 12px; border-radius:8px;
+    font-size:12px; font-weight:700; cursor:pointer; flex-shrink:0; white-space:nowrap; }
+  .ok-btn.done { background:#1e5c33; color:#7dffa8; border-color:#2e8e57; }
+  .modal-btn { width:100%; padding:14px; border:none; border-radius:12px; font-size:16px; font-weight:bold;
+    color:#fff; cursor:pointer; margin-top:12px; }
+  .modal-btn.disabled { background:#2a3a5c; color:#5f7a94; cursor:not-allowed; }
+  .modal-btn.enabled { background:linear-gradient(135deg,#3b82f6,#2563eb); }
+
+  /* ===== ПАНЕЛЬ ВЫБОРА КОЛИЧЕСТВА КЕЙСОВ ===== */
+  .qty-panel { background:#141e33; border:1px solid #2c4066; border-radius:12px; padding:12px;
+    display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; }
+  .qty-label { font-size:14px; color:#8ecbff; font-weight:600; }
+  .qty-buttons { display:flex; gap:6px; }
+  .qty-btn { background:#2a3a5c; border:none; color:#fff; padding:8px 13px; border-radius:8px;
+    font-size:14px; font-weight:bold; cursor:pointer; }
+  .qty-btn.active { background:#7c5cff; box-shadow:0 0 10px rgba(124,92,255,.4); }
+  .qty-total { font-size:16px; font-weight:bold; color:#ffc93c; text-align:center; margin-bottom:12px; }
 </style>
 </head>
 <body>
@@ -275,7 +308,7 @@
 <div id="snow"></div>
 
 <div class="header">
-  <h1>Duck Case <span class="snowflake">❄️</span><span class="ver">v69</span></h1>
+  <h1>Duck Case <span class="snowflake">❄️</span><span class="ver">v71</span></h1>
   <div class="balance"><span>⭐</span><span id="balance">0</span></div>
 </div>
 
@@ -287,7 +320,7 @@
         onerror="if(!this.dataset.f){this.dataset.f=1;this.src='case-bot-bot.png?v=69';}else{this.remove();}">
       <div class="h-grad"></div>
       <div class="h-title">Кейсы</div>
-      <div class="h-sub">7 кейсов · зима пришла</div>
+      <div class="h-sub">Фри-кейс + 7 кейсов</div>
     </div>
     <div class="h-card hc-img" onclick="goPage('gifts')">
       <img class="h-bg" src="nft-bot-casw.jpg?v=69" alt="Магазин"
@@ -392,14 +425,13 @@
   <div class="card info">
     <h2 style="margin-bottom:12px">Помощь</h2>
     <p>⭐ <b>Звёзды</b> — валюта Duck Case. Получай из кейсов и игр.</p>
-    <p>📦 <b>Кейсы</b> — сначала выбери кейс, посмотри, что внутри, и открывай. Зимой появился Снежный кейс ⛄</p>
-    <p>🚀 <b>Краш</b> — ракета летит по кривой со светящимся хвостом, забирай до взрыва.</p>
-    <p>💣 <b>Мины</b> — множитель растёт с каждой клеткой: 1 клетка ≈ 1.14x, 10 клеток ≈ 5x, все 22 ≈ 2300x.</p>
-    <p>💰 <b>Ставки</b> — выбирай чип или впиши любую свою сумму в поле «Своя» и нажми ОК.</p>
-    <p>⚙️ <b>Апгрейдор</b> — выбери предмет и цель (цель дороже). Чипы x2/x5/x10 ставят несколько копий предмета. 30/50/70% — фиксированный шанс. Проиграешь — ставку забирает апгрейдор.</p>
-    <p>🎮 <b>Игры</b> — каждая игра открывается отдельной страницей.</p>
-    <p>🎁 <b>Подарки</b> — купил? Открой вкладку 📤 Вывести, нажми «Вывести» у подарка и отправь сообщение @tsartixc.</p>
-    <p>💬 <b>Вопросы, предложения, проблемы</b> — пиши <b>@tsartixc</b></p>
+    <p>📦 <b>Кейсы</b> — выбери кейс, количество круток 1–5, цена умножается. Анимация прокрутки — на каждое открытие.</p>
+    <p>🎁 <b>Фри-кейс</b> — бесплатный, но сначала: подпишись на канал, поделись с другом и зайди в чат.</p>
+    <p>🚀 <b>Краш</b> — ракета летит по кривой, забирай до взрыва.</p>
+    <p>💣 <b>Мины</b> — множитель растёт с каждой клеткой.</p>
+    <p>💰 <b>Ставки</b> — чипы или своя сумма в поле «Своя».</p>
+    <p>⚙️ <b>Апгрейдор</b> — выбери предмет и цель (цель дороже). Чипы x2/x5/x10, шансы 30/50/70%.</p>
+    <p>🎁 <b>Подарки</b> — вывод через @tsartixc.</p>
   </div>
 </div>
 
@@ -424,6 +456,27 @@
   </div>
 </div>
 
+<!-- МОДАЛЬНОЕ ОКНО ФРИ-КЕЙСА -->
+<div class="modal-overlay" id="freeCaseModal">
+  <div class="modal-content">
+    <span class="modal-close" onclick="closeModal('freeCaseModal')">&times;</span>
+    <div class="modal-title">🎁 Бесплатный кейс</div>
+    <p style="color:#b9c8e0; margin-bottom:16px;">
+      Чтобы открыть этот кейс, нужно выполнить все условия:
+    </p>
+    <div class="modal-list">
+      <li><span>1. Подписаться на канал <a href="https://t.me/duck_cas2e" target="_blank">@duck_cas2e</a></span>
+        <button class="ok-btn" id="chk1" onclick="doneTask(1)">Готово ✓</button></li>
+      <li><span>2. Поделиться с 1 другом</span>
+        <button class="ok-btn" id="chk2" onclick="shareApp()">Поделиться</button></li>
+      <li><span>3. Перейти в чат <a href="https://t.me/dekfjherlgjhkdegh" target="_blank">@dekfjherlgjhkdegh</a></span>
+        <button class="ok-btn" id="chk3" onclick="doneTask(3)">Готово ✓</button></li>
+    </div>
+    <button class="modal-btn disabled" id="freeOpenBtn" onclick="tryOpenFree()">🔒 Выполни все условия</button>
+    <p class="chances" style="margin-top:10px; font-size:11px;">Нажимай «Готово ✓» после выполнения каждого пункта</p>
+  </div>
+</div>
+
 <script>
 const tg = window.Telegram.WebApp;
 tg.expand();
@@ -431,11 +484,13 @@ tg.expand();
 const IMG_V = "?v=69";
 
 const ITEM_FILE = {
-  nft: "dsfsdfsdfsfd"
+  nft: "dsfsdfsdfsfd",
+  ring: "ring"
 };
 
 let balance = 0, opened = 0, giftsCount = 0, inventory = {};
 let spinning = false, lastCase = "lucky", currentCase = null;
+let caseQty = 1;
 let myId = (tg.initDataUnsafe && tg.initDataUnsafe.user) ? tg.initDataUnsafe.user.id : 0;
 let myName = (tg.initDataUnsafe && tg.initDataUnsafe.user && tg.initDataUnsafe.user.first_name) ? tg.initDataUnsafe.user.first_name : "Игрок";
 let myPhoto = (tg.initDataUnsafe && tg.initDataUnsafe.user && tg.initDataUnsafe.user.photo_url) ? tg.initDataUnsafe.user.photo_url : null;
@@ -448,7 +503,8 @@ const ITEMS = {
   diamond: { name:"Алмаз",    emoji:"💎", value:150 },
   stars150:{ name:"150 звёзд",emoji:"⭐",  value:150 },
   snowman: { name:"Снеговик", emoji:"⛄", value:300 },
-  nft:     { name:"NFT",      emoji:"🎁", value:600 }
+  nft:     { name:"NFT",      emoji:"🎁", value:600 },
+  ring:    { name:"Кольцо",   emoji:"💍", value:200 }
 };
 
 function itemImg(kind){
@@ -464,6 +520,15 @@ function caseImg(c){
 }
 
 const CASES = [
+  { id:"free", name:"Бесплатный", emoji:"🎁", free:true, price:0,
+    prizes:[
+      {name:"1 звезда",  value:1, weight:76,    html:"⭐<span class='star-num'>1</span>"},
+      {name:"5 звёзд",   value:5, weight:12,    html:"⭐<span class='star-num'>5</span>"},
+      {name:"10 звёзд",  value:10, weight:4,    html:"⭐<span class='star-num'>10</span>"},
+      {name:"Роза",      weight:5,   rare:true, item:"rose", html:"🌹"},
+      {name:"Мишка",     weight:2.999, rare:true, item:"bear", html:"🧸"},
+      {name:"Кольцо",    weight:0.001, rare:true, ice:true, item:"ring", html:"💍"}
+    ]},
   { id:"lucky", name:"Lucky", emoji:"🍀", img:"lucky", price:15,
     prizes:[
       {name:"1 звезда", value:1, weight:49, html:"⭐<span class='star-num'>1</span>"},
@@ -527,10 +592,10 @@ function caseTile(c){
   const img = c.img
     ? caseImg(c)
     : '<div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:64px;z-index:0;background:linear-gradient(135deg,#1e2c4d,#3a2a5c)">'+c.emoji+'</div>';
-  return '<div class="case-tile" onclick="openCasePage(\''+c.id+'\')">'+
+  return '<div class="case-tile'+(c.free?' free-tile':'')+'" onclick="openCasePage(\''+c.id+'\')">'+
     '<div class="tile-inner">'+img+'</div>'+
     '<div class="tile-grad"></div>'+badge+
-    '<div class="tile-bottom"><span class="tile-name">'+c.name+'</span><span class="tile-price">'+c.price+' ⭐</span></div></div>';
+    '<div class="tile-bottom"><span class="tile-name">'+c.name+'</span><span class="tile-price'+(c.free?' free':'')+'">'+(c.free?'FREE':c.price+' ⭐')+'</span></div></div>';
 }
 
 const GIFTS = [
@@ -655,13 +720,19 @@ function pzValue(p){
   return (p.value?p.value+" ⭐":"—");
 }
 
+function chPct(p, total){
+  const x = p.weight/total*100;
+  return x >= 10 ? x.toFixed(1) : (x >= 1 ? x.toFixed(2) : x.toFixed(3));
+}
+
 function openCasePage(id){
   const c = CASES.find(function(x){ return x.id===id; });
   if(!c) return;
   currentCase = id;
+  caseQty = 1;
   const total = c.prizes.reduce(function(s,p){ return s+p.weight; },0);
   const cards = c.prizes.map(function(p){
-    const ch = (p.weight/total*100).toFixed(1);
+    const ch = chPct(p, total);
     return '<div class="pz-card '+pzClass(p)+'">'+
       '<span class="pz-ch">'+ch+'%</span>'+
       pzVisual(p)+
@@ -670,19 +741,48 @@ function openCasePage(id){
       '</div>';
   }).join("");
 
+  const qtyPanel = c.free ? '' :
+    '<div class="qty-panel"><div class="qty-label">Сколько крутить:</div><div class="qty-buttons">'
+    + [1,2,3,4,5].map(function(n){
+        return '<button class="qty-btn'+(n===1?' active':'')+'" id="qb-'+n+'" onclick="setQty('+n+')">'+n+'</button>';
+      }).join("")
+    + '</div></div>'
+    + '<div class="qty-total" id="qty-total">Итого: '+c.price+' ⭐</div>';
+
+  const openBtn = c.free
+    ? '<button class="btn purple" id="cd-open" onclick="openCase(currentCase)">🎁 ОТКРЫТЬ ФРИ-КЕЙС</button>'
+    : '<button class="btn purple" id="cd-open" onclick="openCase(currentCase)">ОТКРЫТЬ ЗА '+c.price+' ⭐</button>';
+
   document.getElementById("page-case").innerHTML =
     '<button class="back-btn" onclick="goPage(\'cases\')">← Все кейсы</button>'
     + '<div class="cd-stage">'
     +   '<div class="cd-glow"></div>'
     +   '<div class="cd-img-wrap" id="cd-wrap">'+(c.img ? caseImg(c) : '<div class="cd-emoji">'+c.emoji+'</div>')+'</div>'
     +   '<div class="cd-name">'+c.emoji+' '+c.name+'</div>'
-    +   '<div class="cd-price">Цена: '+c.price+' ⭐</div>'
+    +   '<div class="cd-price'+(c.free?' free':'')+'">'+(c.free?'БЕСПЛАТНО':'Цена: '+c.price+' ⭐')+'</div>'
     + '</div>'
+    + qtyPanel
+    + openBtn
     + '<div class="cd-list"><h3>🎁 Что можно выбить</h3><div class="pz-grid">'+cards+'</div></div>'
-    + '<button class="btn purple" id="cd-open" onclick="openCase(currentCase)">ОТКРЫТЬ ЗА '+c.price+' ⭐</button>'
     + '<div class="chances" style="text-align:center;margin-top:10px">У тебя: '+balance+' ⭐</div>';
 
   goPage("case");
+}
+
+/* ===== ВЫБОР КОЛИЧЕСТВА 1-5 ===== */
+function setQty(n){
+  caseQty = n;
+  [1,2,3,4,5].forEach(function(k){
+    const b = document.getElementById('qb-'+k);
+    if(b) b.classList.toggle('active', k===n);
+  });
+  const c = CASES.find(function(x){ return x.id===currentCase; });
+  if(c){
+    const qt = document.getElementById('qty-total');
+    if(qt) qt.textContent = 'Итого: '+(c.price*n)+' ⭐';
+    const btn = document.getElementById('cd-open');
+    if(btn) btn.textContent = 'ОТКРЫТЬ ЗА '+(c.price*n)+' ⭐';
+  }
 }
 
 /* ===== СПИСОК ИГР ===== */
@@ -716,27 +816,55 @@ function rollPrize(c){
   return c.prizes[0];
 }
 
+/* ===== ОТКРЫТИЕ КЕЙСОВ (с количеством 1-5) ===== */
 function openCase(id){
   if(spinning) return;
   const c = CASES.find(function(x){ return x.id===id; });
   if(!c) return;
   lastCase = id;
-  if(balance < c.price){ alert("Не хватает звёзд! Нужно ещё "+(c.price-balance)+"⭐"); return; }
+
+  if(c.free){ showFreeModal(); return; }
+
+  const qty = caseQty || 1;
+  const cost = c.price * qty;
+  if(balance < cost){ alert("Не хватает звёзд! Нужно ещё "+(cost-balance)+"⭐"); return; }
+  balance -= cost;
+  save();
+
   const wrap = document.getElementById("cd-wrap");
   if(wrap){
     wrap.classList.add("shakeit");
     const btn = document.getElementById("cd-open");
     if(btn) btn.disabled = true;
-    setTimeout(function(){ if(wrap) wrap.classList.remove("shakeit"); }, 900);
   }
-  showRoulette(c, rollPrize(c));
+  runSpins(c, qty);
 }
 
-function showRoulette(c, prize){
+/* ----- Мульти-рулетка: крутит caseQty раз подряд ----- */
+function runSpins(c, count){
   spinning = true;
-  document.getElementById("r-title").textContent = c.emoji+" "+c.name;
+  document.getElementById("r-title").textContent = c.emoji+" "+c.name+" — 1/"+count;
   document.getElementById("r-result").textContent = "";
   document.getElementById("r-again").style.display = "none";
+  document.getElementById("roulette").classList.add("show");
+
+  const prizes = [];
+  for(let k=0;k<count;k++) prizes.push(rollPrize(c));
+
+  let idx = 0;
+  function next(){
+    if(idx >= count){ finishSpins(c, prizes); return; }
+    document.getElementById("r-title").textContent = c.emoji+" "+c.name+" — "+(idx+1)+"/"+count;
+    spinOnce(c, prizes[idx], function(){
+      idx++;
+      if(idx < count) setTimeout(next, 800);
+      else next();
+    });
+  }
+  next();
+}
+
+function spinOnce(c, prize, done){
   const strip = document.getElementById("r-strip");
   const COUNT = 50, WIN = 45;
   let items = [];
@@ -748,7 +876,6 @@ function showRoulette(c, prize){
   }).join("");
   strip.style.transition = "none";
   strip.style.transform = "translateX(0)";
-  document.getElementById("roulette").classList.add("show");
   const vp = document.getElementById("r-viewport");
   const w = strip.children[0].offsetWidth + 8;
   const target = WIN*w + strip.children[0].offsetWidth/2 - vp.offsetWidth/2 + (Math.random()*36-18);
@@ -757,22 +884,85 @@ function showRoulette(c, prize){
     strip.style.transform = "translateX(-"+target+"px)";
   });});
   setTimeout(function(){
-    balance = Math.max(0, balance - c.price + (prize.item?0:prize.value));
     if(prize.item) inventory[prize.item] = (inventory[prize.item]||0)+1;
+    else balance += prize.value;
     opened++;
     save();
     const visual = prize.item ? itemImg(prize.item) : prize.html;
     const got = prize.item ? ITEMS[prize.item].name+" → в инвентарь!" : "+"+prize.value+"⭐";
     document.getElementById("r-result").innerHTML = (prize.rare?"🎉 ":"")+"Выпало: <b>"+visual+" "+prize.name+"</b> — "+got;
-    document.getElementById("r-again").style.display = "inline-block";
-    if(currentCase) openCasePage(currentCase);
-    spinning = false;
+    if(done) done();
   }, 4700);
+}
+
+function finishSpins(c, prizes){
+  let stars = 0, items = [];
+  prizes.forEach(function(p){ if(p.item) items.push(ITEMS[p.item].name); else stars += p.value; });
+  let summary = "Итог "+prizes.length+" кейс(ов): ";
+  if(stars) summary += "+"+stars+"⭐ ";
+  if(items.length) summary += "🎁 "+items.join(", ");
+  document.getElementById("r-result").innerHTML += "<br><b>"+summary+"</b>";
+  document.getElementById("r-again").style.display = "inline-block";
+  if(currentCase) openCasePage(currentCase);
+  spinning = false;
 }
 
 function closeRoulette(){
   if(spinning) return;
   document.getElementById("roulette").classList.remove("show");
+}
+
+/* ===== ФРИ-КЕЙС: УСЛОВИЯ ===== */
+let freeDone = JSON.parse(localStorage.getItem("duck_free_done") || "[false,false,false]");
+
+function showFreeModal(){
+  document.getElementById("freeCaseModal").classList.add("show");
+  [1,2,3].forEach(function(n){
+    const b = document.getElementById("chk"+n);
+    if(b && freeDone[n-1]){ b.classList.add("done"); b.textContent = "Выполнено ✓"; }
+  });
+  updateFreeBtn();
+}
+
+function doneTask(n){
+  freeDone[n-1] = true;
+  localStorage.setItem("duck_free_done", JSON.stringify(freeDone));
+  const b = document.getElementById("chk"+n);
+  if(b){ b.classList.add("done"); b.textContent = "Выполнено ✓"; }
+  updateFreeBtn();
+}
+
+function shareApp(){
+  const url = "https://t.me/share/url?url="+encodeURIComponent("https://t.me/duck_cas2e")+"&text="+encodeURIComponent("Играй со мной в Duck Case! 🦆❄️");
+  if(tg && tg.openTelegramLink) tg.openTelegramLink(url); else window.open(url,"_blank");
+  doneTask(2);
+}
+
+function updateFreeBtn(){
+  const all = freeDone.every(function(x){ return x; });
+  const btn = document.getElementById("freeOpenBtn");
+  if(!btn) return;
+  if(all){
+    btn.classList.remove("disabled"); btn.classList.add("enabled");
+    btn.textContent = "🔓 ОТКРЫТЬ ФРИ-КЕЙС";
+  } else {
+    btn.classList.remove("enabled"); btn.classList.add("disabled");
+    btn.textContent = "🔒 Выполни все условия";
+  }
+}
+
+function tryOpenFree(){
+  if(!freeDone.every(function(x){ return x; })) return;
+  closeModal("freeCaseModal");
+  const c = CASES.find(function(x){ return x.id==="free"; });
+  lastCase = "free";
+  currentCase = "free";
+  caseQty = 1;
+  runSpins(c, 1);
+}
+
+function closeModal(id){
+  document.getElementById(id).classList.remove("show");
 }
 
 /* ===== АПГРЕЙДОР ===== */
@@ -941,7 +1131,7 @@ function doUpgrade(){
     nd.style.transform = 'rotate(' + (1440 + final) + 'deg)';
   }
 
-  const prog = document.getElementById('g-prog');
+  const prog = document.getElementById("g-prog");
   if(prog) prog.style.strokeDashoffset = 100 - chance;
 
   setTimeout(function(){
