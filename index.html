@@ -43,7 +43,6 @@
   .btn { background:#3b82f6; color:#fff; border:none; width:100%; padding:14px; border-radius:12px; font-size:16px; font-weight:bold; cursor:pointer; }
   .btn:active { opacity:.8; }
   .btn.gray { background:#2a3a5c; }
-  .btn.green { background:#2ecc71; }
   .btn.purple { background:#7c5cff; }
   .btn.ice { background:linear-gradient(135deg,#5fb8ff,#3a86d6); }
 
@@ -70,39 +69,41 @@
     padding:5px 9px; border-radius:9px; box-shadow:0 2px 8px rgba(124,92,255,.5); }
   .case-tile .tile-badge { position:absolute; top:10px; left:10px; z-index:2; font-size:20px;
     filter:drop-shadow(0 2px 6px rgba(0,0,0,.6)); }
-  .case-tile .tile-rare { position:absolute; top:10px; right:10px; z-index:2; background:rgba(164,92,255,.9);
-    font-size:9px; font-weight:800; letter-spacing:1px; padding:3px 7px; border-radius:8px; }
 
   /* ===== СТРАНИЦА КЕЙСА ===== */
   .cd-stage { position:relative; border-radius:20px; overflow:hidden; margin-bottom:14px;
     background:linear-gradient(160deg,#2a1a5c 0%,#1b2a45 60%,#141e33 100%);
     border:1px solid #3a2a6c; padding:20px 16px 16px; text-align:center; }
   .cd-glow { position:absolute; inset:-40px; z-index:0;
-    background:radial-gradient(closest-side, rgba(124,92,255,.35), transparent 70%); }
+    background:radial-gradient(closest-side, rgba(124,92,255,.35), transparent 70%); pointer-events:none; }
   .cd-img-wrap { position:relative; z-index:1; width:190px; height:190px; margin:6px auto 4px;
-    animation:floaty 3s ease-in-out infinite; }
-  @keyframes floaty { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-9px)} }
-  .cd-img-wrap.shakeit { animation:floaty .35s ease-in-out infinite; }
-  .cd-img-wrap img { width:100%; height:100%; object-fit:contain; filter:drop-shadow(0 10px 24px rgba(0,0,0,.55)); }
+    animation:floaty 4s ease-in-out infinite; }
+  @keyframes floaty { 0%,100%{transform:translateY(0) rotate(0deg)} 50%{transform:translateY(-10px) rotate(2deg)} }
+  .cd-img-wrap.shakeit { animation:shakeit .3s ease-in-out infinite; }
+  @keyframes shakeit { 0%,100%{transform:translateX(-5px) rotate(-3deg)} 50%{transform:translateX(5px) rotate(3deg)} }
+  .cd-img-wrap img { width:100%; height:100%; object-fit:contain; filter:drop-shadow(0 10px 24px rgba(0,0,0,.55)); display:block; }
   .cd-emoji { font-size:96px; line-height:190px; }
   .cd-name { position:relative; z-index:1; font-size:24px; font-weight:900; margin-top:6px;
     text-shadow:0 2px 12px rgba(0,0,0,.7); }
   .cd-price { position:relative; z-index:1; display:inline-block; background:#7c5cff; padding:7px 18px;
     border-radius:12px; font-size:15px; font-weight:800; margin-top:8px;
     box-shadow:0 4px 14px rgba(124,92,255,.5); }
+
+  /* ===== ЧТО МОЖНО ВЫБИТЬ: СЕТКА В 2 РЯДА ===== */
   .cd-list { background:#1b2a45; border:1px solid #2c4066; border-radius:16px; padding:14px; margin-bottom:14px; }
   .cd-list h3 { font-size:14px; margin-bottom:10px; color:#8ecbff; text-transform:uppercase; letter-spacing:.5px; }
-  .pz-row { display:flex; align-items:center; gap:12px; background:#16223a; border:1px solid #2c4066;
-    border-radius:12px; padding:9px 12px; margin-bottom:8px; }
-  .pz-row:last-child { margin-bottom:0; }
-  .pz-row img { width:40px; height:40px; object-fit:contain; }
-  .pz-row .pz-em { font-size:28px; width:40px; text-align:center; }
-  .pz-row .pz-name { flex:1; text-align:left; font-size:14px; font-weight:700; }
-  .pz-row .pz-val { font-size:13px; color:#ffc93c; font-weight:800; }
-  .pz-row .pz-ch { font-size:11px; color:#7d92b5; width:52px; text-align:right; }
-  .pz-row.r-gold { border-color:rgba(255,201,60,.55); background:linear-gradient(90deg,rgba(255,201,60,.12),#16223a); }
-  .pz-row.r-purple { border-color:rgba(164,92,255,.55); background:linear-gradient(90deg,rgba(164,92,255,.12),#16223a); }
-  .pz-row.r-ice { border-color:rgba(142,203,255,.55); background:linear-gradient(90deg,rgba(142,203,255,.12),#16223a); }
+  .pz-grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  .pz-card { position:relative; background:#16223a; border:1px solid #2c4066; border-radius:14px;
+    padding:12px 8px 10px; text-align:center; overflow:hidden; }
+  .pz-card .pz-img { width:56px; height:56px; object-fit:contain; margin:0 auto 6px; display:block; }
+  .pz-card .pz-em { font-size:34px; line-height:56px; display:block; }
+  .pz-card .pz-name { font-size:12px; font-weight:800; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .pz-card .pz-val { font-size:12px; color:#ffc93c; font-weight:800; margin-top:2px; }
+  .pz-card .pz-ch { position:absolute; top:8px; right:8px; font-size:10px; color:#7d92b5;
+    font-weight:700; background:rgba(11,22,40,.65); padding:2px 7px; border-radius:8px; }
+  .pz-card.r-gold { border-color:rgba(255,201,60,.55); background:linear-gradient(160deg,rgba(255,201,60,.14),#16223a); }
+  .pz-card.r-purple { border-color:rgba(164,92,255,.55); background:linear-gradient(160deg,rgba(164,92,255,.14),#16223a); }
+  .pz-card.r-ice { border-color:rgba(142,203,255,.55); background:linear-gradient(160deg,rgba(142,203,255,.14),#16223a); }
 
   .shop-banner { position:relative; overflow:hidden; border-radius:20px; margin-bottom:14px; min-height:200px; background:#141e33; text-align:center; }
   .shop-banner .case-bg { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; z-index:0; }
@@ -145,16 +146,19 @@
   .flake { position:absolute; top:-20px; color:#cfe8ff; opacity:.7; animation:fall linear infinite; text-shadow:0 0 6px rgba(140,200,255,.4); }
   @keyframes fall { to { transform:translateY(110vh) rotate(360deg); } }
 
-  #roulette { display:none; position:fixed; inset:0; background:rgba(10,16,28,.96); z-index:100; padding-top:40px; }
+  /* ===== РУЛЕТКА ===== */
+  #roulette { display:none; position:fixed; inset:0; background:rgba(10,16,28,.97); z-index:100; padding-top:40px; }
   #roulette.show { display:block; }
   .r-title { text-align:center; font-size:18px; font-weight:bold; margin-bottom:20px; }
   #r-viewport { position:relative; overflow:hidden; height:120px; background:#1b2a45; border-radius:12px; margin:0 12px; }
   #r-viewport::before, #r-viewport::after { content:""; position:absolute; top:0; width:60px; height:100%; z-index:2; pointer-events:none; }
   #r-viewport::before { left:0; background:linear-gradient(90deg,#1b2a45,transparent); }
   #r-viewport::after { right:0; background:linear-gradient(-90deg,#1b2a45,transparent); }
-  .r-marker { position:absolute; left:50%; top:0; bottom:0; width:3px; margin-left:-1.5px; background:#ffc93c; z-index:3; }
+  .r-marker { position:absolute; left:50%; top:0; bottom:0; width:3px; margin-left:-1.5px; background:#ffc93c; z-index:3;
+    box-shadow:0 0 8px rgba(255,201,60,.8); }
   #r-strip { display:flex; align-items:center; height:100%; will-change:transform; }
-  .r-item { width:90px; height:90px; flex-shrink:0; margin-right:8px; background:#2a3a5c; border-radius:12px; display:flex; align-items:center; justify-content:center; font-size:38px; }
+  .r-item { width:90px; height:90px; flex-shrink:0; margin-right:8px; background:#2a3a5c; border-radius:12px;
+    display:flex; align-items:center; justify-content:center; font-size:38px; overflow:hidden; }
   .r-item .star-num { font-size:20px; font-weight:bold; color:#ffc93c; }
   .r-item.rare { background:#3d2a4d; box-shadow:0 0 12px #a45cff inset; }
   .r-item.ice-rare { background:#2a4a6d; box-shadow:0 0 14px #8ecbff inset; }
@@ -271,7 +275,7 @@
 <div id="snow"></div>
 
 <div class="header">
-  <h1>Duck Case <span class="snowflake">❄️</span><span class="ver">v66</span></h1>
+  <h1>Duck Case <span class="snowflake">❄️</span><span class="ver">v69</span></h1>
   <div class="balance"><span>⭐</span><span id="balance">0</span></div>
 </div>
 
@@ -279,43 +283,43 @@
 <div class="page active" id="page-home">
   <div class="home-grid">
     <div class="h-card hc-img" onclick="goPage('cases')">
-      <img class="h-bg" src="case-bot-bot.jpg?v=66" alt="Кейсы"
-        onerror="if(!this.dataset.f){this.dataset.f=1;this.src='case-bot-bot.png?v=66';}else{this.remove();}">
+      <img class="h-bg" src="case-bot-bot.jpg?v=69" alt="Кейсы"
+        onerror="if(!this.dataset.f){this.dataset.f=1;this.src='case-bot-bot.png?v=69';}else{this.remove();}">
       <div class="h-grad"></div>
       <div class="h-title">Кейсы</div>
       <div class="h-sub">7 кейсов · зима пришла</div>
     </div>
     <div class="h-card hc-img" onclick="goPage('gifts')">
-      <img class="h-bg" src="nft-bot-casw.jpg?v=66" alt="Магазин"
-        onerror="if(!this.dataset.f){this.dataset.f=1;this.src='nft-bot-casw.png?v=66';}else{this.remove();}">
+      <img class="h-bg" src="nft-bot-casw.jpg?v=69" alt="Магазин"
+        onerror="if(!this.dataset.f){this.dataset.f=1;this.src='nft-bot-casw.png?v=69';}else{this.remove();}">
       <div class="h-grad"></div>
       <div class="h-title">Магазин</div>
       <div class="h-sub">Подарки и NFT</div>
     </div>
     <div class="h-card hc-img" onclick="goPage('games')">
-      <img class="h-bg" src="play-play-bot.jpg?v=66" alt="Игры"
-        onerror="if(!this.dataset.f){this.dataset.f=1;this.src='play-play-bot.png?v=66';}else{this.remove();}">
+      <img class="h-bg" src="play-play-bot.jpg?v=69" alt="Игры"
+        onerror="if(!this.dataset.f){this.dataset.f=1;this.src='play-play-bot.png?v=69';}else{this.remove();}">
       <div class="h-grad"></div>
       <div class="h-title">Игры</div>
       <div class="h-sub">Краш · Мины · Блекджек</div>
     </div>
     <div class="h-card hc-img" onclick="goPage('upgrade')">
-      <img class="h-bg" src="star-sigma-star.jpg?v=66" alt="Апгрейд"
-        onerror="if(!this.dataset.f){this.dataset.f=1;this.src='star-sigma-star.png?v=66';}else{this.remove();}">
+      <img class="h-bg" src="star-sigma-star.jpg?v=69" alt="Апгрейд"
+        onerror="if(!this.dataset.f){this.dataset.f=1;this.src='star-sigma-star.png?v=69';}else{this.remove();}">
       <div class="h-grad"></div>
       <div class="h-title">Апгрейд</div>
       <div class="h-sub">Улучшай предметы</div>
     </div>
     <div class="h-card hc-img" onclick="goPage('withdraw')">
-      <img class="h-bg" src="vivod-asd-asd.jpg?v=66" alt="Вывести"
-        onerror="if(!this.dataset.f){this.dataset.f=1;this.src='vivod-asd-asd.png?v=66';}else{this.remove();}">
+      <img class="h-bg" src="vivod-asd-asd.jpg?v=69" alt="Вывести"
+        onerror="if(!this.dataset.f){this.dataset.f=1;this.src='vivod-asd-asd.png?v=69';}else{this.remove();}">
       <div class="h-grad"></div>
       <div class="h-title">Вывести</div>
       <div class="h-sub">Забрать подарки</div>
     </div>
     <div class="h-card hc-img" onclick="goPage('profile')">
-      <img class="h-bg" src="dsfs-dsfsf-sdfsdfsf.jpg?v=66" alt="Профиль"
-        onerror="if(!this.dataset.f){this.dataset.f=1;this.src='dsfs-dsfsf-sdfsdfsf.png?v=66';}else{this.remove();}">
+      <img class="h-bg" src="dsfs-dsfsf-sdfsdfsf.jpg?v=69" alt="Профиль"
+        onerror="if(!this.dataset.f){this.dataset.f=1;this.src='dsfs-dsfsf-sdfsdfsf.png?v=69';}else{this.remove();}">
       <div class="h-grad"></div>
       <div class="h-title">Профиль</div>
       <div class="h-sub">Статистика и инвентарь</div>
@@ -348,8 +352,8 @@
 
 <div class="page" id="page-gifts">
   <div class="shop-banner" id="shop-banner">
-    <img class="case-bg" src="nft-bot-casw.jpg?v=66" alt="Магазин"
-      onerror="if(!this.dataset.f){this.dataset.f=1;this.src='nft-bot-casw.png?v=66';}else{this.remove();}">
+    <img class="case-bg" src="nft-bot-casw.jpg?v=69" alt="Магазин"
+      onerror="if(!this.dataset.f){this.dataset.f=1;this.src='nft-bot-casw.png?v=69';}else{this.remove();}">
     <div class="case-overlay"></div>
     <div class="banner-inner">
       <h2>🎁 Магазин</h2>
@@ -424,7 +428,7 @@
 const tg = window.Telegram.WebApp;
 tg.expand();
 
-const IMG_V = "?v=66";
+const IMG_V = "?v=69";
 
 const ITEM_FILE = {
   nft: "dsfsdfsdfsfd"
@@ -612,7 +616,7 @@ function goPage(name){
   target.classList.add("active");
   const nav = document.querySelector('.nav-item[data-page="'+name+'"]');
   if(nav) nav.classList.add("active");
-  else if(name.startsWith("case-")) {
+  else if(name === "case"){
     const cn = document.querySelector('.nav-item[data-page="cases"]');
     if(cn) cn.classList.add("active");
   }
@@ -642,7 +646,7 @@ function pzClass(p){
 }
 
 function pzVisual(p){
-  if(p.item && ITEMS[p.item]) return itemImg(p.item);
+  if(p.item && ITEMS[p.item]) return '<img class="pz-img" src="'+((ITEM_FILE[p.item]||p.item))+'.jpg'+IMG_V+'" alt="'+p.name+'" onerror="if(!this.dataset.f){this.dataset.f=1;this.src=\''+(ITEM_FILE[p.item]||p.item)+'.png'+IMG_V+'\';}else{this.outerHTML=\'<span class="pz-em">'+ITEMS[p.item].emoji+'</span>\';}">';
   return '<span class="pz-em">'+p.html+'</span>';
 }
 
@@ -656,12 +660,14 @@ function openCasePage(id){
   if(!c) return;
   currentCase = id;
   const total = c.prizes.reduce(function(s,p){ return s+p.weight; },0);
-  const rows = c.prizes.map(function(p){
+  const cards = c.prizes.map(function(p){
     const ch = (p.weight/total*100).toFixed(1);
-    return '<div class="pz-row '+pzClass(p)+'">'+pzVisual(p)+
-      '<span class="pz-name">'+p.name+'</span>'+
-      '<span class="pz-val">'+pzValue(p)+'</span>'+
-      '<span class="pz-ch">'+ch+'%</span></div>';
+    return '<div class="pz-card '+pzClass(p)+'">'+
+      '<span class="pz-ch">'+ch+'%</span>'+
+      pzVisual(p)+
+      '<div class="pz-name">'+p.name+'</div>'+
+      '<div class="pz-val">'+pzValue(p)+'</div>'+
+      '</div>';
   }).join("");
 
   document.getElementById("page-case").innerHTML =
@@ -672,7 +678,7 @@ function openCasePage(id){
     +   '<div class="cd-name">'+c.emoji+' '+c.name+'</div>'
     +   '<div class="cd-price">Цена: '+c.price+' ⭐</div>'
     + '</div>'
-    + '<div class="cd-list"><h3>🎁 Что можно выбить</h3>'+rows+'</div>'
+    + '<div class="cd-list"><h3>🎁 Что можно выбить</h3><div class="pz-grid">'+cards+'</div></div>'
     + '<button class="btn purple" id="cd-open" onclick="openCase(currentCase)">ОТКРЫТЬ ЗА '+c.price+' ⭐</button>'
     + '<div class="chances" style="text-align:center;margin-top:10px">У тебя: '+balance+' ⭐</div>';
 
@@ -1590,9 +1596,9 @@ if(tg.initDataUnsafe && tg.initDataUnsafe.user){
 }
 
 /* ===== СТАРТ ===== */
-balance = parseInt(localStorage.getItem("duck_balance") || "0");
-opened = parseInt(localStorage.getItem("duck_opened") || "0");
-giftsCount = parseInt(localStorage.getItem("duck_gifts") || "0");
+balance = parseInt(localStorage.getItem("duck_balance") || "0") || 0;
+opened = parseInt(localStorage.getItem("duck_opened") || "0") || 0;
+giftsCount = parseInt(localStorage.getItem("duck_gifts") || "0") || 0;
 inventory = JSON.parse(localStorage.getItem("duck_inv") || "{}");
 renderCases();
 renderGifts();
